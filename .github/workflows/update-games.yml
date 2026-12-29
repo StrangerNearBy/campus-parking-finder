@@ -1,0 +1,36 @@
+# Every Monday: read UMD's game calendars, rebuild the data, test it, and publish. Any failure leaves the site as it was.
+name: Update game schedule
+on:
+  schedule:
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: update-games
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the calendars
+        shell: bash
+        run: python3 data/phase3/events/refresh_events.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rebuild and test
+        run: |
+          python3 webapp/build_data.py
+          python3 data/phase3/rules_engine/test_rules_engine.py
+          python3 webapp/test/test_parity.py
+      - name: Save and publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/phase3/events webapp/data.js
+          git diff --cached --quiet && exit 0
+          git commit -m "Update game schedule"
+          git push
+          ./deploy.sh
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
