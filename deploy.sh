@@ -7,6 +7,7 @@ remote=$(git remote get-url origin); name=$(git config user.name); email=$(git c
 if [ "$1" = build ]; then dir=$2; else dir=$(mktemp -d); trap 'rm -rf "$dir"' EXIT; fi
 (cd webapp && cp index.html style.css app.js engine.js data.js paths.js walk.js sw.js manifest.webmanifest icon.svg icon-180.png icon-512.png "$dir")
 touch "$dir/.nojekyll"
+echo terppark.com > "$dir/CNAME" # without this file GitHub drops the domain at the next publish
 cd "$dir"
 # Browsers reuse a script for up to 10 minutes without asking. A new address for each changed file makes updates show at once.
 for f in style.css data.js engine.js paths.js walk.js app.js; do
