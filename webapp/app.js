@@ -25,7 +25,7 @@ function moment(t, ref) {
   return (days < 7 ? DAYS[new Date(d).getUTCDay()] : dateText(d) + ",") + " " + clock(m);
 }
 const dateText = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
-// shortcut: straight-line distance at 80 m a minute, until an official walkway network is available
+// 80 meters a minute, a normal walking pace
 const walk = d => Math.max(1, Math.round(d / 80));
 const far = d => d < 160 ? Math.max(10, Math.round(d * .328084) * 10) + " ft" : (d / 1609.344).toFixed(1) + " mi";
 const dist = d => far(d) + " · " + walk(d) + " min";
@@ -95,7 +95,7 @@ function lotCard(r, cls = "", label = "") {
   return `<a class="card ${cls}" href="#lot/${encodeURIComponent(l.id)}">${label && `<p class="label">${label}</p>`}<div class="row"><h3>${title(l)}</h3><span class="dist">${dist(r.dist)}</span></div>${statusHtml(l, r.st, at(), true)}${meta.length ? `<p class="sub">${meta.join(" · ")}</p>` : ""}</a>`;
 }
 const offCard = r => `<a class="card" href="#off/${encodeURIComponent(r.off.id)}"><div class="row"><h3>${esc(r.off.name)}</h3><span class="dist">${dist(r.dist)}</span></div><p class="st"><span class="pill">Off campus</span></p><p class="sub">${esc(r.off.cost || r.off.ev)}</p></a>`;
-const byDist = items => items.map(x => ({ x, dist: distance(S.dest.lat, S.dest.lon, x.lat, x.lon) })).sort((a, b) => a.dist - b.dist);
+const byDist = items => items.map(x => ({ x, dist: onFoot(x.lat, x.lon) })).sort((a, b) => a.dist - b.dist);
 
 const KIND = { rack: "Bike rack", escooter: "E-bike and scooter area", share: "Bikeshare station", moto: "Motorcycle area" };
 function spotFacts(x) {
@@ -111,12 +111,19 @@ const FILTERS = {
   car: { all: ["All"], free: ["Free", "free"], pay: ["Pay", "pay"], no: ["Permit", "no"] },
   bike: { all: ["All"], rack: ["Racks"], cov: ["Covered"], escooter: ["Scooter"], share: ["Bikeshare"] }, moto: {} };
 
+// Meters on foot from the chosen place. The routes are worked out once per place.
+let walkFrom = null, walkTo = null;
+function onFoot(lat, lon) {
+  if (typeof WALK === "undefined") return distance(S.dest.lat, S.dest.lon, lat, lon); // path file missing, for example on a weak signal
+  if (walkFrom !== S.dest) { walkFrom = S.dest; walkTo = WALK.from(S.dest.lat, S.dest.lon); }
+  return walkTo(lat, lon);
+}
 function compute() {
   const t = at();
   if (S.mode === "car") {
-    R = E.nearest(S.dest.lat, S.dest.lon, t, user(), S.setup.stay);
+    R = E.nearest(S.dest.lat, S.dest.lon, t, user(), S.setup.stay, onFoot);
     // Nothing lasts the whole stay: still name the closest spot usable now, and say when to leave.
-    if (!R.free && !R.paid) R = { ...E.nearest(S.dest.lat, S.dest.lon, t, user()), short: true };
+    if (!R.free && !R.paid) R = { ...E.nearest(S.dest.lat, S.dest.lon, t, user(), 30, onFoot), short: true };
     R.off = byDist(DATA.off).map(r => ({ off: r.x, dist: r.dist }));
   } else {
     const src = S.mode === "bike" ? DATA.bikes : DATA.moto.map(m => ({ k: "moto", ...m }));
@@ -191,7 +198,7 @@ function drawList() {
   } else {
     html = `<p class="note">${S.mode === "bike" ? BIKE_NOTE : MOTO_NOTE}</p>` + rows.slice(0, S.limit).map(spotCard).join("") + more(rows.length);
   }
-  list.innerHTML = html + `<p class="fine">Not affiliated with UMD. <a href="#about">About and credits</a></p><p class="fine">Distances are straight lines, so your walk may be longer. Space counts are totals, not open spaces right now. Data checked ${dateText(Date.parse(DATA.built))}.</p>`;
+  list.innerHTML = html + `<p class="fine">Not affiliated with UMD. <a href="#about">About and credits</a></p><p class="fine">Walks follow mapped footpaths and are estimates. Entrances may add a minute or two. Space counts are totals, not open spaces right now. Data checked ${dateText(Date.parse(DATA.built))}.</p>`;
 }
 const more = n => n > S.limit ? `<button type="button" class="more" id="more">Show more (${n - S.limit} left)</button>` : "";
 
@@ -311,7 +318,7 @@ function payText(l, price) {
   return "$4 an hour with ParkMobile. The zone number is on the sign.";
 }
 function lotSheet(l) {
-  const t = at(), st = E.canPark(l, t, user()), d = Math.min(...l.pts.map(p => distance(S.dest.lat, S.dest.lon, p[0], p[1])));
+  const t = at(), st = E.canPark(l, t, user()), d = Math.min(...l.pts.map(p => onFoot(p[0], p[1])));
   const code = codeOf(l), open = isOpen(l), cur = l.windows.find(w => w.d.includes(DAYS[new Date(t).getUTCDay()]) && w.s <= minutes(t) && minutes(t) < w.e);
   const override = ["event", "closed", "holiday", "break"].includes(st.why);
   const price = st.price || l.windows.find(w => w.price)?.price;
@@ -338,7 +345,7 @@ function lotSheet(l) {
 }
 function offSheet(o) {
   const row = (k, v) => v ? `<div><span>${k}</span><p>${esc(v)}</p></div>` : "";
-  return `<h1>${esc(o.name)}</h1>${from(distance(S.dest.lat, S.dest.lon, o.lat, o.lon))}
+  return `<h1>${esc(o.name)}</h1>${from(onFoot(o.lat, o.lon))}
   <div class="box"><p>Off campus. UMD permits do not work here.</p></div>
   ${go(o.lat, o.lon)}
   <div class="box hours">${row("Cost", o.cost)}${row("Hours", o.when)}${row("Time limit", o.limit)}${row("Who", o.who)}${row("Pay with", o.pay)}${row("Spaces", o.spaces?.toLocaleString("en-US"))}${row("ADA", o.ada)}${row("EV charging", o.ev)}${row("Address", o.address)}${row("Note", o.note)}</div>
@@ -346,7 +353,7 @@ function offSheet(o) {
 }
 function spotSheet(x) {
   const bike = x.k !== "moto";
-  return `<h1>${esc(x.n)}</h1>${from(distance(S.dest.lat, S.dest.lon, x.lat, x.lon))}
+  return `<h1>${esc(x.n)}</h1>${from(onFoot(x.lat, x.lon))}
   <div class="box"><p class="st"><span class="pill gold">${KIND[x.k]}</span>${spotFacts(x).filter(Boolean).join(" · ")}</p>${x.id ? `<p>UMD rack number ${esc(x.id)}</p>` : ""}${x.note ? `<p>${esc(x.note)}</p>` : ""}</div>
   ${go(x.lat, x.lon, bike ? "bicycling" : "driving")}<h2>Rules</h2><div class="box"><p>${x.k === "share" ? "Return classic bikes to a station. You can lock an e-bike at a station for free, or at any bike rack in the service area for a fee." : x.k === "escooter" ? "You can park e-scooters and e-bikes here, at a bike rack or in covered bike parking. If you own yours, register it with UMD." : bike ? BIKE_NOTE : MOTO_NOTE}</p></div>`;
 }
@@ -390,7 +397,7 @@ function aboutSheet() {
     ["https://capitalbikeshare.com/data-license-agreement", "Bikeshare public data feed, used under its data license"]])}
   <p class="fine">Last checked ${dateText(Date.parse(DATA.built))}. We put the rules in our own words. The original documents, maps and data belong to the organizations that published them.</p>
   ${box("Map and software",
-    `Map data and pictures: © ${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors")}, available under the Open Database License`,
+    `Map data, walking paths and pictures: © ${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors")}, available under the Open Database License`,
     `Map software: ${link("https://github.com/Leaflet/Leaflet/blob/main/LICENSE", "Leaflet")}, © 2010-2026 Volodymyr Agafonkin, © 2010-2011 CloudMade, BSD 2-Clause License`)}
   ${box("Names and trademarks", "University, company and product names belong to their owners. They appear here only to say which place or service we mean.")}
   ${box("Privacy", "There is no account. Your permit, saved car and location stay on this device. If you share a link, it includes the place and time you chose, never your location.", "The map comes from OpenStreetMap, the map software from unpkg, and bike counts from the bikeshare feed. Map pictures load for the area you are viewing. Those services and the site's host receive normal web requests, which include your IP address.")}`;

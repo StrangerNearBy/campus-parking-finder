@@ -1,9 +1,9 @@
 // Offline copy. Network first, so parking rules are never old while there is a signal; the saved copy is the fallback.
 // Map pictures are not saved: OpenStreetMap's tile policy does not allow offline downloads.
 // shortcut: files fall back one by one, so a weak signal right after an update can mix versions for one load; version the cache if that matters.
-const CACHE = "terppark-2";
+const CACHE = "terppark-3";
 const LIBS = ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
-const OWN = ["./", "style.css", "app.js", "engine.js", "data.js", "manifest.webmanifest", "icon.svg", "icon-180.png"];
+const OWN = ["./", "style.css", "app.js", "engine.js", "data.js", "paths.js", "walk.js", "manifest.webmanifest", "icon.svg", "icon-180.png"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(OWN.concat(LIBS))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

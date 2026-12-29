@@ -157,8 +157,8 @@ var ENGINE = (function () {
     }
 
     // Every lot, nearest first, plus the product rule: always name the closest free and the closest paid option usable now.
-    function nearest(lat, lon, t, u, minStay = 30) {
-      const rows = D.lots.map(l => ({ lot: l, dist: Math.min(...l.pts.map(p => distance(lat, lon, p[0], p[1]))) }))
+    function nearest(lat, lon, t, u, minStay = 30, meters = (a, b) => distance(lat, lon, a, b)) {
+      const rows = D.lots.map(l => ({ lot: l, dist: Math.min(...l.pts.map(p => meters(p[0], p[1]))) }))
         .sort((a, b) => a.dist - b.dist);
       let free = null, paid = null, capped = null; // capped = pay station or garage with the $20 daily maximum
       for (const r of rows) {

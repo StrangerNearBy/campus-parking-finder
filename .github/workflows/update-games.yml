@@ -24,6 +24,7 @@ jobs:
           python3 webapp/build_data.py
           python3 data/phase3/rules_engine/test_rules_engine.py
           python3 webapp/test/test_parity.py
+          node webapp/test/test_walk.js
       - name: Save and publish
         run: |
           git config user.name "github-actions[bot]"
