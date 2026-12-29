@@ -701,6 +701,8 @@ try { localStorage.removeItem("terppark.notice"); } catch {} // it used to stay 
 $("tip-x").addEventListener("click", () => { $("tip").hidden = true; tipDue = false; store.set("tip", 1); });
 $("chips").innerHTML = Object.entries(CATS).map(([k, n]) => `<button type="button" data-cat="${k}">${n}</button>`).join("");
 if (at() - Date.parse(DATA.built) > 45 * DAY) say("This data was last checked on " + dateText(Date.parse(DATA.built)) + ". Rules may have changed. Check the signs.");
+history.scrollRestoration = "manual"; // a refresh starts at the top, where the notice is
+addEventListener("load", () => setTimeout(() => { history.scrollRestoration = "auto"; }, 300));
 drawSetup(); initMap(); draw(); route();
 const offline = () => { if (!navigator.onLine) say("You are offline. Rules still work, but the map may be blank."); else if ($("msg").textContent.startsWith("You are offline")) say(""); };
 addEventListener("online", offline); addEventListener("offline", offline); offline();
