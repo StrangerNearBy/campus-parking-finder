@@ -197,7 +197,7 @@ const more = n => n > S.limit ? `<button type="button" class="more" id="more">Sh
 
 /* ---------- the parked car: kept on this device, always judged by the real time ---------- */
 function carCard() {
-  const car = store.get("car"), l = LOTS[car?.id]; if (!l || !Number.isFinite(car.t)) return "";
+  const car = store.get("parked"), l = LOTS[car?.id]; if (!l || !Number.isFinite(car.t)) return "";
   const t = ENGINE.nowInCollegePark(), st = E.canPark(l, t, user()), leave = E.canPark(l, car.t, user()).leaveBy; // limits count from when they parked
   const line = !st.allowed ? `<p class="late">Your car may need to move. ${esc(st.reason)}</p>`
     : leave !== null && leave <= t ? `<p class="late">Your time ended ${moment(leave, t)}. Check the sign.</p>`
@@ -327,7 +327,7 @@ function lotSheet(l) {
   ${code && PLAIN[strip] ? `<div class="box sign"><div><b class="${open ? "" : "red"}${l.id.length > 5 ? " long" : ""}">${esc(l.id)}</b><small>${esc(strip)}</small></div><p>${l.special ? esc(l.special) : PLAIN[strip]}</p></div>` : ""}
   ${facts([["Spaces", l.spaces ? l.spaces.toLocaleString("en-US") : "Not published"], ["Lot type", esc(l.who && code ? l.who : l.type || "Visitor pay").replace("/", "/<wbr>")], ["Walk", "~" + walk(d) + " min"]])}
   ${go(l.lat, l.lon)}
-  ${store.get("car")?.id === l.id ? `<p class="fine">Your car is saved here. Open the home screen to see when to leave. The app does not send reminders.</p>` : `<button type="button" class="park" data-park="${esc(l.id)}">I parked here</button>`}
+  ${store.get("parked")?.id === l.id ? `<p class="fine">Your car is saved here. Open the home screen to see when to leave. The app does not send reminders.</p>` : `<button type="button" class="park" data-park="${esc(l.id)}">I parked here</button>`}
   ${price ? `<h2>Paying</h2><div class="box"><p>${payText(l, price)}</p>${l.zone ? `<p>ParkMobile zone ${l.zone}. Check that it matches the sign.</p>` : ""}</div>` : ""}
   <h2>Who can park here</h2>${override ? `<p class="note game">${{ event: "A game", closed: "A closure", holiday: "A university holiday", break: "The break" }[st.why]} replaces these hours at the time you picked.</p>` : ""}
   <div class="box hours">${hourRows(l).map(r => { const on = !override && r.ws.includes(cur); return `<div class="${on ? "on " + state(st) : ""}"><span>${dayText(r.d)}<br>${r.s % 1440 === r.e % 1440 ? "All day" : (clock(r.s) + " – " + clock(r.e)).replace(/ (?=[AP]M)/g, "&nbsp;")}</span><p>${esc(r.text)}${on ? "<small>At this time</small>" : ""}</p></div>`; }).join("")}</div>
@@ -538,7 +538,7 @@ $("clock").addEventListener("input", e => { S.time = Math.floor(at() / DAY) * DA
 $("now").addEventListener("click", () => { S.time = null; draw(); });
 $("chips").addEventListener("click", e => { const c = e.target.closest("button")?.dataset.cat; if (!c) return; S.cat = S.cat === c ? null : c; S.limit = 30; draw(); });
 $("list").addEventListener("click", e => {
-  if (e.target.closest("#left")) { store.set("car", null); drawList(); }
+  if (e.target.closest("#left")) { store.set("parked", null); drawList(); }
   if (e.target.closest("#more")) { const n = S.limit; S.limit += 30; drawList(); $("list").querySelectorAll(".card")[n]?.focus({ preventScroll: true }); }
   const p = e.target.closest("[data-place]"); if (p) setDest(DATA.places[p.dataset.place]);
 });
@@ -549,7 +549,7 @@ $("sheet").addEventListener("click", e => {
   if (e.target.closest("#back")) closeSheet();
   if (e.target.closest("#share")) share(e.target.closest("#share"));
   const id = e.target.closest("[data-park]")?.dataset.park;
-  if (id) { store.set("car", { id, t: ENGINE.nowInCollegePark() }); if (S.mode !== "car" || S.cat) Object.assign(S, { mode: "car", cat: null, filter: "all" }); draw(); closeSheet(); if (!wide.matches) { if (S.view === "map") setView("list"); document.querySelector(".car")?.scrollIntoView({ block: "center" }); } }
+  if (id) { store.set("parked", { id, t: ENGINE.nowInCollegePark() }); if (S.mode !== "car" || S.cat) Object.assign(S, { mode: "car", cat: null, filter: "all" }); draw(); closeSheet(); if (!wide.matches) { if (S.view === "map") setView("list"); document.querySelector(".car")?.scrollIntoView({ block: "center" }); } }
 });
 // A double tap on a card would otherwise press whatever appears under the finger, such as "I parked here".
 $("sheet").addEventListener("click", e => { if (e.detail && Date.now() - openedAt < 800 && !e.target.closest("#back")) { e.preventDefault(); e.stopPropagation(); } }, true);
@@ -577,6 +577,7 @@ $("theme").addEventListener("click", () => {
 });
 dark.addEventListener("change", () => { if (!store.get("theme")) setTheme(dark.matches ? "dark" : "light"); });
 setTheme(root.dataset.theme);
+try { localStorage.removeItem("terppark.car"); } catch {} // older saves could come from an accidental double tap
 $("notice").hidden = !!store.get("notice");
 $("chips").innerHTML = Object.entries(CATS).map(([k, n]) => `<button type="button" data-cat="${k}">${n}</button>`).join("");
 if (at() - Date.parse(DATA.built) > 45 * DAY) say("This data was last checked on " + dateText(Date.parse(DATA.built)) + ". Rules may have changed. Check the signs.");
