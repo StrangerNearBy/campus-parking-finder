@@ -10,7 +10,7 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:calc(4px + env(safe-area-inset-top));background:linear-gradient(90deg,var(--red) 70%,var(--gold) 70%);z-index:30}
+body::before{content:"";position:absolute;inset:0 0 auto;height:calc(4px + env(safe-area-inset-top));background:linear-gradient(90deg,var(--red) 70%,var(--gold) 70%);z-index:30}
 button,select,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation}
 p,h1,h2,h3,ul,dl,dd{margin:0;padding:0}
