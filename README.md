@@ -2,6 +2,8 @@
 
 A phone-first web app that finds the closest place you can legally park at the University of Maryland, College Park. Search for a building, choose your permit and how long you are staying, and it shows the nearest free and paid options for that time.
 
+**Live site: <https://strangernearby.github.io/campus-parking-finder/>**
+
 It is a static site with no accounts, no server and no build tools. The app currently shows the working name "TerpPark".
 
 > Independent project. Not affiliated with, approved by or sponsored by the University of Maryland. Rules change, so always follow the posted sign.
@@ -65,6 +67,10 @@ The second command asks both engines the same 8,400 questions and must report `0
 The rules exist in both `rules_engine.py` and `engine.js`, so change them together. The app warns people when its data is more than 45 days old.
 
 To keep the interface consistent, follow the sizes in [docs/design.md](docs/design.md).
+
+## Publish
+
+Commit your changes, then run `./deploy.sh`. It copies the site files to the `gh-pages` branch, which GitHub Pages serves. It needs the [GitHub CLI](https://cli.github.com), signed in.
 
 ## Known limits
 
