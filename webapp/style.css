@@ -165,12 +165,14 @@ button,.card,.btn-round,.go a{transition:background var(--fast),color var(--fast
 @keyframes down{to{transform:translateY(100%)}}
 @keyframes drop{from{transform:translateY(-8px);opacity:0}}
 .open-sheet #scrim{opacity:1;visibility:visible}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;position:sticky;top:-4px;margin:0 -16px;padding:4px 16px 4px 2px;background:var(--bg);z-index:2}
-.bar::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--edge);margin:4px calc(50% - 18px) 0}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:4px;position:sticky;top:-4px;margin:0 -16px;padding:4px 16px 8px 4px;background:var(--bg);border-bottom:1px solid transparent;transition:border-color var(--fast);z-index:2}
+.bar.on{border-color:var(--line)}
+.bar::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--edge);grid-column:1/-1;margin:4px auto;transform:translateX(6px)}
 #back{width:44px;height:44px;display:grid;place-items:center}
 #link{width:100%;min-height:44px;margin:8px 0;padding:0 12px;border:1px solid var(--edge);border-radius:var(--r-m);background:var(--card);font-size:17px}
-#sheet h1{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:32px;margin-bottom:4px}
-#sheet h1 .badge{font-size:20px;line-height:32px;padding:0 14px}
+#sheet h1{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:24px;text-wrap:pretty}
+#sheet h1 .badge{font-size:15px;line-height:22px;padding:0 10px}#sheet h1 .badge:first-child{margin-left:0}
+.what .sub{line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#share{margin-left:8px}
 #sheet h2{font-size:17px;font-weight:600;margin:24px 0 8px}
 #sheet h2+.box{margin-top:0}
 .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:15px;margin-top:8px;color:var(--text)}
@@ -211,6 +213,7 @@ details.box p,details.box li{font-size:15px;margin-top:8px;overflow-wrap:anywher
 #app[data-view=map] .seg{margin-bottom:8px}
 #app[data-view=map] .panel{padding-bottom:11px}#app[data-view=map] .tiles{margin-top:8px}
 @media (max-width:380px){.tiles{gap:4px}.tiles button{padding-inline:0}}
+@media (max-width:389px){.what .sub{white-space:normal}}
 @media (max-width:350px){.panel{padding-inline:11px}#when .i{display:none}.sign{grid-template-columns:92px 1fr;gap:12px}}
 
 @media (min-width:900px){
@@ -221,7 +224,8 @@ details.box p,details.box li{font-size:15px;margin-top:8px;overflow-wrap:anywher
   #app[data-view=map] :is(.toggles,.who):not([hidden]){display:grid}#app[data-view=map] :is(.notice:not([hidden])){display:flex}#app[data-view=map] #list{display:block}
   #mapwrap{display:block;grid-area:1/2}
   .seg,#scrim,.bar::before{display:none}
-  #sheet{position:relative;inset:auto;grid-area:1/1;z-index:10;max-width:none;max-height:none;border-radius:0;padding-top:12px;animation:side .2s var(--ease)}
+  .bar{top:0;padding-top:12px}
+  #sheet{position:relative;inset:auto;grid-area:1/1;z-index:10;margin:0;max-width:none;max-height:none;border-radius:0;padding-top:0;animation:side .2s var(--ease)}
   #sheet.closing{animation:side .15s ease-in reverse forwards}
   @keyframes side{from{transform:translateX(-24px);opacity:0}}
   .app-full #app{grid-template-columns:0 1fr!important}

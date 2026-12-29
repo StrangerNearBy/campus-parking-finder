@@ -321,7 +321,7 @@ function costs(st, price, t) {
   const list = [2, 4, 8].map(h => [hours(h * 60), st.leaveBy !== null && t + h * 60 * MIN > st.leaveBy ? "Too long" : price(h * 60)]);
   return st.allowed && list.some(([, n]) => n > 0) ? facts(list.map(([h, n]) => [h, n === "Too long" ? n : n ? "About $" + n : "Free"])) + `<p class="fine after">If you park ${S.time === null ? "now" : "at " + clock(minutes(t))}.</p>` : "";
 }
-const from = d => `<p class="sub">${far(d)} from ${esc(S.dest.n)}, about a ${walk(d)}-minute walk</p>`;
+const from = d => `<p class="sub">${dist(d)} from ${esc(S.dest.n)}</p>`;
 const linkify = s => esc(s).replace(/https:\/\/[^\s;&]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace("https://", "")}</a>`);
 
 const PLAIN = {
@@ -517,7 +517,8 @@ function route() {
     if (!was) { opener = document.activeElement; openedAt = Date.now(); }
     if (document.body.classList.contains("app-full") && wide.matches) toggleFull();
     html = html.replace(/ (AM|PM)\b/g, "\u00a0$1"); // keep "4 PM" on one line
-    sheet.innerHTML = `<div class="bar"><button type="button" id="back" aria-label="Back to results"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button>${kind === "lot" || kind === "off" ? `<button type="button" id="share" class="btn-soft" aria-live="polite">Share</button>` : ""}</div><input id="link" readonly hidden aria-label="Link to copy">` + html;
+    const [title] = html.match(/^<h1>.*?<\/h1>(<p class="sub">.*?<\/p>)?/s); // the name and distance stay in the bar while the page scrolls
+    sheet.innerHTML = `<div class="bar"><button type="button" id="back" aria-label="Back to results"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button><div class="what">${title}</div>${kind === "lot" || kind === "off" ? `<button type="button" id="share" class="btn-soft" aria-live="polite">Share</button>` : ""}</div><input id="link" readonly hidden aria-label="Link to copy">` + html.slice(title.length);
     clearTimeout(shutting); sheet.classList.remove("closing"); sheet.style.transform = ""; sheet.hidden = false; sheet.scrollTop = 0; sheet.focus({ preventScroll: true });
     if (map && item && wide.matches) map.panTo([item.lat, item.lon]);
   } else if (was) {
@@ -627,6 +628,7 @@ $("list").addEventListener("input", e => { if (e.target.id === "carnote") store.
 $("full").addEventListener("click", toggleFull);
 $("notice-x").addEventListener("click", () => { $("notice").hidden = true; store.set("notice", 1); });
 $("scrim").addEventListener("click", closeSheet);
+$("sheet").addEventListener("scroll", () => $("sheet").querySelector(".bar")?.classList.toggle("on", $("sheet").scrollTop > 4), { passive: true });
 $("sheet").addEventListener("click", e => {
   if (e.target.closest("#back")) closeSheet();
   if (e.target.closest("#share")) share(e.target.closest("#share"));
