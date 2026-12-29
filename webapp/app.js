@@ -474,7 +474,7 @@ function aboutSheet() {
 }
 
 /* ---------- navigation: the address holds what is open, so the phone's back button closes it ---------- */
-let opener = null, inApp = false, shutting, openedAt = 0;
+let tipDue = false, opener = null, inApp = false, shutting, openedAt = 0;
 /* ---------- shared links: #lot/ID?to=lat,lon&time=2027-02-02T18:30 (after the #, so it never reaches a server) ---------- */
 function shareLink() {
   const q = [];
@@ -628,7 +628,7 @@ $("list").addEventListener("click", e => {
 });
 $("list").addEventListener("input", e => { if (e.target.id === "carnote") store.set("parked", { ...store.get("parked"), note: e.target.value }); });
 $("full").addEventListener("click", toggleFull);
-$("notice-x").addEventListener("click", () => { $("notice").hidden = true; store.set("notice", 3); });
+$("notice-x").addEventListener("click", () => { $("notice").hidden = true; $("tip").hidden = !tipDue; }); // the notice is back on the next load, on purpose
 $("scrim").addEventListener("click", closeSheet);
 $("sheet").addEventListener("scroll", () => $("sheet").querySelector(".bar")?.classList.toggle("on", $("sheet").scrollTop > 4), { passive: true });
 $("sheet").addEventListener("click", e => {
@@ -693,12 +693,12 @@ $("theme").addEventListener("click", () => {
 dark.addEventListener("change", () => { if (!store.get("theme")) setTheme(dark.matches ? "dark" : "light"); });
 setTheme(root.dataset.theme);
 try { localStorage.removeItem("terppark.car"); } catch {} // older saves could come from an accidental double tap
-$("notice").hidden = store.get("notice") === 3; // 3: the wording from Dec 29, 2026; people who closed the older one see it once
-// From the second visit, once: how to keep the app on the home screen. Not when it already runs from there.
+try { localStorage.removeItem("terppark.notice"); } catch {} // it used to stay closed
+// From the second visit, after the notice is closed and until this is closed too: how to keep the app on the home screen. Not when it already runs from there.
 { const visits = (store.get("visits") || 0) + 1, phone = /iPhone|iPad/.test(navigator.userAgent) ? "Tap Share, then Add to Home Screen, to open TerpPark like an app." : /Android/.test(navigator.userAgent) ? "Open the browser menu, then Add to Home screen, to open TerpPark like an app." : "";
   store.set("visits", visits); $("tip").firstElementChild.textContent = phone;
-  $("tip").hidden = !phone || visits < 2 || !$("notice").hidden || !!store.get("tip") || matchMedia("(display-mode:standalone)").matches || !!navigator.standalone; }
-$("tip-x").addEventListener("click", () => { $("tip").hidden = true; store.set("tip", 1); });
+  tipDue = !!phone && visits > 1 && !store.get("tip") && !matchMedia("(display-mode:standalone)").matches && !navigator.standalone; }
+$("tip-x").addEventListener("click", () => { $("tip").hidden = true; tipDue = false; store.set("tip", 1); });
 $("chips").innerHTML = Object.entries(CATS).map(([k, n]) => `<button type="button" data-cat="${k}">${n}</button>`).join("");
 if (at() - Date.parse(DATA.built) > 45 * DAY) say("This data was last checked on " + dateText(Date.parse(DATA.built)) + ". Rules may have changed. Check the signs.");
 drawSetup(); initMap(); draw(); route();
