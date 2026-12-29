@@ -15,9 +15,10 @@ U = [{"role": "visitor"}, {"role": "visitor", "ada_placard": True}, {"role": "st
      {"role": "faculty_staff", "permit_lots": ["Y"], "ada_placard": True}, {"role": "faculty_staff", "permit_lots": ["Z"]}]
 U += [{"role": "student", "student_type": t, "permit_lots": [l]} for t in ("commuter", "resident", "overnight") for l in ("1a", "3", "11b", "SDG", "19", "2a")]
 start = datetime.combine(date.today(), datetime.min.time())
+ahead = [x for x in e.events if x["end"] >= start]
 def when():
-    if random.random() < .25:  # lean on game days, where most rules meet
-        g = random.choice([x for x in e.events if x["end"] >= start])
+    if ahead and random.random() < .25:  # lean on game days, where most rules meet
+        g = random.choice(ahead)
         return (g["start"] + timedelta(minutes=random.randrange(-600, 900))).replace(second=0)
     return start + timedelta(minutes=random.randrange(330 * 1440))
 cases = []

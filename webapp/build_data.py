@@ -18,6 +18,7 @@ ms = lambda dt: None if dt is None else int((dt - datetime(1970, 1, 1)).total_se
 day = lambda d: ms(datetime.combine(d, datetime.min.time()))
 eng = RulesEngine()
 today = date.today()
+RULES_CHECKED = "2026-12-28"  # change only after re-reading the official parking rules; the app warns 45 days later
 
 sources = []
 def src(s):
@@ -135,7 +136,7 @@ try:  # station ids are needed for live counts; without them the app shows the d
     req = urllib.request.Request("https://gbfs.capitalbikeshare.com/gbfs/en/station_information.json", headers={"User-Agent": "Mozilla/5.0"})
     stations = json.load(urllib.request.urlopen(req, timeout=20))["data"]["stations"]
 except OSError as err:
-    print("bikeshare ids not refreshed:", err); stations = []
+    sys.exit("Stopped, data.js not changed. Bikeshare stations could not be read: %s" % err)
 for c in J("capital_bikeshare.json"):
     near = min(stations, key=lambda s: (s["lat"] - c["lat"]) ** 2 + (s["lon"] - c["lon"]) ** 2, default=None)
     close = near and abs(near["lat"] - c["lat"]) < .001 and abs(near["lon"] - c["lon"]) < .001
@@ -149,7 +150,7 @@ for f in J("exports/parking_lot_outlines.geojson")["features"]:
     outlines.setdefault(f["properties"]["lot"], []).extend([[[round(y, 5), round(x, 5)] for x, y, *_ in ring] for ring in p] for p in polys)
 
 colours = {k: "rgb(%d,%d,%d)" % tuple(v) for k, v in J("pdf_colour_check.json")["reference"].items()}
-out = {"built": today.isoformat(), "lots": lots, "events": events, "closures": closures, "holidays": holidays, "periods": periods,
+out = {"built": RULES_CHECKED, "gamesChecked": sched["retrieved"], "lots": lots, "events": events, "closures": closures, "holidays": holidays, "periods": periods,
        "permitLots": {k: sorted(v) for k, v in eng.permit_lots.items()}, "games": games, "places": places, "off": off, "moto": moto,
        "bikes": bikes, "outlines": outlines, "colours": colours, "sources": sources}
 with open(os.path.join(HERE, "data.js"), "w") as f:
