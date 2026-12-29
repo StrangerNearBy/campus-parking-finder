@@ -50,7 +50,7 @@ def label(r):
         return r["name"].split(" (")[0], "Visitor parking"
     m = re.match(r"PAY-\d+: (.+) \((.+)\)$", r["id"])
     if not m:
-        return r["name"], None
+        return (r["id"].title() + " lot" if r["id"].endswith(" HALL") else r["name"]), None  # "SHOEMAKER HALL" is a place, not a lot code
     name = m[1].replace("Severn Bulding", "Severn Building").replace("Center/ Pool", "Center / Pool").replace("Lane-North", "Lane North")
     return ("Lot " + name if name in {x["id"] for x in eng.doc["lots"]} else name), TYPES[m[2]]
 

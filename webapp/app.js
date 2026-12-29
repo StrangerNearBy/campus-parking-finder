@@ -33,8 +33,8 @@ const spaces = n => n.toLocaleString("en-US") + (n === 1 ? " space" : " spaces")
 const isOpen = l => l.restriction === "Unrestricted after 4PM";
 const codeOf = l => l.kind === "lot" || l.kind === "garage_lot" ? l.id : null;
 const badge = l => `<span class="badge${isOpen(l) ? " open" : ""}">${esc(l.id)}</span>`;
-const title = l => l.kind === "garage_lot" ? badge(l) + " " + esc(l.garage) : l.kind === "lot" ? "Lot " + badge(l) : esc(l.name);
-const fullName = l => codeOf(l) ? "Lot " + l.id : l.name + (l.type ? ", " + l.type.toLowerCase() : "");
+const title = l => l.kind === "garage_lot" ? badge(l) + " " + esc(l.garage) : l.kind === "lot" && !/ HALL$/.test(l.id) ? "Lot " + badge(l) : esc(l.name);
+const fullName = l => codeOf(l) && !/ HALL$/.test(l.id) ? "Lot " + l.id : l.name + (l.type ? ", " + l.type.toLowerCase() : "");
 const state = st => st.allowed ? (st.pay ? "pay" : "free") : "no";
 
 function statusWords(l, st, t) {
@@ -202,7 +202,7 @@ function carCard() {
   const line = !st.allowed ? `<p class="late">Your car may need to move. ${esc(st.reason)}</p>`
     : leave !== null && leave <= t ? `<p class="late">Your time ended ${moment(leave, t)}. Check the sign.</p>`
     : `<p>${leave === null ? "You can stay for at least a week." : "Leave by " + moment(leave, t) + "."}${st.pay ? " You need to pay now." : st.next?.pay ? " Payment starts " + moment(st.until, t) + "." : ""}</p>`;
-  return `<div class="car"><strong>Your car: ${esc(fullName(l))}</strong>${line}<div class="row"><a href="#lot/${encodeURIComponent(l.id)}">Find my car</a><button type="button" id="left">I have left</button></div></div>`;
+  return `<div class="car"><strong>Your car: ${esc(fullName(l))}</strong>${line}<div class="row"><a href="#lot/${encodeURIComponent(l.id)}">Find my car</a><button type="button" id="left">Remove</button></div></div>`;
 }
 
 /* ---------- map ---------- */
@@ -397,7 +397,7 @@ function aboutSheet() {
 }
 
 /* ---------- navigation: the address holds what is open, so the phone's back button closes it ---------- */
-let opener = null, inApp = false, shutting;
+let opener = null, inApp = false, shutting, openedAt = 0;
 /* ---------- shared links: #lot/ID?to=lat,lon&time=2027-02-02T18:30 (after the #, so it never reaches a server) ---------- */
 function shareLink() {
   const q = [];
@@ -439,7 +439,7 @@ function route() {
   const sheet = $("sheet"), was = !sheet.hidden;
   $("home").inert = !!html; document.body.classList.toggle("open-sheet", !!html);
   if (html) {
-    if (!was) opener = document.activeElement;
+    if (!was) { opener = document.activeElement; openedAt = Date.now(); }
     if (document.body.classList.contains("app-full") && wide.matches) toggleFull();
     html = html.replace(/ (AM|PM)\b/g, "\u00a0$1"); // keep "4 PM" on one line
     sheet.innerHTML = `<div class="bar"><button type="button" id="back" aria-label="Back to results"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button>${kind === "lot" || kind === "off" ? `<button type="button" id="share" class="btn-soft" aria-live="polite">Share</button>` : ""}</div><input id="link" readonly hidden aria-label="Link to copy">` + html;
@@ -551,6 +551,8 @@ $("sheet").addEventListener("click", e => {
   const id = e.target.closest("[data-park]")?.dataset.park;
   if (id) { store.set("car", { id, t: ENGINE.nowInCollegePark() }); if (S.mode !== "car" || S.cat) Object.assign(S, { mode: "car", cat: null, filter: "all" }); draw(); closeSheet(); if (!wide.matches) { if (S.view === "map") setView("list"); document.querySelector(".car")?.scrollIntoView({ block: "center" }); } }
 });
+// A double tap on a card would otherwise press whatever appears under the finger, such as "I parked here".
+$("sheet").addEventListener("click", e => { if (e.detail && Date.now() - openedAt < 800 && !e.target.closest("#back")) { e.preventDefault(); e.stopPropagation(); } }, true);
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
 addEventListener("hashchange", e => { inApp = !!location.hash && !new URL(e.oldURL).hash; route(); });
 setInterval(() => { if (S.time === null && !document.hidden && $("sheet").hidden && !$("home").contains(document.activeElement)) draw(); }, 60000); // keep "now" current on an open screen
