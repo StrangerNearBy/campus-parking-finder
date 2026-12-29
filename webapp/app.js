@@ -628,7 +628,7 @@ $("list").addEventListener("click", e => {
 });
 $("list").addEventListener("input", e => { if (e.target.id === "carnote") store.set("parked", { ...store.get("parked"), note: e.target.value }); });
 $("full").addEventListener("click", toggleFull);
-$("notice-x").addEventListener("click", () => { $("notice").hidden = true; store.set("notice", 2); });
+$("notice-x").addEventListener("click", () => { $("notice").hidden = true; store.set("notice", 3); });
 $("scrim").addEventListener("click", closeSheet);
 $("sheet").addEventListener("scroll", () => $("sheet").querySelector(".bar")?.classList.toggle("on", $("sheet").scrollTop > 4), { passive: true });
 $("sheet").addEventListener("click", e => {
@@ -693,7 +693,7 @@ $("theme").addEventListener("click", () => {
 dark.addEventListener("change", () => { if (!store.get("theme")) setTheme(dark.matches ? "dark" : "light"); });
 setTheme(root.dataset.theme);
 try { localStorage.removeItem("terppark.car"); } catch {} // older saves could come from an accidental double tap
-$("notice").hidden = store.get("notice") === 2; // 2: the wording from Dec 29, 2026; people who closed the older one see it once
+$("notice").hidden = store.get("notice") === 3; // 3: the wording from Dec 29, 2026; people who closed the older one see it once
 // From the second visit, once: how to keep the app on the home screen. Not when it already runs from there.
 { const visits = (store.get("visits") || 0) + 1, phone = /iPhone|iPad/.test(navigator.userAgent) ? "Tap Share, then Add to Home Screen, to open TerpPark like an app." : /Android/.test(navigator.userAgent) ? "Open the browser menu, then Add to Home screen, to open TerpPark like an app." : "";
   store.set("visits", visits); $("tip").firstElementChild.textContent = phone;

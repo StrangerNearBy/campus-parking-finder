@@ -40,7 +40,11 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
 <div id="app" data-view="list">
   <section id="home" aria-label="Find parking">
     <div id="notice" class="notice" hidden>
-      <p>Check the posted signs before you park. This is an unofficial guide made by a UMD student. We are not responsible for parking tickets, towing or any legal issues.</p>
+      <div>
+        <strong>Check the posted signs before you park</strong>
+        <p>Unofficial guide made by a UMD student, still in beta. Information may be wrong or out of date. We are not responsible for tickets, towing or legal issues.</p>
+        <a href="#about">Details</a>
+      </div>
       <button type="button" id="notice-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
 

@@ -35,7 +35,10 @@ header{display:flex;align-items:center;gap:8px;min-height:48px;margin-bottom:8px
 .btn-round .i{width:17px;height:17px}
 .btn-soft{min-height:44px;padding:0 16px;border-radius:var(--r-m);background:var(--soft);font-weight:500;font-size:15px}
 .notice{display:flex;align-items:center;gap:4px;background:var(--tip);border:1px solid var(--tip-line);border-radius:var(--r-l);padding:0 0 0 15px;margin:0 0 12px;font-size:13px;color:var(--tip-ink)}
-#notice{padding-block:8px;align-items:flex-start}#notice button{margin:-4px 0}.notice p{flex:1}.notice button{width:44px;height:44px;display:grid;place-items:center}.notice .i{width:17px;height:17px}
+#notice{position:relative;padding:12px 15px}#notice button{position:absolute;top:0;right:0}
+#notice strong{display:block;padding-right:32px;font-size:15px;font-weight:600;line-height:20px}#notice p{margin-top:4px;line-height:19px;text-wrap:pretty}
+#notice a{display:inline-block;position:relative;margin-top:8px;font-weight:500;line-height:20px;text-underline-offset:3px}#notice a::after{content:"";position:absolute;inset:-12px -16px}
+.notice p{flex:1}.notice button{width:44px;height:44px;display:grid;place-items:center}.notice .i{width:17px;height:17px}
 
 .search{position:relative;margin:0 0 12px}
 .search>.i{position:absolute;left:16px;top:14px;color:var(--mute);pointer-events:none}
