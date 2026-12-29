@@ -91,7 +91,7 @@ function lotCard(r, cls = "", label = "") {
   if (l.gated) meta.push("Gated");
   if (l.ev) meta.push("EV charging");
   if (l.adaUnclear && !S.setup.ada) meta.push(`<span class="warn">May be ADA only</span>`);
-  else if (!l.ok || l.conflict || l.unknown || l.inferred || l.offMap || l.noPick) meta.push(`<span class="warn">Check sign</span>`);
+  else if (!l.ok || l.conflict || l.unknown || l.inferred || l.offMap) meta.push(`<span class="warn">Check sign</span>`);
   return `<a class="card ${cls}" href="#lot/${encodeURIComponent(l.id)}">${label && `<p class="label">${label}</p>`}<div class="row"><h3>${title(l)}</h3><span class="dist">${dist(r.dist)}</span></div>${statusHtml(l, r.st, at(), true)}${meta.length ? `<p class="sub">${meta.join(" · ")}</p>` : ""}</a>`;
 }
 function cityStatus(c) {
@@ -138,6 +138,7 @@ function compute() {
     R = find(S.setup.stay);
     // Nothing lasts the whole stay: still name the closest spot usable now, and say when to leave.
     if (!R.free && !R.paid) R = { ...find(30), short: true };
+    R.rows = R.rows.filter(r => !r.lot.noPick); // pay entry UMD does not list for visitors
     R.off = off;
   } else {
     const src = S.mode === "bike" ? DATA.bikes : DATA.moto.map(m => ({ k: "moto", ...m }));
@@ -333,11 +334,12 @@ function payText(l, price) {
 }
 function lotSheet(l) {
   const t = at(), st = E.canPark(l, t, user()), d = Math.min(...l.pts.map(p => onFoot(p[0], p[1])));
+  if (l.noPick) return `<h1>${title(l)}</h1>${from(d)}<div class="box"><p class="warn">UMD's visitor page does not list this garage for visitor parking. Do not park here as a visitor unless a sign says you can.</p><p>With a Lot 6 permit, see <a href="#lot/6">Lot 6</a>.</p></div>${go(l.lat, l.lon)}`;
   const code = codeOf(l), open = isOpen(l), cur = l.windows.find(w => w.d.includes(DAYS[new Date(t).getUTCDay()]) && w.s <= minutes(t) && minutes(t) < w.e);
   const override = ["event", "closed", "holiday", "break"].includes(st.why);
   const price = st.price || l.windows.find(w => w.price)?.price;
   const commuter = l.windows.some(w => w.cb || w.a.includes("anyone_except_commuter"));
-  const warnings = [...new Set(st.warnings)], notes = l.kind === "garage_visitor" || l.offMap || l.noPick ? l.notes : [];
+  const warnings = [...new Set(st.warnings)], notes = l.kind === "garage_visitor" || l.offMap ? l.notes : [];
   if (l.inferred) warnings.unshift("UMD does not say who can park here outside those permit hours. We treat it as open, so check the sign.");
   if (l.conflict) warnings.unshift("UMD's sources disagree about this lot, so we show the stricter rule.");
   const unclear = l.adaUnclear && !S.setup.ada && `<p class="warn">This lot may be for ADA placards only. UMD's sources are not clear, so read the sign before you park.</p>`;
@@ -487,7 +489,7 @@ function toggleFull() { const on = document.body.classList.toggle("app-full"); $
 
 /* ---------- search ---------- */
 const INDEX = DATA.places.filter(p => p.c !== "ev" && p.c !== "zipcar").map(p => ({ p, name: p.n, sub: p.sub + (p.code ? ", code " + p.code : ""), tag: p.num || (p.c === "shuttle" ? "Bus" : ""), keys: [p.num, p.code].filter(Boolean).map(norm) }))
-  .concat(DATA.lots.map(l => ({ l, name: fullName(l) + (codeOf(l) && l.garage ? ", " + l.garage : ""), sub: codeOf(l) ? (l.who || "UMD") + " lot" : "Visitor pay parking", tag: codeOf(l) && l.id.length < 5 ? l.id : "P", keys: codeOf(l) ? [norm(l.id), "lot " + norm(l.id), "lot" + norm(l.id)] : [] })),
+  .concat(DATA.lots.filter(l => !l.noPick).map(l => ({ l, name: fullName(l) + (codeOf(l) && l.garage ? ", " + l.garage : ""), sub: codeOf(l) ? (l.who || "UMD") + " lot" : "Visitor pay parking", tag: codeOf(l) && l.id.length < 5 ? l.id : "P", keys: codeOf(l) ? [norm(l.id), "lot " + norm(l.id), "lot" + norm(l.id)] : [] })),
     DATA.off.map(o => ({ o, name: o.name, sub: "Off-campus parking", tag: "P", keys: [] })));
 let hits = [], cursor = -1;
 function search() {
