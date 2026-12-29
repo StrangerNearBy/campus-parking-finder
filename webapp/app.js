@@ -454,7 +454,7 @@ function aboutSheet() {
   const sources = (h, list) => `<h2>${h}</h2><div class="box"><ul>${list.map(([url, name]) => `<li>${link(esc(url), esc(name))}</li>`).join("")}</ul></div>`;
   return `<h1>About and credits</h1>
   ${box("Not an official app", "This is an independent, free guide. It is not run, approved or sponsored by the University of Maryland or by any other organization named here.")}
-  ${box("Check the sign first", "Parking rules, prices and closures change, and this app may be wrong or out of date. It comes as is, with no guarantee. The posted sign and the parking operator always decide.", "You are responsible for where you park, including any ticket or tow.")}
+  ${box("Check the sign first", "Parking rules, prices and closures change, and this app may be wrong or out of date. It comes as is, with no guarantee. The posted sign and the parking operator always decide.", "This is an unofficial guide made by a UMD student. You are responsible for where you park. We are not responsible for parking tickets, towing or any legal issues.")}
   ${sources("UMD transportation", [
     ["https://transportation.umd.edu/parking", "Parking home page"], ["https://transportation.umd.edu/parking/maps/umd-campus-parking-map", "Campus parking map 2026"], ["https://transportation.umd.edu/sites/default/files/2026-08/map_overnight.pdf", "Overnight parking map"], ["https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf", "Parking regulations 2026-27"],
     ["https://transportation.umd.edu/parking/visitors", "Visitor parking"], ["https://transportation.umd.edu/parking/students", "Student parking"], ["https://transportation.umd.edu/parking/faculty-staff", "Faculty and staff parking"], ["https://transportation.umd.edu/parking/accessible-parking", "Accessible parking"],
@@ -628,7 +628,7 @@ $("list").addEventListener("click", e => {
 });
 $("list").addEventListener("input", e => { if (e.target.id === "carnote") store.set("parked", { ...store.get("parked"), note: e.target.value }); });
 $("full").addEventListener("click", toggleFull);
-$("notice-x").addEventListener("click", () => { $("notice").hidden = true; store.set("notice", 1); });
+$("notice-x").addEventListener("click", () => { $("notice").hidden = true; store.set("notice", 2); });
 $("scrim").addEventListener("click", closeSheet);
 $("sheet").addEventListener("scroll", () => $("sheet").querySelector(".bar")?.classList.toggle("on", $("sheet").scrollTop > 4), { passive: true });
 $("sheet").addEventListener("click", e => {
@@ -693,7 +693,7 @@ $("theme").addEventListener("click", () => {
 dark.addEventListener("change", () => { if (!store.get("theme")) setTheme(dark.matches ? "dark" : "light"); });
 setTheme(root.dataset.theme);
 try { localStorage.removeItem("terppark.car"); } catch {} // older saves could come from an accidental double tap
-$("notice").hidden = !!store.get("notice");
+$("notice").hidden = store.get("notice") === 2; // 2: the wording from Dec 29, 2026; people who closed the older one see it once
 // From the second visit, once: how to keep the app on the home screen. Not when it already runs from there.
 { const visits = (store.get("visits") || 0) + 1, phone = /iPhone|iPad/.test(navigator.userAgent) ? "Tap Share, then Add to Home Screen, to open TerpPark like an app." : /Android/.test(navigator.userAgent) ? "Open the browser menu, then Add to Home screen, to open TerpPark like an app." : "";
   store.set("visits", visits); $("tip").firstElementChild.textContent = phone;

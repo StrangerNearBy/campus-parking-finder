@@ -39,16 +39,16 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
 
 <div id="app" data-view="list">
   <section id="home" aria-label="Find parking">
+    <div id="notice" class="notice" hidden>
+      <p>Check the posted signs before you park. This is an unofficial guide made by a UMD student. We are not responsible for parking tickets, towing or any legal issues.</p>
+      <button type="button" id="notice-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+
     <header>
       <a class="brand" href="#"><span class="mark">P</span>TerpPark</a><span class="beta">Beta</span>
       <button type="button" id="theme" aria-label="Dark mode"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <a class="btn-round" href="#rules">Rules</a>
     </header>
-
-    <div id="notice" class="notice" hidden>
-      <p>Not affiliated with UMD. Always follow the posted sign.</p>
-      <button type="button" id="notice-x" aria-label="Dismiss notice"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
-    </div>
 
     <div id="tip" class="notice" hidden>
       <p></p>
