@@ -450,10 +450,10 @@ function route() {
     if (document.body.classList.contains("app-full") && wide.matches) toggleFull();
     html = html.replace(/ (AM|PM)\b/g, "\u00a0$1"); // keep "4 PM" on one line
     sheet.innerHTML = `<div class="bar"><button type="button" id="back" aria-label="Back to results"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button>${kind === "lot" || kind === "off" ? `<button type="button" id="share" class="btn-soft" aria-live="polite">Share</button>` : ""}</div><input id="link" readonly hidden aria-label="Link to copy">` + html;
-    clearTimeout(shutting); sheet.classList.remove("closing"); sheet.hidden = false; sheet.scrollTop = 0; sheet.focus({ preventScroll: true });
+    clearTimeout(shutting); sheet.classList.remove("closing"); sheet.style.transform = ""; sheet.hidden = false; sheet.scrollTop = 0; sheet.focus({ preventScroll: true });
     if (map && item && wide.matches) map.panTo([item.lat, item.lon]);
   } else if (was) {
-    sheet.classList.add("closing"); clearTimeout(shutting);
+    sheet.style.animation = ""; sheet.classList.add("closing"); clearTimeout(shutting); // slides away from wherever the finger left it
     shutting = setTimeout(() => { sheet.hidden = true; sheet.classList.remove("closing"); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : wide.matches ? 150 : 200);
     if (opener?.isConnected) opener.focus({ preventScroll: true }); }
   drawMap();
@@ -560,6 +560,31 @@ $("sheet").addEventListener("click", e => {
 });
 // A double tap on a card would otherwise press whatever appears under the finger, such as "I parked here".
 $("sheet").addEventListener("click", e => { if (e.detail && Date.now() - openedAt < 800 && !e.target.closest("#back")) { e.preventDefault(); e.stopPropagation(); } }, true);
+// Drag the sheet down to close it: from the top bar any time, or from anywhere once it is scrolled to the top.
+let drag = null; // null: no touch, or a touch that is scrolling
+$("sheet").addEventListener("touchstart", e => {
+  const t = e.touches[0]; if (drag?.on) settle();
+  drag = wide.matches || e.touches.length > 1 || $("sheet").classList.contains("closing") ? null : { x: t.clientX, y: t.clientY, bar: !!e.target.closest(".bar"), on: false, dy: 0, speed: 0, at: e.timeStamp };
+}, { passive: true });
+$("sheet").addEventListener("touchmove", e => {
+  if (!drag) return;
+  const sheet = $("sheet"), dx = e.touches[0].clientX - drag.x, dy = e.touches[0].clientY - drag.y;
+  if (!drag.on) {
+    if (!dx && !dy) return;
+    if (dy <= Math.abs(dx) || !(drag.bar || sheet.scrollTop <= 0)) { drag = null; return; }
+    drag.on = true; sheet.style.animation = sheet.style.transition = "none";
+  }
+  e.preventDefault(); // Safari would scroll the page instead
+  drag.speed = (dy - drag.dy) / Math.max(1, e.timeStamp - drag.at); drag.at = e.timeStamp; drag.dy = dy;
+  sheet.style.transform = `translateY(${Math.max(0, dy)}px)`;
+}, { passive: false });
+function settle() { $("sheet").style.transition = "transform .2s var(--ease)"; $("sheet").style.transform = ""; }
+$("sheet").addEventListener("touchend", e => {
+  const d = drag; drag = null; if (!d?.on) return;
+  const flick = d.dy > 30 && d.speed > .35 && e.timeStamp - d.at < 60;
+  if (d.dy > 110 || flick) closeSheet(); else settle();
+});
+$("sheet").addEventListener("touchcancel", () => { if (drag?.on) settle(); drag = null; });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
 addEventListener("hashchange", e => { inApp = !!location.hash && !new URL(e.oldURL).hash; route(); });
 setInterval(() => { if (S.time === null && !document.hidden && $("sheet").hidden && !$("home").contains(document.activeElement)) draw(); }, 60000); // keep "now" current on an open screen
