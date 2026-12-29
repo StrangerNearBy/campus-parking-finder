@@ -25,8 +25,8 @@ function moment(t, ref) {
   return (days < 7 ? DAYS[new Date(d).getUTCDay()] : dateText(d) + ",") + " " + clock(m);
 }
 const dateText = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
-// 80 meters a minute, a normal walking pace
-const walk = d => Math.max(1, Math.round(d / 80));
+// 73 meters a minute (2.7 mph), the pace Google Maps used on eight campus walks
+const walk = d => Math.max(1, Math.round(d / 73));
 const far = d => d < 160 ? Math.max(10, Math.round(d * .328084) * 10) + " ft" : (d / 1609.344).toFixed(1) + " mi";
 const dist = d => far(d) + " · " + walk(d) + " min";
 const spaces = n => n.toLocaleString("en-US") + (n === 1 ? " space" : " spaces");
