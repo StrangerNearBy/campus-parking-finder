@@ -71,6 +71,9 @@ PERMIT_TIME_LIMITS = {
 UNCLEAR_ADA_LOTS = {"bb", "d", "e", "gg2"}
 # UMD's campus map data shows a pay station here, but UMD's visitor page names four visitor garages and this is not one. Listed, never recommended.
 NOT_A_VISITOR_GARAGE = "PAY-40"
+# In UMD's campus map data, but not within 35 m of any mark on UMD's visitor parking map (updated 9/24). Listed with "Check sign", never recommended.
+# The College of Education page also leaves out PAY-14, the pay station at its own building.
+NOT_ON_VISITOR_MAP = {"PAY-%02d" % n for n in (8, 9, 10, 11, 12, 13, 14, 15, 17, 23, 26, 31, 35, 37)}
 
 
 def _to_min(hhmm):
@@ -725,7 +728,7 @@ class RulesEngine:
             verified = rec.get("verified_on_2026_map", False)
             gate_ok = not rec.get("gated") or self._holds(rec, user, dt)
             gate_ok = gate_ok and (_norm(rec["id"]) not in UNCLEAR_ADA_LOTS or bool(user.get("ada_placard")) or self._holds(rec, user, dt))
-            gate_ok = gate_ok and not rec["id"].startswith(NOT_A_VISITOR_GARAGE)
+            gate_ok = gate_ok and not rec["id"].startswith(NOT_A_VISITOR_GARAGE) and rec["id"][:6] not in NOT_ON_VISITOR_MAP
             if st["allowed"] and verified and gate_ok and long_enough(st):
                 pays = st["pay"] or not lasts(st["until"])   # free now but paid before the stay ends counts as paid
                 if not pays and nearest_free is None:
