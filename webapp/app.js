@@ -7,9 +7,11 @@ const iso = t => new Date(t).toISOString().slice(0, 10);
 const LOTS = Object.fromEntries(DATA.lots.map(l => [l.id, l]));
 const LAST_DAY = iso(Math.max(...DATA.periods.map(p => p.e))); // the official calendar ends here
 const wide = matchMedia("(min-width:900px)");
+const placeKey = p => p.n + "|" + p.lat;
 const McK = DATA.places.find(p => p.n === "McKeldin Library");
 
-const S = { mode: "car", dest: McK, time: null, filter: "all", ev: false, cat: null, limit: 30, view: "list",
+const lastPlace = [].concat(store.get("recent") || [])[0]; // open where they left off
+const S = { mode: "car", dest: DATA.places.find(p => placeKey(p) === lastPlace) || McK, time: null, filter: "all", ev: false, cat: null, limit: 30, view: "list",
   setup: { permit: "", lot: "", ada: false, stay: 120, ...store.get("setup") } };
 if (!Number.isFinite(S.setup.stay)) S.setup.stay = 120;
 let R = { rows: [] }, live = {}, map, layer, lastPins = "";
@@ -531,7 +533,7 @@ const closeSheet = () => { if (inApp) history.back(); else { history.replaceStat
 
 function draw() { compute(); drawControls(); drawList(); drawMap(); }
 const saved = () => [].concat(store.get("saved") || []);
-const placeKey = p => p.n + "|" + p.lat, recent = () => [].concat(store.get("recent") || []); // some places share a name
+const recent = () => [].concat(store.get("recent") || []); // some places share a name
 function setDest(p) {
   if (p.c) store.set("recent", [placeKey(p), ...recent().filter(k => k !== placeKey(p))].slice(0, 5));
   S.dest = p; S.cat = null; S.limit = 30; $("q").value = ""; hideHits(); say("");
