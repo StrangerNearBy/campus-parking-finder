@@ -219,6 +219,21 @@ details.box p,details.box li{font-size:15px;margin-top:8px;overflow-wrap:anywher
 @media (max-width:389px){.what .sub{white-space:normal}}
 @media (max-width:350px){.panel{padding-inline:11px}#when .i{display:none}.sign{grid-template-columns:92px 1fr;gap:12px}}
 
+/* problem report form */
+#sheet .report{display:grid;place-items:center;text-decoration:none;min-height:48px;margin-top:16px;border-radius:var(--r-m);background:var(--soft);font-weight:500}
+.ask{display:block;margin:16px 0 8px;font-size:17px;font-weight:600}
+#report fieldset{border:0;margin:0;padding:8px 0 0;min-width:0}#report fieldset legend{padding:0;margin:0 0 8px;font-size:17px;font-weight:600}
+#report fieldset div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+#report fieldset label{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 15px;border-top:1px solid var(--line);cursor:pointer}#report fieldset label:first-child{border:0}
+#report fieldset input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid var(--no);border-radius:50%}#report fieldset input:checked{border:6px solid var(--red)}
+#report fieldset label:has(:focus-visible){outline:3px solid var(--you);outline-offset:-3px}#report fieldset input:focus-visible{outline:0}
+#sheet textarea{display:block;width:100%;min-height:96px;padding:12px 15px;border:1px solid var(--edge);border-radius:var(--r-l);background:var(--card);color:var(--ink);font:inherit;font-size:16px;line-height:22px;resize:vertical}#sheet textarea::placeholder{color:var(--mute)}
+.ask small{font-size:13px;font-weight:400;color:var(--mute)}
+.send{width:100%;min-height:48px;margin-top:16px;border-radius:var(--r-m);background:var(--red);color:#fff;font-weight:500}.send[disabled]{opacity:.6}
+#oops{margin-top:12px;font-size:15px;color:var(--sign-ink)}
+.sent{padding:32px 0 16px;text-align:center}.sent .i{width:48px;height:48px;color:var(--free)}.sent h2{margin:12px 0 4px!important}.sent p{color:var(--text)}
+.trap{position:absolute;left:-9999px}
+
 @media (min-width:900px){
   body::before{width:400px}
   #app,#app[data-view=map]{display:grid;grid-template-columns:400px 1fr;height:100dvh}

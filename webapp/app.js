@@ -1,4 +1,4 @@
-// TerpPark interface. Rules come from engine.js, facts from data.js. Nothing is sent anywhere.
+// TerpPark interface. Rules come from engine.js, facts from data.js. Nothing is sent anywhere, except a problem report that someone chooses to send.
 const { DAY, MIN, DAYS, distance, norm } = ENGINE, E = ENGINE.create(DATA), $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const store = { get(k) { try { return JSON.parse(localStorage.getItem("terppark." + k)); } catch { return null; } },
@@ -16,9 +16,9 @@ const S = { mode: "car", dest: DATA.places.find(p => placeKey(p) === lastPlace) 
 if (!Number.isFinite(S.setup.stay)) S.setup.stay = 120;
 let R = { rows: [] }, live = {}, map, layer, lastPins = "";
 
-// The report form's pre-filled link, with LOT where the lot name goes. Empty: no report link is shown.
-const REPORT_URL = "";
-const reportLink = (name, url = REPORT_URL) => url ? `<p class="fine"><a href="${esc(url.replace("LOT", encodeURIComponent(name)))}" target="_blank" rel="noopener">Something wrong here? Report it</a></p>` : "";
+// Where problem reports go: the /exec address of the Google Sheet script. Empty: the form opens but says it cannot send yet.
+let REPORT_URL = "";
+const reportLink = page => `<a class="report" href="#report/${page.split("/").map(encodeURIComponent).join("/")}">Report a problem</a>`;
 
 /* ---------- words ---------- */
 const at = () => S.time ?? ENGINE.nowInCollegePark();
@@ -240,7 +240,7 @@ function drawList() {
   } else {
     html = `<p class="note">${S.mode === "bike" ? BIKE_NOTE : MOTO_NOTE}</p>` + rows.slice(0, S.limit).map(spotCard).join("") + more(rows.length);
   }
-  list.innerHTML = html + `<p class="fine">Not affiliated with UMD. <a href="#about">About and credits</a></p><p class="fine">Walks follow mapped footpaths and are estimates. Entrances may add a minute or two. Space counts are totals, not open spaces right now. Data checked ${dateText(Date.parse(DATA.built))}.</p>`;
+  list.innerHTML = html + `<p class="fine">Not affiliated with UMD. <a href="#about">About and credits</a>. <a href="#report">Report a problem</a></p><p class="fine">Walks follow mapped footpaths and are estimates. Entrances may add a minute or two. Space counts are totals, not open spaces right now. Data checked ${dateText(Date.parse(DATA.built))}.</p>`;
 }
 const more = n => n > S.limit ? `<button type="button" class="more" id="more">Show more (${n - S.limit} left)</button>` : "";
 
@@ -409,7 +409,7 @@ function lotSheet(l) {
   ${commuter ? `<p class="fine">Commuter permits do not work from 3 to 5 AM, Monday to Friday.</p>` : ""}
   ${warnings.length || notes.length ? `<h2>Good to know</h2><div class="box"><ul>${warnings.concat(notes).map(w => `<li>${linkify(w)}</li>`).join("")}</ul></div>` : ""}
   ${l.ev ? `<div class="box">${l.ev} Level 2 EV charging spaces ${l.garage ? "in this garage" : "here"}. They are for EVs only, and you still need a permit or must pay.</div>` : ""}
-  <details class="box"><summary>Official sources</summary>${[...new Set([st.src, ...l.windows.map(w => w.src)].filter(x => x != null).flatMap(x => cite(typeof x === "number" ? DATA.sources[x] : x).split(/\n| ; /)))].map(x => `<p>${linkify(x)}</p>`).join("")}</details>${reportLink(fullName(l))}`;
+  <details class="box"><summary>Official sources</summary>${[...new Set([st.src, ...l.windows.map(w => w.src)].filter(x => x != null).flatMap(x => cite(typeof x === "number" ? DATA.sources[x] : x).split(/\n| ; /)))].map(x => `<p>${linkify(x)}</p>`).join("")}</details>${reportLink("lot/" + l.id)}`;
 }
 function offSheet(o) {
   const row = (k, v) => v ? `<div><span>${k}</span><p>${esc(v)}</p></div>` : "";
@@ -419,7 +419,7 @@ function offSheet(o) {
   ${parkButton(o.id)}${fullButton(o.id, o.city)}
   ${o.city === "garage" && !S.setup.ada ? costs({ allowed: true, leaveBy: null }, m => E.city(o, at(), m).cost, at()) : ""}
   <div class="box hours">${row("Cost", o.cost)}${row("Hours", o.when)}${row("Time limit", o.limit)}${row("Who", o.who)}${row("Pay with", o.pay)}${row("Spaces", o.spaces?.toLocaleString("en-US"))}${row("ADA", o.ada)}${row("EV charging", o.ev)}${row("Address", o.address)}${row("Note", o.note)}</div>
-  ${o.url ? `<p class="fine">Source: <a href="${esc(o.url.split(" ")[0])}" target="_blank" rel="noopener">${esc(new URL(o.url.split(" ")[0]).hostname.replace("www.", ""))}</a></p>` : ""}${reportLink(o.name)}`;
+  ${o.url ? `<p class="fine">Source: <a href="${esc(o.url.split(" ")[0])}" target="_blank" rel="noopener">${esc(new URL(o.url.split(" ")[0]).hostname.replace("www.", ""))}</a></p>` : ""}${reportLink("off/" + o.id)}`;
 }
 function spotSheet(x) {
   const bike = x.k !== "moto";
@@ -443,12 +443,12 @@ function rulesSheet() {
   ${table("University holidays", Object.entries(DATA.holidays).filter(([d, h]) => d >= now && !h.labor).map(([d, h]) => [when(d), esc(h.name)]), "Anyone can park in any lot, and meters are not enforced. ADA and game-day rules still apply. During breaks, anyone can also use Lots 1, 2, 3, 4, 6, 9, 11, 15, 16, 18 and 19.")}
   ${table("Next home games", DATA.games.filter(g => g.date >= now).slice(0, 8).map(g => [when(g.date), `${{ football: "Football", mens_basketball: "Men's basketball", womens_basketball: "Women's basketball" }[g.type]} vs ${esc(g.opp)}`]), "Some lots near Xfinity Center and SECU Stadium close for games. Schedule checked " + when(DATA.gamesChecked) + ".")}
   ${table("Bikes and motorcycles", [["Bikes", "Lock to racks only. Students, faculty and staff must register them. It is free for regular bikes. Do not leave a bike or scooter at the racks during the winter or summer session unless you are on campus and using it."], ["E-bikes and e-scooters", "Must be registered. Use scooter areas, bike racks or covered bike parking. Do not take them into campus buildings or charge them there. Students living on campus cannot bring their own."], ["Motorcycles and mopeds", "Must be registered with UMD."]])}
-  <div class="go about"><a href="#about">About, sources and credits</a></div>`;
+  <div class="go about"><a href="#about">About, sources and credits</a></div>${reportLink("rules")}`;
 }
 
 const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
 function aboutSheet() {
-  const box = (h, ...ps) => `<h2>${h}</h2><div class="box">${ps.map(p => `<p>${p}</p>`).join("")}</div>`;
+  const box = (h, ...ps) => `<h2>${h}</h2><div class="box">${ps.filter(Boolean).map(p => `<p>${p}</p>`).join("")}</div>`;
   const operators = {}; // some operators list several lots on one page
   DATA.off.filter(o => !/collegeparkmd\.gov|wmata\.com/.test(o.url)).forEach(o => (operators[o.url.split(" ")[0]] ||= []).push(o.name));
   const sources = (h, list) => `<h2>${h}</h2><div class="box"><ul>${list.map(([url, name]) => `<li>${link(esc(url), esc(name))}</li>`).join("")}</ul></div>`;
@@ -470,11 +470,37 @@ function aboutSheet() {
     `Map data, walking paths and pictures: © ${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors")}, available under the Open Database License`,
     `Map software: ${link("https://github.com/Leaflet/Leaflet/blob/main/LICENSE", "Leaflet")}, © 2010-2026 Volodymyr Agafonkin, © 2010-2011 CloudMade, BSD 2-Clause License`)}
   ${box("Names and trademarks", "University, company and product names belong to their owners. They appear here only to say which place or service we mean.")}
-  ${box("Privacy", "There is no account. Your permit, saved car, notes, saved places and location stay on this device. If you share a link, it includes the place and time you chose, never your location.", "The map comes from OpenStreetMap, the map software from unpkg, and bike counts from the bikeshare feed. Map pictures load for the area you are viewing. Those services and the site's host receive normal web requests, which include your IP address.")}`;
+  ${box("Privacy", "There is no account. Your permit, saved car, notes, saved places and location stay on this device. If you share a link, it includes the place and time you chose, never your location.", REPORT_URL && "If you report a problem, the page name and what you enter go to a private Google Sheet. Your name, permit and location are not included. Google receives your IP address, as with any website, but it is not in the sheet.", "The map comes from OpenStreetMap, the map software from unpkg, and bike counts from the bikeshare feed. Map pictures load for the area you are viewing. Those services and the site's host receive normal web requests, which include your IP address.")}${reportLink("about")}`;
+}
+
+/* ---------- problem reports ---------- */
+const KINDS = ["Wrong rule", "Wrong price", "Wrong location", "Lot is closed", "App is not working", "Something else"]; // the sheet script accepts only these
+const reportName = ([kind, ...id]) => (kind === "lot" && LOTS[id.join("/")] && fullName(LOTS[id.join("/")])) || (kind === "off" && DATA.off.find(o => o.id === id.join("/"))?.name) || { rules: "Parking rules", about: "About page" }[kind] || "The app";
+function reportSheet(name) {
+  return `<h1>Report a problem</h1><p class="sub">About: ${esc(name)}</p>
+  ${REPORT_URL ? "" : `<p class="note game">Reports open soon. This form cannot send anything yet.</p>`}
+  <form id="report" data-page="${esc(name)}" novalidate><fieldset><legend>What is wrong?</legend><div>${KINDS.map(k => `<label><input type="radio" name="kind" value="${k}">${k}</label>`).join("")}</div></fieldset>
+  <label class="ask" for="details">Details <small>optional</small></label><textarea id="details" name="details" maxlength="500" placeholder="What does the sign say?"></textarea>
+  <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="fine">We only get what you enter here and the page name. Please leave out your name, phone number and plate.</p>
+  <p id="oops" role="alert" hidden></p><button class="send"${REPORT_URL ? "" : " disabled"}>${REPORT_URL ? "Send report" : "Not open yet"}</button></form>`;
+}
+async function sendReport(form) {
+  const { kind, details, website } = Object.fromEntries(new FormData(form)), btn = form.querySelector(".send"), oops = $("oops");
+  const fail = t => { oops.textContent = t; oops.hidden = false; oops.scrollIntoView({ block: "nearest" }); };
+  if (!REPORT_URL || btn.disabled) return;
+  if (!kind) return fail("Choose what is wrong first.");
+  oops.hidden = true; btn.disabled = true; btn.textContent = "Sending";
+  try {
+    // sent as plain text, because Google's script cannot answer the extra check browsers make for JSON
+    const res = await fetch(REPORT_URL, { method: "POST", body: JSON.stringify({ page: form.dataset.page, kind, details, website }), signal: AbortSignal.timeout(20000) });
+    if (!(await res.json()).ok) throw new Error("not saved");
+    form.outerHTML = `<div class="sent" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/></svg><h2>Report sent</h2><p>Thanks. We will check it against the official rules.</p></div>`;
+  } catch { btn.disabled = false; btn.textContent = "Try again"; fail("Your report was not sent. Check your connection and try again."); }
 }
 
 /* ---------- navigation: the address holds what is open, so the phone's back button closes it ---------- */
-let tipDue = false, opener = null, inApp = false, shutting, openedAt = 0;
+let reportFrom = false, tipDue = false, opener = null, inApp = false, shutting, openedAt = 0;
 /* ---------- shared links: #lot/ID?to=lat,lon&time=2027-02-02T18:30 (after the #, so it never reaches a server) ---------- */
 function shareLink() {
   const q = [];
@@ -510,6 +536,7 @@ function route() {
   let html = "", item;
   if (kind === "rules") html = rulesSheet();
   else if (kind === "about") html = aboutSheet();
+  else if (kind === "report") html = reportSheet(reportName(rest));
   else if (kind === "lot" && (item = LOTS[id])) html = lotSheet(item);
   else if (kind === "off" && (item = DATA.off.find(o => o.id === id))) html = offSheet(item);
   else if (kind === "spot" && (item = rest[0] === "bike" ? DATA.bikes[rest[1]] : rest[0] === "moto" && DATA.moto[rest[1]])) html = spotSheet({ k: "moto", ...item });
@@ -632,7 +659,7 @@ $("notice-x").addEventListener("click", () => { $("notice").hidden = true; $("ti
 $("scrim").addEventListener("click", closeSheet);
 $("sheet").addEventListener("scroll", () => $("sheet").querySelector(".bar")?.classList.toggle("on", $("sheet").scrollTop > 4), { passive: true });
 $("sheet").addEventListener("click", e => {
-  if (e.target.closest("#back")) closeSheet();
+  if (e.target.closest("#back")) { if (reportFrom && location.hash.startsWith("#report")) history.back(); else closeSheet(); } // from the form, back to the page it is about
   if (e.target.closest("#share")) share(e.target.closest("#share"));
   const { park, full, notfull } = e.target.closest("[data-park],[data-full],[data-notfull]")?.dataset || {}, id = park || full;
   if (notfull) { setFull(notfull, false); draw(); route(); }
@@ -669,9 +696,10 @@ $("sheet").addEventListener("touchend", e => {
 });
 $("sheet").addEventListener("touchcancel", () => { if (drag?.on) settle(); drag = null; });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
-addEventListener("hashchange", e => { inApp = !!location.hash && !new URL(e.oldURL).hash; route(); });
+$("sheet").addEventListener("submit", e => { e.preventDefault(); sendReport(e.target); });
+addEventListener("hashchange", e => { reportFrom = location.hash.startsWith("#report/") && !!new URL(e.oldURL).hash; inApp = !!location.hash && !new URL(e.oldURL).hash; route(); });
 setInterval(() => { if (S.time === null && !document.hidden && $("sheet").hidden && !$("home").contains(document.activeElement)) draw(); }, 60000); // keep "now" current on an open screen
-document.addEventListener("visibilitychange", () => { if (!document.hidden && S.time === null) { draw(); if (!$("sheet").hidden) route(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.time === null) { draw(); if (!$("sheet").hidden && !location.hash.startsWith("#report")) route(); } });
 
 // Live bikes and docks, straight from the operator's public feed (its data license bars using its name). If it fails, the app shows the dock total.
 async function loadBikes() {
