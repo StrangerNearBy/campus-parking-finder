@@ -171,6 +171,26 @@ var ENGINE = (function () {
       }
       return { rows, free, paid, capped };
     }
+    // City of College Park garage and meters: $2 an hour, Monday to Saturday, 8 AM to 10 PM, free on Sundays and city holidays.
+    // pick: only for a stay inside those hours, because the city publishes no overnight rules, and never a meter
+    // on a paid day, because its time limit is not published.
+    const isFree = d => new Date(d).getUTCDay() === 0 || D.cityFree.includes(new Date(d).toISOString().slice(0, 10));
+    function city(o, t, stay) {
+      const d = dayStart(t), open = d + 480 * MIN, close = d + 1320 * MIN, during = t >= open && t < close;
+      const freeDay = isFree(d), free = freeDay || !during, fits = during && t + stay * MIN <= close;
+      let next = null; // when payment starts
+      if (free) { next = t < open ? open : open + DAY; while (isFree(dayStart(next))) next += DAY; }
+      return { pay: !free, during, freeDay, next, close, cost: free ? 0 : Math.ceil((Math.min(close, t + stay * MIN) - t) / MIN / 15) * .5,
+        pick: !fits ? null : freeDay ? "free" : o.city === "garage" ? "paid" : null };
+    }
+    // Let a closer city place take over as the closest free or closest paid.
+    function addCity(found, places, t, stay) {
+      for (const r of places) if (r.off.city) {
+        r.city = city(r.off, t, stay);
+        const k = r.city.pick; if (k && (!found[k] || r.dist < found[k].dist)) found[k] = r;
+      }
+      return found;
+    }
     // The day from midnight to midnight as [start minute, end minute, status] blocks.
     function dayBlocks(l, t, u) {
       const d = dayStart(t), blocks = [];
@@ -187,7 +207,7 @@ var ENGINE = (function () {
       for (let m = 0; m < minutes; m += 15) if (status(l, t + m * MIN, u).pay) days[dayStart(t + m * MIN)] = (days[dayStart(t + m * MIN)] || 0) + 1;
       return Object.values(days).reduce((sum, n) => sum + (capped ? Math.min(20, n) : n), 0);
     }
-    return { canPark, nearest, holds, context, dayBlocks, cost };
+    return { canPark, nearest, addCity, holds, context, dayBlocks, cost };
   }
   return { create, distance, nowInCollegePark, norm, DAYS, DAY, MIN };
 })();

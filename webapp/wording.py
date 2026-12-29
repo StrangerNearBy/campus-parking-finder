@@ -16,13 +16,13 @@ NOTES = {
 }
 
 CITY_PAY = "AmpPark, or ParkMobile"
-CITY = dict(cost="$2 an hour", when="Pay Monday to Saturday, 8 AM to 10 PM. Free on Sundays and city holidays.", pay=CITY_PAY,
+CITY = dict(cost="$2 an hour", limit="Not published. Check the sign.", when="Pay Monday to Saturday, 8 AM to 10 PM. Free on Sundays and city holidays.", pay=CITY_PAY,
             ada="Placard holders may stay twice the meter limit, up to 4 hours.")
 METRO_NOTE = "Pay when you leave. ParkMobile does not work for daily parking."
 OCP = dict(pay="ParkMobile. Read the zone on the green sign.")
 OFF = {
     "cp-garage-downtown": dict(name="Downtown Parking Garage", address="Knox Road and Yale Avenue", cost="$2 an hour",
-        when="Pay Monday to Saturday, 8 AM to 10 PM. Free on city holidays.", pay=CITY_PAY, ada="Free all day with a placard, but not overnight.", ev="2 chargers"),
+        when="Pay Monday to Saturday, 8 AM to 10 PM. Free on Sundays and city holidays.", pay=CITY_PAY, note="The city does not publish opening hours or overnight rules. Check the sign.", ada="Free all day with a placard, but not overnight.", ev="2 chargers"),
     "cp-meters-hartwick-4300-4400": dict(name="Hartwick Road meters", address="4300 to 4400 Hartwick Road", **CITY),
     "cp-meters-baltimore-7400": dict(name="Baltimore Avenue meters", address="7400 block of Baltimore Avenue", **CITY),
     "cp-meters-lehigh-4500": dict(name="Lehigh Road meters", address="4500 block of Lehigh Road, by City Hall", **CITY),

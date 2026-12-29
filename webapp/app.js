@@ -94,7 +94,19 @@ function lotCard(r, cls = "", label = "") {
   else if (!l.ok || l.conflict || l.unknown || l.inferred) meta.push(`<span class="warn">Check sign</span>`);
   return `<a class="card ${cls}" href="#lot/${encodeURIComponent(l.id)}">${label && `<p class="label">${label}</p>`}<div class="row"><h3>${title(l)}</h3><span class="dist">${dist(r.dist)}</span></div>${statusHtml(l, r.st, at(), true)}${meta.length ? `<p class="sub">${meta.join(" · ")}</p>` : ""}</a>`;
 }
-const offCard = r => `<a class="card" href="#off/${encodeURIComponent(r.off.id)}"><div class="row"><h3>${esc(r.off.name)}</h3><span class="dist">${dist(r.dist)}</span></div><p class="st"><span class="pill">Off campus</span></p><p class="sub">${esc(r.off.cost || r.off.ev)}</p></a>`;
+function cityStatus(c) {
+  const t = at(), k = c.pay ? "pay" : "free";
+  return `<p class="st"><span class="pill ${k}"><i class="dot ${k}"></i>${c.pay ? "Paid" : "Free"}</span>${c.pay ? "until " + moment(c.close, t) : c.freeDay && c.during ? "today" : "until " + moment(c.next, t)}${c.cost ? `<span class="cost">About $${c.cost % 1 ? c.cost.toFixed(2) : c.cost}</span>` : ""}</p>`;
+}
+function citySub(o, c) {
+  const line = ["Off campus"]; if (o.spaces) line.push(spaces(o.spaces));
+  if (S.setup.ada && o.city === "garage") line.push("Free all day with a placard");
+  if (!c.during) line.push(`<span class="warn">Check sign for overnight rules</span>`);
+  else if (c.pay && o.city === "meters") line.push(`<span class="warn">Check sign for time limit</span>`);
+  return line.join(" · ");
+}
+const pickCard = (r, cls, label) => r.off ? offCard(r, cls, label) : lotCard(r, cls, label);
+const offCard = (r, cls = "", label = "") => r.city ? `<a class="card ${cls}" href="#off/${encodeURIComponent(r.off.id)}">${label && `<p class="label">${label}</p>`}<div class="row"><h3>${esc(r.off.name)}</h3><span class="dist">${dist(r.dist)}</span></div>${cityStatus(r.city)}<p class="sub">${citySub(r.off, r.city)}</p></a>` : `<a class="card" href="#off/${encodeURIComponent(r.off.id)}"><div class="row"><h3>${esc(r.off.name)}</h3><span class="dist">${dist(r.dist)}</span></div><p class="st"><span class="pill">Off campus</span></p><p class="sub">${esc(r.off.cost || r.off.ev)}</p></a>`;
 const byDist = items => items.map(x => ({ x, dist: onFoot(x.lat, x.lon) })).sort((a, b) => a.dist - b.dist);
 
 const KIND = { rack: "Bike rack", escooter: "E-bike and scooter area", share: "Bikeshare station", moto: "Motorcycle area" };
@@ -121,10 +133,12 @@ function onFoot(lat, lon) {
 function compute() {
   const t = at();
   if (S.mode === "car") {
-    R = E.nearest(S.dest.lat, S.dest.lon, t, user(), S.setup.stay, onFoot);
+    const off = byDist(DATA.off).map(r => ({ off: r.x, dist: r.dist }));
+    const find = stay => E.addCity(E.nearest(S.dest.lat, S.dest.lon, t, user(), stay, onFoot), off, t, stay);
+    R = find(S.setup.stay);
     // Nothing lasts the whole stay: still name the closest spot usable now, and say when to leave.
-    if (!R.free && !R.paid) R = { ...E.nearest(S.dest.lat, S.dest.lon, t, user(), 30, onFoot), short: true };
-    R.off = byDist(DATA.off).map(r => ({ off: r.x, dist: r.dist }));
+    if (!R.free && !R.paid) R = { ...find(30), short: true };
+    R.off = off;
   } else {
     const src = S.mode === "bike" ? DATA.bikes : DATA.moto.map(m => ({ k: "moto", ...m }));
     R = { rows: byDist(src.map((x, i) => ({ ...x, i }))).map(r => ({ ...r, key: S.mode + "/" + r.x.i })) };
@@ -188,8 +202,8 @@ function drawList() {
       html += head(`Best ${S.dest.me ? "near you " : ""}for a ${S.setup.stay / 60}-hour stay`);
       if (R.short) html += `<p class="note game">Nothing here lasts ${hours(S.setup.stay)}. These work for part of your stay.</p>`;
       html += mine.slice(0, 2).includes(R.free) ? "" // already shown under "Your lot"
-        : R.free ? lotCard(R.free, "best", R.free.st.why === "permit" ? "Closest with your permit" : "Closest free") : `<p class="note">No free parking for a stay this long.</p>`;
-      html += R.paid ? lotCard(R.paid, "best pay", R.capped === R.paid ? "Closest paid, $20 a day at most" : "Closest paid") : R.free ? "" : `<p class="note">No paid parking is open either. Try another time.</p>`;
+        : R.free ? pickCard(R.free, "best", R.free.st?.why === "permit" ? "Closest with your permit" : "Closest free") : `<p class="note">No free parking for a stay this long.</p>`;
+      html += R.paid ? pickCard(R.paid, "best pay", R.capped === R.paid ? "Closest paid, $20 a day at most" : "Closest paid") : R.free ? "" : `<p class="note">No paid parking is open either. Try another time.</p>`;
       if (R.capped && R.capped !== R.paid) html += lotCard(R.capped, "best pay", "Closest with a $20 daily limit");
       const all = rows.concat(R.off).filter(r => ![R.free, R.paid, R.capped].includes(r) && !mine.slice(0, 2).includes(r)).sort((a, b) => a.dist - b.dist);
       html += notes.day + head("More parking nearby") + all.slice(0, S.limit).map(r => r.off ? offCard(r) : lotCard(r)).join("") + more(all.length);
