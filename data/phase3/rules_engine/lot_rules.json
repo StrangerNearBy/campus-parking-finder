@@ -12128,7 +12128,7 @@
      -76.937946
     ]
    ],
-   "verified_on_2026_map": false,
+   "verified_on_2026_map": true,
    "restriction": "Visitor",
    "restriction_raw": "Visitor",
    "gated": false,
@@ -12137,7 +12137,7 @@
    "overflow_for": [],
    "total_spaces": 134,
    "notes": [
-    "Not in the 2026 map lot directory (GIS only). May be retired or renamed; never used as the guaranteed option."
+    "Not in the 2026 map lot directory, but confirmed for visitors by Parking Regulations 2026-10 Sec.16 and UMD's visitor parking map."
    ],
    "windows": [
     {
