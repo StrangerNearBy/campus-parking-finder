@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 sys.path.insert(0, os.path.join(DATA, "phase3", "rules_engine"))
 import wording  # noqa: E402
-from rules_engine import RulesEngine, UNCLEAR_ADA_LOTS  # noqa: E402
+from rules_engine import RulesEngine, UNCLEAR_ADA_LOTS, NOT_A_VISITOR_GARAGE  # noqa: E402
 
 J = lambda p: json.load(open(os.path.join(DATA, p)))
 ms = lambda dt: None if dt is None else int((dt - datetime(1970, 1, 1)).total_seconds() * 1000)
@@ -67,7 +67,8 @@ for r in eng.doc["lots"]:
         "restriction": r["restriction"], "special": wording.SPECIAL[r["id"]] if info.get("special_restriction_text") else None, "who": info.get("audience_by_name"),
         "gated": bool(r.get("gated")), "garage": r.get("garage"), "inLot": r.get("in_lot"),
         "spaces": None if r["id"] in NO_COUNT else r.get("total_spaces"), "maxStay": r.get("max_stay_minutes"),
-        "zone": ZONES.get(r["id"]) or ZONES.get(r["id"][:6]), "ev": EV.get(r["id"]), "notes": [v for k, v in wording.NOTES.items() if k in r["id"] and (r["kind"] == "garage_visitor" or r["id"].startswith("PAY-40"))],
+        "zone": ZONES.get(r["id"]) or ZONES.get(r["id"][:6]), "ev": EV.get(r["id"]), "notes": [v for k, v in wording.NOTES.items() if k in r["id"] and (r["kind"] == "garage_visitor" or r["id"].startswith("PAY-40"))] + [wording.VISITOR_MAP_NOTE] * (r["id"][:6] in wording.NOT_ON_VISITOR_MAP),
+        "noPick": r["id"].startswith(NOT_A_VISITOR_GARAGE), "offMap": r["id"][:6] in wording.NOT_ON_VISITOR_MAP,
         "adaUnclear": r["id"].lower() in UNCLEAR_ADA_LOTS, "inferred": r["id"] in ("KK", "YC"), "conflict": any("unresolved conflict" in n for n in r["notes"]),
         "unknown": any("Rules unknown" in (w.get("note") or "") for w in r["windows"]),
         "windows": [{"d": w["days"], "s": w["_s"], "e": w["_e"], "a": w["allowed"], "req": w.get("requires") or [],

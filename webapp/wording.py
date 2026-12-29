@@ -1,6 +1,10 @@
 """Short, plain wording shown in the app. Condensed by hand from ../data (which keeps the full text and sources).
 Rule: nothing here may say more than the source does. build_data.py stops if a place has no wording."""
 
+# In UMD's campus map data, but not within 35 m of any mark on UMD's visitor parking map (updated 9/24). Compared mark by mark on 2026-12-29.
+NOT_ON_VISITOR_MAP = {"PAY-%02d" % n for n in (8, 9, 10, 11, 12, 13, 14, 15, 17, 23, 26, 31, 35, 37)}
+VISITOR_MAP_NOTE = "This spot is in UMD's campus map data but not on its visitor parking map from September 2024. Check the sign."
+
 SPECIAL = {
     **dict.fromkeys(["BB", "D", "E", "GG2"], "Permit or payment needed at all times."),
     "HP": "ADA parking only. Permit or payment needed at all times.",

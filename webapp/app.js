@@ -91,7 +91,7 @@ function lotCard(r, cls = "", label = "") {
   if (l.gated) meta.push("Gated");
   if (l.ev) meta.push("EV charging");
   if (l.adaUnclear && !S.setup.ada) meta.push(`<span class="warn">May be ADA only</span>`);
-  else if (!l.ok || l.conflict || l.unknown || l.inferred) meta.push(`<span class="warn">Check sign</span>`);
+  else if (!l.ok || l.conflict || l.unknown || l.inferred || l.offMap || l.noPick) meta.push(`<span class="warn">Check sign</span>`);
   return `<a class="card ${cls}" href="#lot/${encodeURIComponent(l.id)}">${label && `<p class="label">${label}</p>`}<div class="row"><h3>${title(l)}</h3><span class="dist">${dist(r.dist)}</span></div>${statusHtml(l, r.st, at(), true)}${meta.length ? `<p class="sub">${meta.join(" · ")}</p>` : ""}</a>`;
 }
 function cityStatus(c) {
@@ -337,7 +337,7 @@ function lotSheet(l) {
   const override = ["event", "closed", "holiday", "break"].includes(st.why);
   const price = st.price || l.windows.find(w => w.price)?.price;
   const commuter = l.windows.some(w => w.cb || w.a.includes("anyone_except_commuter"));
-  const warnings = [...new Set(st.warnings)], notes = l.kind === "garage_visitor" || l.id.startsWith("PAY-40") ? l.notes : [];
+  const warnings = [...new Set(st.warnings)], notes = l.kind === "garage_visitor" || l.offMap || l.noPick ? l.notes : [];
   if (l.inferred) warnings.unshift("UMD does not say who can park here outside those permit hours. We treat it as open, so check the sign.");
   if (l.conflict) warnings.unshift("UMD's sources disagree about this lot, so we show the stricter rule.");
   const unclear = l.adaUnclear && !S.setup.ada && `<p class="warn">This lot may be for ADA placards only. UMD's sources are not clear, so read the sign before you park.</p>`;

@@ -69,6 +69,8 @@ PERMIT_TIME_LIMITS = {
 # The map's "BB, D, E, GG2, and HP (ADA Parking only)" may mean all five are ADA-only, and the GIS rule text for the
 # first four does not mention payment. Until DOTS confirms, never offer them as the guaranteed option (error log).
 UNCLEAR_ADA_LOTS = {"bb", "d", "e", "gg2"}
+# UMD's campus map data shows a pay station here, but UMD's visitor page names four visitor garages and this is not one. Listed, never recommended.
+NOT_A_VISITOR_GARAGE = "PAY-40"
 
 
 def _to_min(hhmm):
@@ -723,6 +725,7 @@ class RulesEngine:
             verified = rec.get("verified_on_2026_map", False)
             gate_ok = not rec.get("gated") or self._holds(rec, user, dt)
             gate_ok = gate_ok and (_norm(rec["id"]) not in UNCLEAR_ADA_LOTS or bool(user.get("ada_placard")) or self._holds(rec, user, dt))
+            gate_ok = gate_ok and not rec["id"].startswith(NOT_A_VISITOR_GARAGE)
             if st["allowed"] and verified and gate_ok and long_enough(st):
                 pays = st["pay"] or not lasts(st["until"])   # free now but paid before the stay ends counts as paid
                 if not pays and nearest_free is None:

@@ -165,7 +165,7 @@ var ENGINE = (function () {
         const st = r.st = canPark(r.lot, t, u);
         const lasts = end => end === null || end - t >= minStay * MIN;
         const longEnough = lasts(st.leaveBy);
-        if (!st.allowed || !r.lot.ok || ((r.lot.gated || (r.lot.adaUnclear && !u.ada_placard)) && !holds(r.lot, u, t)) || !longEnough) continue;
+        if (!st.allowed || !r.lot.ok || r.lot.noPick || ((r.lot.gated || (r.lot.adaUnclear && !u.ada_placard)) && !holds(r.lot, u, t)) || !longEnough) continue;
         if (st.pay || !lasts(st.until)) { paid = paid || r; // free now but paid before the stay ends counts as paid
           if (CAPPED.includes(r.lot.kind)) capped = capped || r; } else free = free || r;
       }
