@@ -196,10 +196,13 @@ var ENGINE = (function () {
     const isBig = r => r.off ? r.off.spaces >= 50 : r.lot.spaces >= 50 || r.lot.kind.startsWith("garage");
     // Nobody pays for the same walk. Keep a paid pick only if it saves at least 2 minutes (146 m) over the closest free one.
     // If that free lot is small, name a bigger free one too.
-    function worthIt(found) {
+    // A second paid pick, with the $20 daily limit, shows only when this stay costs less there than at the nearest one.
+    function worthIt(found, t, stay, u) {
+      const price = r => r.off ? r.city.cost : cost(r.lot, t, stay, u);
       const { free, big } = found, no = r => free && r && r.dist > free.dist - 146;
       if (no(found.capped)) found.capped = null;
       if (no(found.paid)) found.paid = null;
+      if (found.paid && found.capped && found.capped !== found.paid && price(found.capped) >= price(found.paid)) found.capped = null;
       found.backup = free && !found.paid && big !== free ? big : null;
       return found;
     }

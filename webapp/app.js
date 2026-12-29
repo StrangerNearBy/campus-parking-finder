@@ -134,7 +134,7 @@ function compute() {
   const t = at();
   if (S.mode === "car") {
     const off = byDist(DATA.off).map(r => ({ off: r.x, dist: r.dist }));
-    const find = stay => E.worthIt(E.addCity(E.nearest(S.dest.lat, S.dest.lon, t, user(), stay, onFoot), off, t, stay));
+    const find = stay => E.worthIt(E.addCity(E.nearest(S.dest.lat, S.dest.lon, t, user(), stay, onFoot), off, t, stay), t, stay, user());
     R = find(S.setup.stay);
     // Nothing lasts the whole stay: still name the closest spot usable now, and say when to leave.
     if (!R.free && !R.paid) R = { ...find(30), short: true };
