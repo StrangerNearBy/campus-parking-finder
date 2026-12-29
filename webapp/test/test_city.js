@@ -35,4 +35,17 @@ for (const p of D.places) {
 const meter = D.lots.find(l => l.kind === "meter" && l.maxStay === 480), garage = D.lots.find(l => l.kind === "garage_visitor"), u = { role: "visitor" };
 const two = stay => E.worthIt({ free: null, big: null, paid: { lot: meter, dist: 100 }, capped: { lot: garage, dist: 200 } }, T(2, 9), stay, u).capped;
 assert(!two(60) && !two(240) && two(480), "the $20 garage shows only for a stay that costs more than $20 at the meter");
+
+// A place marked full is passed over, on campus and in the city
+const full = id => ["HC", "cp-garage-downtown"].includes(id), McK = D.places.find(p => p.n === "McKeldin Library");
+const pickAt = skip => E.nearest(McK.lat, McK.lon, holiday, u, 60, undefined, skip);
+assert(pickAt().free.lot.id === "HC" && pickAt(full).free.lot.id !== "HC" && pickAt(full).rows.length === D.lots.length, "a full lot stays in the list but is not the pick");
+assert(E.addCity({ free: null, paid: null }, places(), T(2, 14), 120, full).paid === null, "a full city garage is not the pick");
+// College Park time to real time, in winter, in summer, and on both sides of the March 14 clock change
+for (const [wall, real] of [["2027-02-02T07:00", "2027-02-02T12:00"], ["2027-07-01T07:00", "2027-07-01T11:00"], ["2027-03-14T01:00", "2027-03-14T06:00"], ["2027-03-14T07:00", "2027-03-14T11:00"]])
+  assert.equal(ENGINE.realTime(Date.parse(wall + "Z")), Date.parse(real + "Z"), wall);
+// Game warnings: Lot 9b closes for the January 2 game, Lot JJ3 does not, and a lot you could not use anyway says nothing
+const lot = id => D.lots.find(l => l.id === id), newYear = Date.UTC(2026, 11, 31, 10), g = E.nextGame(lot("9b"), newYear, u);
+assert(g && g.s > newYear && g.s < newYear + 7 * 864e5 && !E.canPark(lot("9b"), g.s, u).allowed && E.canPark(lot("9b"), g.s - 6e4, u).allowed, "9b warns");
+assert(!E.nextGame(lot("JJ3"), newYear, u), "JJ3 has no game");
 console.log("city parking checks passed");

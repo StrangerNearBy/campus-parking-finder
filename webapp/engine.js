@@ -17,11 +17,14 @@ var ENGINE = (function () {
     courier: [true, "Courier permits are valid 7am-4pm Mon-Fri."],
     alumni: [true, "Alumni permit is valid in Lot 4 Mon-Fri 7am-4pm only."] };
 
-  function nowInCollegePark() {
+  function wallClock(real) {
     const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric",
-      month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(new Date()).map(x => [x.type, +x.value]));
+      month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(real).map(x => [x.type, +x.value]));
     return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
   }
+  const nowInCollegePark = () => wallClock(Date.now());
+  // The real moment for a College Park wall-clock time: 4 or 5 hours ahead, depending on daylight time.
+  const realTime = wall => wall + (wallClock(wall + 4 * 60 * MIN) === wall ? 4 : 5) * 60 * MIN;
 
   function distance(lat1, lon1, lat2, lon2) {
     const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 +
@@ -157,7 +160,7 @@ var ENGINE = (function () {
     }
 
     // Every lot, nearest first, plus the product rule: always name the closest free and the closest paid option usable now.
-    function nearest(lat, lon, t, u, minStay = 30, meters = (a, b) => distance(lat, lon, a, b)) {
+    function nearest(lat, lon, t, u, minStay = 30, meters = (a, b) => distance(lat, lon, a, b), full = () => false) { // full(id): the user found it full
       const rows = D.lots.map(l => ({ lot: l, dist: Math.min(...l.pts.map(p => meters(p[0], p[1]))) }))
         .sort((a, b) => a.dist - b.dist);
       let free = null, big = null, paid = null, capped = null; // capped = pay station or garage with the $20 daily maximum
@@ -165,7 +168,7 @@ var ENGINE = (function () {
         const st = r.st = canPark(r.lot, t, u);
         const lasts = end => end === null || end - t >= minStay * MIN;
         const longEnough = lasts(st.leaveBy);
-        if (!st.allowed || !r.lot.ok || r.lot.noPick || r.lot.offMap || ((r.lot.gated || (r.lot.adaUnclear && !u.ada_placard)) && !holds(r.lot, u, t)) || !longEnough) continue;
+        if (!st.allowed || full(r.lot.id) || !r.lot.ok || r.lot.noPick || r.lot.offMap || ((r.lot.gated || (r.lot.adaUnclear && !u.ada_placard)) && !holds(r.lot, u, t)) || !longEnough) continue;
         if (st.pay || !lasts(st.until)) { paid = paid || r; // free now but paid before the stay ends counts as paid
           if (CAPPED.includes(r.lot.kind)) capped = capped || r; } else { free = free || r; if (isBig(r)) big = big || r; }
       }
@@ -184,9 +187,10 @@ var ENGINE = (function () {
         pick: !fits ? null : freeDay ? "free" : o.city === "garage" ? "paid" : null };
     }
     // Let a closer city place take over as the closest free or closest paid.
-    function addCity(found, places, t, stay) {
+    function addCity(found, places, t, stay, full = () => false) {
       for (const r of places) if (r.off.city) {
         r.city = city(r.off, t, stay);
+        if (full(r.off.id)) continue;
         if (r.city.pick === "free" && isBig(r) && (!found.big || r.dist < found.big.dist)) found.big = r;
         const k = r.city.pick; if (k && (!found[k] || r.dist < found[k].dist)) found[k] = r;
       }
@@ -206,6 +210,9 @@ var ENGINE = (function () {
       found.backup = free && !found.paid && big !== free ? big : null;
       return found;
     }
+    // The next game within a week that takes this lot away from someone who could otherwise park here.
+    const nextGame = (l, t, u) => D.events.filter(e => e.s > t && e.s < t + 7 * DAY).sort((a, b) => a.s - b.s)
+      .find(e => status(l, e.s, u).why === "event" && status(l, e.s - MIN, u).allowed);
     // The day from midnight to midnight as [start minute, end minute, status] blocks.
     function dayBlocks(l, t, u) {
       const d = dayStart(t), blocks = [];
@@ -222,8 +229,8 @@ var ENGINE = (function () {
       for (let m = 0; m < minutes; m += 15) if (status(l, t + m * MIN, u).pay) days[dayStart(t + m * MIN)] = (days[dayStart(t + m * MIN)] || 0) + 1;
       return Object.values(days).reduce((sum, n) => sum + (capped ? Math.min(20, n) : n), 0);
     }
-    return { canPark, nearest, addCity, worthIt, holds, context, dayBlocks, cost };
+    return { canPark, nearest, city, addCity, worthIt, holds, context, dayBlocks, cost, nextGame };
   }
-  return { create, distance, nowInCollegePark, norm, DAYS, DAY, MIN };
+  return { create, distance, nowInCollegePark, realTime, norm, DAYS, DAY, MIN };
 })();
 if (typeof module !== "undefined") module.exports = ENGINE;

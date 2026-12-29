@@ -25,6 +25,7 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
     <g id="i-locate"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></g>
     <g id="i-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
     <g id="i-bolt"><path d="M13 2 5 14h6l-1 8 8-12h-6z" fill="currentColor"/></g>
+    <g id="i-star"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1.050 5.900L12 16.900l-5.250 2.800 1.050-5.900L3.500 9.700l5.900-.8z"/></g>
     <g id="i-back"><path d="m15 5-7 7 7 7"/></g>
     <g id="i-moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></g>
     <g id="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></g>
@@ -49,6 +50,11 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
       <button type="button" id="notice-x" aria-label="Dismiss notice"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
 
+    <div id="tip" class="notice" hidden>
+      <p></p>
+      <button type="button" id="tip-x" aria-label="Dismiss tip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+
     <div class="search">
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="q" type="search" placeholder="Building, place or lot code" aria-label="Where are you going?" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
@@ -66,6 +72,7 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
     <div class="panel">
       <div class="row">
         <p class="near">Near <strong id="dest"></strong></p>
+        <button type="button" id="save" aria-label="Save this place" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></button>
         <button type="button" id="when" class="btn-round soft" aria-expanded="false" aria-controls="time"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span id="when-label">Now</span></button>
       </div>
       <div id="who" class="who">
@@ -107,6 +114,7 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
       </div>
     </div>
 
+    <div id="saved" class="chips" role="group" aria-label="Saved places" hidden></div>
     <div id="chips" class="chips" role="group" aria-label="Find a place"></div>
     <div class="seg" role="group" aria-label="View"><button type="button" data-view="list">List</button><button type="button" data-view="map">Map</button></div>
     <div id="list"></div>

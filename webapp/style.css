@@ -61,6 +61,8 @@ header{display:flex;align-items:center;gap:8px;min-height:48px;margin-bottom:8px
 .modes [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on)}
 .modes [aria-pressed=true] .i{color:var(--hl)}
 .panel{background:var(--card);border-radius:var(--r-l);border:1px solid var(--line);padding:11px 15px 15px;margin-bottom:12px}
+#save{width:44px;height:44px;flex:none;display:grid;place-items:center;margin:0 auto 0 -12px;color:var(--mute)}#save[hidden],#app #saved[hidden]{display:none!important}#save[aria-pressed=true]{color:var(--pay)}#save[aria-pressed=true] .i{fill:currentColor}
+.fine.after{padding:8px 0}.note.full{scroll-margin-top:16px}
 .near{font-size:15px;color:var(--text);overflow-wrap:anywhere}.near strong{color:var(--ink)}
 .who{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:4px}
 .who label{display:block;font-size:13px;color:var(--mute);margin:0 0 4px}
@@ -109,6 +111,9 @@ button,.card,.btn-round,.go a{transition:background var(--fast),color var(--fast
 .car .late{color:var(--gold);font-weight:500}
 .car .row{margin-top:8px;gap:8px}.car .row>*{flex:1;display:grid;place-items:center;min-height:44px;border-radius:var(--r-m);font-size:15px;font-weight:500;text-decoration:none;background:#fff;color:#111}
 .car .row button{background:#565652;color:#fff}
+.car input{width:100%;min-height:44px;margin-top:8px;padding:0 12px;border:1px solid #6b6b66;border-radius:var(--r-m);background:transparent;color:#fff;font-size:16px}.car input::placeholder{color:#b9b9b4}
+.car .cal{margin-top:8px;min-height:44px;display:grid;place-items:center;text-align:center;font-size:15px;color:#fff}
+.note.full{display:flex;align-items:center;justify-content:space-between;gap:12px}.note.full button{flex:none}
 .park{width:100%;min-height:48px;border-radius:var(--r-m);background:var(--card);border:1px solid var(--edge);font-weight:500;margin-top:8px}
 .daybar{position:relative;margin-top:12px;padding-top:10px}
 .daybar>div{display:flex;gap:2px;height:32px}
@@ -201,7 +206,7 @@ details.box p,details.box li{font-size:15px;margin-top:8px;overflow-wrap:anywher
 #app[data-view=map]{display:flex;flex-direction:column;height:100dvh}
 #app[data-view=map] #mapwrap{display:block;flex:1;min-height:0}
 #app[data-view=map] #home{padding-bottom:0;width:100%}
-#app[data-view=map] :is(.notice,#list,.toggles,.who,header,.chips:not(:has([aria-pressed=true]))){display:none}
+#app[data-view=map] :is(.notice,#list,#saved,.toggles,.who,header,.chips:not(:has([aria-pressed=true]))){display:none}
 #app[data-view=map] :is(.panel,.chips,.modes,.search){margin-bottom:8px}
 #app[data-view=map] .seg{margin-bottom:8px}
 #app[data-view=map] .panel{padding-bottom:11px}#app[data-view=map] .tiles{margin-top:8px}

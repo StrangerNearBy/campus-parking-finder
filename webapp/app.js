@@ -14,6 +14,10 @@ const S = { mode: "car", dest: McK, time: null, filter: "all", ev: false, cat: n
 if (!Number.isFinite(S.setup.stay)) S.setup.stay = 120;
 let R = { rows: [] }, live = {}, map, layer, lastPins = "";
 
+// The report form's pre-filled link, with LOT where the lot name goes. Empty: no report link is shown.
+const REPORT_URL = "";
+const reportLink = (name, url = REPORT_URL) => url ? `<p class="fine"><a href="${esc(url.replace("LOT", encodeURIComponent(name)))}" target="_blank" rel="noopener">Something wrong here? Report it</a></p>` : "";
+
 /* ---------- words ---------- */
 const at = () => S.time ?? ENGINE.nowInCollegePark();
 const clock = m => { m %= 1440; return m === 0 ? "midnight" : m === 720 ? "noon" : (Math.floor(m / 60) % 12 || 12) + (m % 60 ? ":" + String(m % 60).padStart(2, "0") : "") + (m < 720 ? " AM" : " PM"); };
@@ -85,6 +89,7 @@ function drawSetup() {
 const head = t => `<h2 class="sec">${t}</h2>`;
 function lotCard(r, cls = "", label = "") {
   const l = r.lot, meta = [];
+  if (isFull(l.id)) meta.push(FULL_TAG);
   if (l.type) meta.push(l.type);
   if (l.spaces) meta.push(spaces(l.spaces));
   if (l.who && codeOf(l)) meta.push(l.who);
@@ -99,7 +104,7 @@ function cityStatus(c) {
   return `<p class="st"><span class="pill ${k}"><i class="dot ${k}"></i>${c.pay ? "Paid" : "Free"}</span>${c.pay ? "until " + moment(c.close, t) : c.freeDay && c.during ? "today" : "until " + moment(c.next, t)}${c.cost ? `<span class="cost">About $${c.cost % 1 ? c.cost.toFixed(2) : c.cost}</span>` : ""}</p>`;
 }
 function citySub(o, c) {
-  const line = ["Off campus"]; if (o.spaces) line.push(spaces(o.spaces));
+  const line = isFull(o.id) ? [FULL_TAG, "Off campus"] : ["Off campus"]; if (o.spaces) line.push(spaces(o.spaces));
   if (S.setup.ada && o.city === "garage") line.push("Free all day with a placard");
   if (!c.during) line.push(`<span class="warn">Check sign for overnight rules</span>`);
   else if (c.pay && o.city === "meters") line.push(`<span class="warn">Check sign for time limit</span>`);
@@ -130,11 +135,23 @@ function onFoot(lat, lon) {
   if (walkFrom !== S.dest) { walkFrom = S.dest; walkTo = WALK.from(S.dest.lat, S.dest.lon); }
   return walkTo(lat, lon);
 }
+// Lots the user found full are left out of the picks for two hours. Only for "now", not for a time picked ahead.
+const FULL_TAG = `<span class="warn">You marked this full</span>`;
+const fullIds = () => { const now = ENGINE.nowInCollegePark(); return S.time !== null ? [] : Object.entries(store.get("full") || {}).filter(([, t]) => t <= now && now - t < 120 * MIN).map(([id]) => id); };
+const isFull = id => fullIds().includes(id);
+function setFull(id, on) {
+  const keep = Object.fromEntries(Object.entries(store.get("full") || {}).filter(([k]) => k !== id && isFull(k)));
+  store.set("full", on ? { ...keep, [id]: ENGINE.nowInCollegePark() } : keep);
+}
+const fullButton = (id, usable) => isFull(id) ? `<p class="fine">You marked this full, so it is not suggested for two hours.</p><button type="button" class="park" data-notfull="${esc(id)}">It has space again</button>`
+  : usable && S.time === null ? `<button type="button" class="park" data-full="${esc(id)}">It's full, show the next best</button>` : "";
+const parkButton = id => store.get("parked")?.id === id ? `<p class="fine">Your car is saved here. The home screen shows it, with a place for a note.</p>` : `<button type="button" class="park" data-park="${esc(id)}">I parked here</button>`;
 function compute() {
   const t = at();
   if (S.mode === "car") {
     const off = byDist(DATA.off).map(r => ({ off: r.x, dist: r.dist }));
-    const find = stay => E.worthIt(E.addCity(E.nearest(S.dest.lat, S.dest.lon, t, user(), stay, onFoot), off, t, stay), t, stay, user());
+    const skip = fullIds(), full = id => skip.includes(id);
+    const find = stay => E.worthIt(E.addCity(E.nearest(S.dest.lat, S.dest.lon, t, user(), stay, onFoot, full), off, t, stay, full), t, stay, user());
     R = find(S.setup.stay);
     // Nothing lasts the whole stay: still name the closest spot usable now, and say when to leave.
     if (!R.free && !R.paid) R = { ...find(30), short: true };
@@ -151,6 +168,10 @@ const shown = () => R.rows.filter(r => matches(r, S.filter) && (S.mode !== "car"
 
 function drawControls() {
   const t = at(), car = S.mode === "car", f = FILTERS[S.mode];
+  const kept = saved(), on = kept.includes(placeKey(S.dest));
+  $("save").hidden = !S.dest.c; $("save").setAttribute("aria-pressed", on);
+  $("saved").innerHTML = kept.map(k => [k, DATA.places.find(p => placeKey(p) === k)]).filter(x => x[1]).map(([k, p]) => `<button type="button" data-saved="${esc(k)}" aria-pressed="${p === S.dest}">${esc(p.n)}</button>`).join("");
+  $("saved").hidden = !$("saved").innerHTML;
   $("dest").textContent = S.dest.n; $("locate").setAttribute("aria-pressed", !!S.dest.me);
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === S.mode));
   document.querySelectorAll(".seg [data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === S.view));
@@ -199,8 +220,11 @@ function drawList() {
     if (S.filter === "all" && !S.ev) {
       const u = user(), mine = u.permit_lots?.length ? R.rows.filter(r => u.permit_lots.includes(r.lot.id)) : [];
       if (lotChoices() && !S.setup.lot) html += `<p class="note">Each UMD permit is for one lot. Choose yours above to see when you can use it.</p>`;
-      if (mine.length) html += head("Your lot") + mine.slice(0, 2).map(r => lotCard(r, "mine", r === R.free ? "Closest free" : "")).join("");
+      if (mine.length) html += head("Your lot") + mine.slice(0, 2).map(r => lotCard(r, "mine", r === R.free ? "Closest free" : "")).join("")
+        + mine.slice(0, 2).map(r => [r, r.st.next?.why !== "event" && gameText(r.lot, t)]).filter(x => x[1]).slice(0, 1).map(([r, text]) => `<p class="note game">Lot ${esc(r.lot.id)}: ${text}</p>`).join("");
       html += head(`Best ${S.dest.me ? "near you " : ""}for a ${S.setup.stay / 60}-hour stay`);
+      const skipped = fullIds().map(id => esc(LOTS[id] ? fullName(LOTS[id]) : DATA.off.find(o => o.id === id)?.name));
+      if (skipped.length) html += `<div class="note full"><p>Skipping ${skipped.join(", ")}. You marked ${skipped.length > 1 ? "them" : "it"} full.</p><button type="button" id="unfull" class="btn-soft">Undo</button></div>`;
       if (R.short) html += `<p class="note game">Nothing here lasts ${hours(S.setup.stay)}. These work for part of your stay.</p>`;
       html += mine.slice(0, 2).includes(R.free) ? "" // already shown under "Your lot"
         : R.free ? pickCard(R.free, "best", R.free.st?.why === "permit" ? "Closest with your permit" : "Closest free") : `<p class="note">No free parking for a stay this long.</p>`;
@@ -220,12 +244,30 @@ const more = n => n > S.limit ? `<button type="button" class="more" id="more">Sh
 
 /* ---------- the parked car: kept on this device, always judged by the real time ---------- */
 function carCard() {
-  const car = store.get("parked"), l = LOTS[car?.id]; if (!l || !Number.isFinite(car.t)) return "";
-  const t = ENGINE.nowInCollegePark(), st = E.canPark(l, t, user()), leave = E.canPark(l, car.t, user()).leaveBy; // limits count from when they parked
+  const car = store.get("parked"), l = LOTS[car?.id], o = DATA.off.find(o => o.id === car?.id); if (!(l || o) || !Number.isFinite(car.t)) return "";
+  const t = ENGINE.nowInCollegePark(), stayEnds = car.t + car.stay * MIN; // NaN for a car saved before stays were kept
+  if (o) {
+    const c = o.city && E.city(o, t, 60), placard = o.city === "garage" && S.setup.ada;
+    const line = !c ? "Check the sign for the rules here." : placard ? "Free all day with a placard, but not overnight." : (c.pay ? `You need to pay until ${moment(c.close, t)}.` : `Payment starts ${moment(c.next, t)}.`) + (o.city === "meters" ? " Check the sign for the time limit." : " Check the sign for overnight rules.");
+    return carHtml(car, o.name, "#off/", `<p>${line}</p>`, !c || placard ? [] : c.pay ? [["Your parking time ends", stayEnds]] : [["Parking payment starts", c.next]]);
+  }
+  const st = E.canPark(l, t, user()), leave = E.canPark(l, car.t, user()).leaveBy; // limits count from when they parked
   const line = !st.allowed ? `<p class="late">Your car may need to move. ${esc(st.reason)}</p>`
     : leave !== null && leave <= t ? `<p class="late">Your time ended ${moment(leave, t)}. Check the sign.</p>`
-    : `<p>${leave === null ? "You can stay for at least a week." : "Leave by " + moment(leave, t) + "."}${st.pay ? " You need to pay now." : st.next?.pay ? " Payment starts " + moment(st.until, t) + "." : ""}</p>`;
-  return `<div class="car"><strong>Your car: ${esc(fullName(l))}</strong>${line}<div class="row"><a href="#lot/${encodeURIComponent(l.id)}">Find my car</a><button type="button" id="left">Remove</button></div></div>`;
+    : `<p>${leave === null ? "You can stay for at least a week." : "Leave by " + moment(leave, t) + (E.canPark(l, leave, user()).why === "event" ? ", when the lot closes for a game." : ".")}${st.pay ? " You need to pay now." : st.next?.pay ? " Payment starts " + moment(st.until, t) + "." : ""}</p>`;
+  return carHtml(car, fullName(l), "#lot/", line, !st.allowed ? [] : [["Move your car", leave], st.pay ? ["Your parking time ends", stayEnds] : ["Parking payment starts", st.next?.pay ? st.until : null]]);
+}
+// dates: [what, when] pairs. The next one can go in the phone's own calendar, which does the reminding.
+function carHtml(car, name, page, line, dates) {
+  const t = ENGINE.nowInCollegePark(), next = dates.filter(d => d[1] > t).sort((a, b) => a[1] - b[1])[0];
+  return `<div class="car"><strong>Your car: ${esc(name)}</strong>${line}<input id="carnote" maxlength="80" autocomplete="off" aria-label="Note about where your car is" placeholder="Add a note, like Level 3" value="${esc(car.note)}">
+  <div class="row"><a href="${page}${encodeURIComponent(car.id)}">Find my car</a><button type="button" id="left">Remove</button></div>${next ? `<a class="cal" download="parking.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(calendar(next[0], name, next[1], t))}">Add to calendar: ${next[0].toLowerCase()}, ${moment(next[1], t)}</a>` : ""}</div>`;
+}
+function calendar(what, name, when, now) {
+  const utc = t => new Date(t).toISOString().replace(/[-:]|\.\d+/g, ""), text = s => s.replace(/[\\,;]/g, "\\$&"), start = ENGINE.realTime(when);
+  const early = Math.min(30, Math.floor((when - now) / MIN / 2)); // remind 30 minutes before, or halfway if it is sooner
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TerpPark//EN", "BEGIN:VEVENT", `UID:${start}@terppark`, "DTSTAMP:" + utc(Date.now()), "DTSTART:" + utc(start), "DTEND:" + utc(start + 15 * MIN),
+    "SUMMARY:" + text(what + ": " + name), "DESCRIPTION:Check the posted sign.", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + text(what), `TRIGGER:-PT${early}M`, "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
 }
 
 /* ---------- map ---------- */
@@ -274,6 +316,11 @@ function drawMap() {
 /* ---------- details ---------- */
 const go = (lat, lon, mode = "driving") => `<div class="go"><a href="https://maps.apple.com/?daddr=${lat},${lon}${mode === "driving" ? "&dirflg=d" : ""}" target="_blank" rel="noopener">Apple Maps</a><a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=${mode}" target="_blank" rel="noopener">Google Maps</a></div>`;
 const facts = f => `<dl class="facts">${f.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+// What 2, 4 and 8 hours cost from the time shown. Only while this person would have to pay.
+function costs(st, price, t) {
+  const list = [2, 4, 8].map(h => [hours(h * 60), st.leaveBy !== null && t + h * 60 * MIN > st.leaveBy ? "Too long" : price(h * 60)]);
+  return st.allowed && list.some(([, n]) => n > 0) ? facts(list.map(([h, n]) => [h, n === "Too long" ? n : n ? "About $" + n : "Free"])) + `<p class="fine after">If you park ${S.time === null ? "now" : "at " + clock(minutes(t))}.</p>` : "";
+}
 const from = d => `<p class="sub">${far(d)} from ${esc(S.dest.n)}, about a ${walk(d)}-minute walk</p>`;
 const linkify = s => esc(s).replace(/https:\/\/[^\s;&]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace("https://", "")}</a>`);
 
@@ -333,6 +380,7 @@ function payText(l, price) {
   if (l.special) return "$4 an hour. Pay with ParkMobile, using the zone number on the sign. UMD does not say if the $20 daily limit applies here.";
   return "$4 an hour with ParkMobile. The zone number is on the sign.";
 }
+const gameText = (l, t) => { const g = E.nextGame(l, t, user()); return g && `Closes ${moment(g.s, t)} for a game: ${esc(g.name)}.`; };
 function lotSheet(l) {
   const t = at(), st = E.canPark(l, t, user()), d = Math.min(...l.pts.map(p => onFoot(p[0], p[1])));
   if (l.noPick) return `<h1>${title(l)}</h1>${from(d)}<div class="box"><p class="warn">UMD's visitor page does not list this garage for visitor parking. Do not park here as a visitor unless a sign says you can.</p><p>With a Lot 6 permit, see <a href="#lot/6">Lot 6</a>.</p></div>${go(l.lat, l.lon)}`;
@@ -344,29 +392,32 @@ function lotSheet(l) {
   if (l.inferred) warnings.unshift("UMD does not say who can park here outside those permit hours. We treat it as open, so check the sign.");
   if (l.conflict) warnings.unshift("UMD's sources disagree about this lot, so we show the stricter rule.");
   const unclear = l.adaUnclear && !S.setup.ada && `<p class="warn">This lot may be for ADA placards only. UMD's sources are not clear, so read the sign before you park.</p>`;
+  const game = st.next?.why !== "event" && gameText(l, t);
   const strip = l.special ? "Special restrictions" : l.restriction;
   const next = st.until !== null && st.next.why === "event" ? `<p>${esc(st.next.reason)}</p>` : "";
   return `<h1>${title(l)}</h1>${from(d) + (S.time === null ? "" : `<p class="sub">Showing ${dateText(t)}, ${clock(minutes(t))}</p>`)}
-  <div class="box">${statusHtml(l, st, t)}${unclear || `<p>${esc(st.reason)}</p>`}${next}${dayBar(l, t)}</div>
+  <div class="box">${statusHtml(l, st, t)}${unclear || `<p>${esc(st.reason)}</p>`}${next}${game ? `<p class="warn">${game}</p>` : ""}${dayBar(l, t)}</div>
   ${code && PLAIN[strip] ? `<div class="box sign"><div><b class="${open ? "" : "red"}${l.id.length > 5 ? " long" : ""}">${esc(l.id)}</b><small>${esc(strip)}</small></div><p>${l.special ? esc(l.special) : PLAIN[strip]}</p></div>` : ""}
   ${facts([["Spaces", l.spaces ? l.spaces.toLocaleString("en-US") : "Not published"], ["Lot type", esc(l.who && code ? l.who : l.type || "Visitor pay").replace("/", "/<wbr>")], ["Walk", "~" + walk(d) + " min"]])}
   ${go(l.lat, l.lon)}
-  ${store.get("parked")?.id === l.id ? `<p class="fine">Your car is saved here. Open the home screen to see when to leave. The app does not send reminders.</p>` : `<button type="button" class="park" data-park="${esc(l.id)}">I parked here</button>`}
-  ${price ? `<h2>Paying</h2><div class="box"><p>${payText(l, price)}</p>${l.zone ? `<p>ParkMobile zone ${l.zone}. Check that it matches the sign.</p>` : ""}</div>` : ""}
+  ${parkButton(l.id)}${fullButton(l.id, st.allowed)}
+  ${price ? `<h2>Paying</h2>${costs(st, m => E.cost(l, t, m, user()), t)}<div class="box"><p>${payText(l, price)}</p>${l.zone ? `<p>ParkMobile zone ${l.zone}. Check that it matches the sign.</p>` : ""}</div>` : ""}
   <h2>Who can park here</h2>${override ? `<p class="note game">${{ event: "A game", closed: "A closure", holiday: "A university holiday", break: "The break" }[st.why]} replaces these hours at the time you picked.</p>` : ""}
   <div class="box hours">${hourRows(l).map(r => { const on = !override && r.ws.includes(cur); return `<div class="${on ? "on " + state(st) : ""}"><span>${dayText(r.d)}<br>${r.s % 1440 === r.e % 1440 ? "All day" : (clock(r.s) + " – " + clock(r.e)).replace(/ (?=[AP]M)/g, "&nbsp;")}</span><p>${esc(r.text)}${on ? "<small>At this time</small>" : ""}</p></div>`; }).join("")}</div>
   ${commuter ? `<p class="fine">Commuter permits do not work from 3 to 5 AM, Monday to Friday.</p>` : ""}
   ${warnings.length || notes.length ? `<h2>Good to know</h2><div class="box"><ul>${warnings.concat(notes).map(w => `<li>${linkify(w)}</li>`).join("")}</ul></div>` : ""}
   ${l.ev ? `<div class="box">${l.ev} Level 2 EV charging spaces ${l.garage ? "in this garage" : "here"}. They are for EVs only, and you still need a permit or must pay.</div>` : ""}
-  <details class="box"><summary>Official sources</summary>${[...new Set([st.src, ...l.windows.map(w => w.src)].filter(x => x != null).flatMap(x => cite(typeof x === "number" ? DATA.sources[x] : x).split(/\n| ; /)))].map(x => `<p>${linkify(x)}</p>`).join("")}</details>`;
+  <details class="box"><summary>Official sources</summary>${[...new Set([st.src, ...l.windows.map(w => w.src)].filter(x => x != null).flatMap(x => cite(typeof x === "number" ? DATA.sources[x] : x).split(/\n| ; /)))].map(x => `<p>${linkify(x)}</p>`).join("")}</details>${reportLink(fullName(l))}`;
 }
 function offSheet(o) {
   const row = (k, v) => v ? `<div><span>${k}</span><p>${esc(v)}</p></div>` : "";
   return `<h1>${esc(o.name)}</h1>${from(onFoot(o.lat, o.lon))}
   <div class="box"><p>Off campus. UMD permits do not work here.</p></div>
   ${go(o.lat, o.lon)}
+  ${parkButton(o.id)}${fullButton(o.id, o.city)}
+  ${o.city === "garage" && !S.setup.ada ? costs({ allowed: true, leaveBy: null }, m => E.city(o, at(), m).cost, at()) : ""}
   <div class="box hours">${row("Cost", o.cost)}${row("Hours", o.when)}${row("Time limit", o.limit)}${row("Who", o.who)}${row("Pay with", o.pay)}${row("Spaces", o.spaces?.toLocaleString("en-US"))}${row("ADA", o.ada)}${row("EV charging", o.ev)}${row("Address", o.address)}${row("Note", o.note)}</div>
-  ${o.url ? `<p class="fine">Source: <a href="${esc(o.url.split(" ")[0])}" target="_blank" rel="noopener">${esc(new URL(o.url.split(" ")[0]).hostname.replace("www.", ""))}</a></p>` : ""}`;
+  ${o.url ? `<p class="fine">Source: <a href="${esc(o.url.split(" ")[0])}" target="_blank" rel="noopener">${esc(new URL(o.url.split(" ")[0]).hostname.replace("www.", ""))}</a></p>` : ""}${reportLink(o.name)}`;
 }
 function spotSheet(x) {
   const bike = x.k !== "moto";
@@ -417,7 +468,7 @@ function aboutSheet() {
     `Map data, walking paths and pictures: © ${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors")}, available under the Open Database License`,
     `Map software: ${link("https://github.com/Leaflet/Leaflet/blob/main/LICENSE", "Leaflet")}, © 2010-2026 Volodymyr Agafonkin, © 2010-2011 CloudMade, BSD 2-Clause License`)}
   ${box("Names and trademarks", "University, company and product names belong to their owners. They appear here only to say which place or service we mean.")}
-  ${box("Privacy", "There is no account. Your permit, saved car and location stay on this device. If you share a link, it includes the place and time you chose, never your location.", "The map comes from OpenStreetMap, the map software from unpkg, and bike counts from the bikeshare feed. Map pictures load for the area you are viewing. Those services and the site's host receive normal web requests, which include your IP address.")}`;
+  ${box("Privacy", "There is no account. Your permit, saved car, notes, saved places and location stay on this device. If you share a link, it includes the place and time you chose, never your location.", "The map comes from OpenStreetMap, the map software from unpkg, and bike counts from the bikeshare feed. Map pictures load for the area you are viewing. Those services and the site's host receive normal web requests, which include your IP address.")}`;
 }
 
 /* ---------- navigation: the address holds what is open, so the phone's back button closes it ---------- */
@@ -478,6 +529,7 @@ function route() {
 const closeSheet = () => { if (inApp) history.back(); else { history.replaceState(null, "", location.pathname + location.search); route(); } };
 
 function draw() { compute(); drawControls(); drawList(); drawMap(); }
+const saved = () => [].concat(store.get("saved") || []);
 const placeKey = p => p.n + "|" + p.lat, recent = () => [].concat(store.get("recent") || []); // some places share a name
 function setDest(p) {
   if (p.c) store.set("recent", [placeKey(p), ...recent().filter(k => k !== placeKey(p))].slice(0, 5));
@@ -529,6 +581,10 @@ $("q").addEventListener("keydown", e => {
 });
 $("hits").addEventListener("mousedown", e => e.preventDefault()); // keep focus until the click lands
 $("hits").addEventListener("click", e => pick(hits[e.target.closest("li")?.dataset.i]));
+$("save").addEventListener("click", () => {
+  const k = placeKey(S.dest), list = saved(); store.set("saved", list.includes(k) ? list.filter(x => x !== k) : [k, ...list].slice(0, 8)); drawControls();
+});
+$("saved").addEventListener("click", e => { const k = e.target.closest("button")?.dataset.saved, p = k && DATA.places.find(p => placeKey(p) === k); if (p) setDest(p); });
 $("locate").addEventListener("click", () => {
   if (!navigator.geolocation) return say("Location is not available in this browser. Search for a building instead.");
   if ($("locate").getAttribute("aria-busy") === "true") return;
@@ -562,18 +618,24 @@ $("clock").addEventListener("input", e => { S.time = Math.floor(at() / DAY) * DA
 $("now").addEventListener("click", () => { S.time = null; draw(); });
 $("chips").addEventListener("click", e => { const c = e.target.closest("button")?.dataset.cat; if (!c) return; S.cat = S.cat === c ? null : c; S.limit = 30; draw(); });
 $("list").addEventListener("click", e => {
+  if (e.target.closest("#unfull")) { store.set("full", null); draw(); }
   if (e.target.closest("#left")) { store.set("parked", null); drawList(); }
   if (e.target.closest("#more")) { const n = S.limit; S.limit += 30; drawList(); $("list").querySelectorAll(".card")[n]?.focus({ preventScroll: true }); }
   const p = e.target.closest("[data-place]"); if (p) setDest(DATA.places[p.dataset.place]);
 });
+$("list").addEventListener("input", e => { if (e.target.id === "carnote") store.set("parked", { ...store.get("parked"), note: e.target.value }); });
 $("full").addEventListener("click", toggleFull);
 $("notice-x").addEventListener("click", () => { $("notice").hidden = true; store.set("notice", 1); });
 $("scrim").addEventListener("click", closeSheet);
 $("sheet").addEventListener("click", e => {
   if (e.target.closest("#back")) closeSheet();
   if (e.target.closest("#share")) share(e.target.closest("#share"));
-  const id = e.target.closest("[data-park]")?.dataset.park;
-  if (id) { store.set("parked", { id, t: ENGINE.nowInCollegePark() }); if (S.mode !== "car" || S.cat) Object.assign(S, { mode: "car", cat: null, filter: "all" }); draw(); closeSheet(); if (!wide.matches) { if (S.view === "map") setView("list"); document.querySelector(".car")?.scrollIntoView({ block: "center" }); } }
+  const { park, full, notfull } = e.target.closest("[data-park],[data-full],[data-notfull]")?.dataset || {}, id = park || full;
+  if (notfull) { setFull(notfull, false); draw(); route(); }
+  if (park) store.set("parked", { id, t: ENGINE.nowInCollegePark(), stay: S.setup.stay });
+  if (full) { setFull(id, true); Object.assign(S, { filter: "all", ev: false }); }
+  // The scroll waits until the browser has put the old position back.
+  if (id) { if (S.mode !== "car" || S.cat) Object.assign(S, { mode: "car", cat: null, filter: "all" }); draw(); closeSheet(); if (!wide.matches) { if (S.view === "map") setView("list"); setTimeout(() => document.querySelector(park ? ".car" : ".note.full")?.scrollIntoView({ block: park ? "center" : "start" }), 100); } }
 });
 // A double tap on a card would otherwise press whatever appears under the finger, such as "I parked here".
 $("sheet").addEventListener("click", e => { if (e.detail && Date.now() - openedAt < 800 && !e.target.closest("#back")) { e.preventDefault(); e.stopPropagation(); } }, true);
@@ -628,6 +690,11 @@ dark.addEventListener("change", () => { if (!store.get("theme")) setTheme(dark.m
 setTheme(root.dataset.theme);
 try { localStorage.removeItem("terppark.car"); } catch {} // older saves could come from an accidental double tap
 $("notice").hidden = !!store.get("notice");
+// From the second visit, once: how to keep the app on the home screen. Not when it already runs from there.
+{ const visits = (store.get("visits") || 0) + 1, phone = /iPhone|iPad/.test(navigator.userAgent) ? "Tap Share, then Add to Home Screen, to open TerpPark like an app." : /Android/.test(navigator.userAgent) ? "Open the browser menu, then Add to Home screen, to open TerpPark like an app." : "";
+  store.set("visits", visits); $("tip").firstElementChild.textContent = phone;
+  $("tip").hidden = !phone || visits < 2 || !$("notice").hidden || !!store.get("tip") || matchMedia("(display-mode:standalone)").matches || !!navigator.standalone; }
+$("tip-x").addEventListener("click", () => { $("tip").hidden = true; store.set("tip", 1); });
 $("chips").innerHTML = Object.entries(CATS).map(([k, n]) => `<button type="button" data-cat="${k}">${n}</button>`).join("");
 if (at() - Date.parse(DATA.built) > 45 * DAY) say("This data was last checked on " + dateText(Date.parse(DATA.built)) + ". Rules may have changed. Check the signs.");
 drawSetup(); initMap(); draw(); route();
