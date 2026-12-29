@@ -1,0 +1,50 @@
+[
+  {
+    "name": "College Park",
+    "featurecode": "E09",
+    "lat": 38.978634,
+    "lon": -76.928125,
+    "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/4 (MetroRailStations)",
+    "coord_method": "official point (Transportation/FeatureServer/4 (MetroRailStations))",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.978634,-76.928125",
+    "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.978634,-76.928125",
+    "apple_maps_url": "https://maps.apple.com/?ll=38.978634,-76.928125&q=College%20Park",
+    "apple_directions_url": "https://maps.apple.com/?daddr=38.978634,-76.928125&dirflg=d"
+  },
+  {
+    "name": "West Hyattsville",
+    "featurecode": "E07",
+    "lat": 38.95504,
+    "lon": -76.969577,
+    "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/4 (MetroRailStations)",
+    "coord_method": "official point (Transportation/FeatureServer/4 (MetroRailStations))",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.955040,-76.969577",
+    "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.955040,-76.969577",
+    "apple_maps_url": "https://maps.apple.com/?ll=38.955040,-76.969577&q=West%20Hyattsville",
+    "apple_directions_url": "https://maps.apple.com/?daddr=38.955040,-76.969577&dirflg=d"
+  },
+  {
+    "name": "Hyattsville Crossing",
+    "featurecode": "E08",
+    "lat": 38.965385,
+    "lon": -76.955882,
+    "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/4 (MetroRailStations)",
+    "coord_method": "official point (Transportation/FeatureServer/4 (MetroRailStations))",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.965385,-76.955882",
+    "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.965385,-76.955882",
+    "apple_maps_url": "https://maps.apple.com/?ll=38.965385,-76.955882&q=Hyattsville%20Crossing",
+    "apple_directions_url": "https://maps.apple.com/?daddr=38.965385,-76.955882&dirflg=d"
+  },
+  {
+    "name": "Greenbelt",
+    "featurecode": "E10",
+    "lat": 39.011146,
+    "lon": -76.911058,
+    "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/4 (MetroRailStations)",
+    "coord_method": "official point (Transportation/FeatureServer/4 (MetroRailStations))",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=39.011146,-76.911058",
+    "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=39.011146,-76.911058",
+    "apple_maps_url": "https://maps.apple.com/?ll=39.011146,-76.911058&q=Greenbelt",
+    "apple_directions_url": "https://maps.apple.com/?daddr=39.011146,-76.911058&dirflg=d"
+  }
+]

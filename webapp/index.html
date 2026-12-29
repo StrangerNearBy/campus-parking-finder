@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TerpPark: find parking at UMD</title>
+<meta name="description" content="Find the closest parking you can use right now at the University of Maryland, College Park. Free, no login.">
+<meta name="theme-color" content="#E21833">
+<meta name="apple-mobile-web-app-title" content="TerpPark">
+<script>
+// Set light or dark before the first paint: the saved choice, else the phone's setting.
+{ let theme; try { theme = JSON.parse(localStorage.getItem("terppark.theme")); } catch {}
+document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"; }
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <defs>
+    <g id="i-search"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g>
+    <g id="i-locate"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+    <g id="i-bolt"><path d="M13 2 5 14h6l-1 8 8-12h-6z" fill="currentColor"/></g>
+    <g id="i-back"><path d="m15 5-7 7 7 7"/></g>
+    <g id="i-moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></g>
+    <g id="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></g>
+    <g id="i-close"><path d="m6 6 12 12M18 6 6 18"/></g>
+    <g id="i-expand"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></g>
+    <g id="i-car"><path d="M4 16v-4l2-5.5A1.5 1.5 0 0 1 7.4 5.5h9.2A1.5 1.5 0 0 1 18 6.5l2 5.5v4zM4 12h16M6 16v2.5M18 16v2.5M7.5 14h.01M16.5 14h.01"/></g>
+    <g id="i-moto"><circle cx="5.5" cy="16" r="3"/><circle cx="18.5" cy="16" r="3"/><path d="M8.5 16h4l3-5h-6L7 8.5H4.5M15.5 11 14 6.5h3M15.5 11l3 5"/></g>
+    <g id="i-bike"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="m5.5 16 3.5-7h6l3.5 7M9 9l3.5 7L15 9M8 6.5h2.5M15 9l-.700-3h2.2"/></g>
+  </defs>
+</svg>
+
+<div id="app" data-view="list">
+  <section id="home" aria-label="Find parking">
+    <header>
+      <a class="brand" href="#"><span class="mark">P</span>TerpPark</a><span class="beta">Beta</span>
+      <button type="button" id="theme" aria-label="Dark mode"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <a class="btn-round" href="#rules">Rules</a>
+    </header>
+
+    <div id="notice" class="notice" hidden>
+      <p>Not affiliated with UMD. Always follow the posted sign.</p>
+      <button type="button" id="notice-x" aria-label="Dismiss notice"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="search">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Building, place or lot code" aria-label="Where are you going?" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+      <button type="button" id="locate" aria-label="Find parking near me" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-locate"/></svg></button>
+      <ul id="hits" role="listbox" aria-label="Matches" hidden></ul>
+    </div>
+    <p id="msg" class="msg" role="status" hidden></p>
+
+    <div class="modes" role="group" aria-label="What are you parking?">
+      <button type="button" data-mode="car"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-car"/></svg>Car</button>
+      <button type="button" data-mode="moto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moto"/></svg>Motorcycle</button>
+      <button type="button" data-mode="bike"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bike"/></svg>Bike</button>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <p class="near">Near <strong id="dest"></strong></p>
+        <button type="button" id="when" class="btn-round soft" aria-expanded="false" aria-controls="time"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span id="when-label">Now</span></button>
+      </div>
+      <div id="who" class="who">
+        <div><label for="permit">Permit</label>
+        <select id="permit">
+          <option value="">No permit</option>
+          <optgroup label="Student">
+            <option value="commuter">Commuter permit</option>
+            <option value="resident">Resident permit</option>
+            <option value="overnight">Overnight storage permit</option>
+            <option value="student_golden_id">Golden ID registration</option>
+            <option value="umgc_student_lot4">UMGC student (Lot 4)</option>
+            <option value="student_bundle_pack">Student day permits (bundle)</option>
+          </optgroup>
+          <optgroup label="Faculty and staff">
+            <option value="fs">Assigned lot permit</option>
+            <option value="fs_daily_5pack">Daily permits (5-pack)</option>
+            <option value="fs_2day_3day">2-day or 3-day permit</option>
+          </optgroup>
+        </select></div>
+        <div><label for="stay">Stay</label>
+        <select id="stay">
+          <option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option>
+          <option value="480">8 hours</option><option value="720">12 hours</option>
+        </select></div>
+        <div id="mylot-box"><label for="mylot">Lot on your permit</label>
+        <select id="mylot"></select></div>
+      </div>
+      <div id="tiles" class="tiles" role="group" aria-label="Filter results"></div>
+      <div class="toggles">
+        <button type="button" id="ev" aria-pressed="false"><svg class="i bolt" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>EV charging</button>
+        <button type="button" id="ada" aria-pressed="false">ADA placard</button>
+      </div>
+      <div id="time" class="time" hidden>
+        <div id="days" class="days" role="group" aria-label="Day"></div>
+        <input id="clock" type="range" min="0" max="95" step="1" aria-label="Time of day">
+        <div class="row"><output id="time-label" for="clock"></output><button type="button" id="now" class="btn-soft">Back to now</button></div>
+        <label class="row later">Pick another date <input type="date" id="date"></label>
+      </div>
+    </div>
+
+    <div id="chips" class="chips" role="group" aria-label="Find a place"></div>
+    <div class="seg" role="group" aria-label="View"><button type="button" data-view="list">List</button><button type="button" data-view="map">Map</button></div>
+    <div id="list"></div>
+  </section>
+
+  <main id="mapwrap" aria-label="Map">
+    <div id="map"></div>
+    <button type="button" id="full" class="mapbtn" aria-label="Full screen map" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-expand"/></svg></button>
+    <div id="legend" class="legend"></div>
+  </main>
+
+  <div id="scrim"></div>
+  <section id="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-label="Details" hidden></section>
+</div>
+
+<noscript>TerpPark works out parking rules in your browser, so it needs JavaScript turned on.</noscript>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

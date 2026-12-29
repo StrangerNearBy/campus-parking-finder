@@ -1,0 +1,467 @@
+{
+  "retrieved": "2026-12-28",
+  "dots_calendar_site": "calendar.transportation.umd.edu does not exist (DNS NXDOMAIN on 2026-12-28; its CNAME points to a deleted Azure site specialeventcalendar.azurewebsites.net). Not used.",
+  "note": "Covers 2026-12-28 to 2027-08-31. Official sources only. Items with derived=true were computed, not published. University-observed holiday dates from UHR (page last-modified 2026-12-28); academic dates from the UMD catalog and provost (identical); DOTS rules from parking_regulations.pdf (2026-10 version, created 2026-10-29) and the DOTS winter update (updated 12/18/26).",
+  "feeds": {
+    "umd_academic_calendar": "none found (no iCal/RSS/JSON on registrar, provost or catalog pages; registrar.umd.edu/rss.xml only lists course pages)",
+    "umd_holidays": "none found (UHR page is an HTML table)",
+    "city_holidays_ical": "https://www.collegeparkmd.gov/common/modules/iCalendar/iCalendar.aspx?catID=40&feed=calendar",
+    "dots_parking_rss": "https://transportation.umd.edu/taxonomy/term/6/feed",
+    "dots_all_posts_rss": "https://transportation.umd.edu/node?_format=rss"
+  },
+  "days": [
+    {
+      "date": "2026-12-28",
+      "kind": "umd_holiday",
+      "name": "Presidents' Day (earned 2026-02-16, observed today)",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "umd_holiday",
+      "name": "Winter Break - University Holiday",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "umd_holiday",
+      "name": "Veterans Day (earned 2026-11-11, observed today)",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "city_holiday",
+      "name": "New Year's Holiday - City offices close at 12 p.m.",
+      "parking_effect": "City of College Park parking lots, on-street meters and the Downtown College Park Parking Garage are not enforced (City says meters are not enforced when City offices are closed for a City holiday). Offices close at noon, so it is not stated whether meters are enforced before 12 p.m.",
+      "source_url": "https://www.collegeparkmd.gov/AlertCenter.aspx?AID=City-Offices-CLOSED-for-New-Years-Day-84",
+      "other_sources": [
+        "https://www.collegeparkmd.gov/common/modules/iCalendar/iCalendar.aspx?catID=40&feed=calendar",
+        "https://www.collegeparkmd.gov/394/City-Holidays"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "umd_holiday",
+      "name": "Winter Break - University Holiday",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "city_holiday",
+      "name": "New Year's Day - City offices closed",
+      "parking_effect": "City of College Park parking lots, on-street meters and the Downtown College Park Parking Garage are not enforced (City says meters are not enforced when City offices are closed for a City holiday).",
+      "source_url": "https://www.collegeparkmd.gov/AlertCenter.aspx?AID=City-Offices-CLOSED-for-New-Years-Day-84",
+      "other_sources": [
+        "https://www.collegeparkmd.gov/394/City-Holidays"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "umd_holiday",
+      "name": "New Year's Day",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2027-01-04",
+      "kind": "term_start",
+      "name": "Winter Term classes begin",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual. (Winter Term is a break period in the DOTS regulations.)",
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-01-05",
+      "kind": "permit",
+      "name": "Spring parking registration begins 10 a.m.",
+      "parking_effect": null,
+      "source_url": "https://transportation.umd.edu/winter-parking-and-shuttle-update"
+    },
+    {
+      "date": "2027-01-18",
+      "kind": "city_holiday",
+      "name": "Martin Luther King Jr.'s Birthday",
+      "parking_effect": "City of College Park parking lots, on-street meters and the Downtown College Park Parking Garage are not enforced (City says meters are not enforced when City offices are closed for a City holiday).",
+      "source_url": "https://www.collegeparkmd.gov/394/City-Holidays",
+      "derived": true,
+      "derived_how": "The City Holidays page lists the holiday by name only and the City's iCal holiday feed has no 2027 entries yet; date computed from the usual federal-holiday rule. ",
+      "confidence": "needs_check"
+    },
+    {
+      "date": "2027-01-18",
+      "kind": "umd_holiday",
+      "name": "Martin Luther King Day",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2027-01-22",
+      "kind": "term_end",
+      "name": "Winter Term classes end",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-01-27",
+      "kind": "semester_start",
+      "name": "Spring 2027 first day of classes",
+      "parking_effect": "Student lots return to permit-required: any vehicle WITH a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19 (no longer open to all).",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)"
+    },
+    {
+      "date": "2027-02-15",
+      "kind": "city_holiday",
+      "name": "Presidents' Day",
+      "parking_effect": "City of College Park parking lots, on-street meters and the Downtown College Park Parking Garage are not enforced (City says meters are not enforced when City offices are closed for a City holiday).",
+      "source_url": "https://www.collegeparkmd.gov/394/City-Holidays",
+      "derived": true,
+      "derived_how": "The City Holidays page lists the holiday by name only and the City's iCal holiday feed has no 2027 entries yet; date computed from the usual federal-holiday rule. ",
+      "confidence": "needs_check"
+    },
+    {
+      "date": "2027-02-15",
+      "kind": "not_a_umd_holiday",
+      "name": "Presidents' Day 2027 is NOT observed on this date by UMD (UMD observes it 2027-12-27)",
+      "parking_effect": "Normal UMD enforcement. Do not treat as a UMD holiday.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar"
+    },
+    {
+      "date": "2027-03-15",
+      "kind": "umd_holiday",
+      "name": "Spring Break - University Holiday",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2027-03-16",
+      "kind": "umd_holiday",
+      "name": "Spring Break - University Holiday",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2027-03-17",
+      "kind": "umd_holiday",
+      "name": "Election Day 2026 (earned 2026-11-03, observed during Spring Break)",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2027-05-11",
+      "kind": "semester_end",
+      "name": "Spring 2027 last day of classes",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-05-12",
+      "kind": "reading_day",
+      "name": "Spring Reading Day",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual. (Spring study days/finals/commencement period starts.)",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)"
+    },
+    {
+      "date": "2027-05-13",
+      "kind": "finals",
+      "name": "Spring final exams begin (May 13-20)",
+      "parking_effect": "See ranges: commuter overnight restrictions not enforced during finals week.",
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-05-23",
+      "kind": "commencement",
+      "name": "Commencement - College/Department ceremonies begin (May 23-26)",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-05-24",
+      "kind": "commencement",
+      "name": "Commencement - Main Ceremony",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-05-31",
+      "kind": "city_holiday",
+      "name": "Memorial Day",
+      "parking_effect": "City of College Park parking lots, on-street meters and the Downtown College Park Parking Garage are not enforced (City says meters are not enforced when City offices are closed for a City holiday).",
+      "source_url": "https://www.collegeparkmd.gov/394/City-Holidays",
+      "derived": true,
+      "derived_how": "The City Holidays page lists the holiday by name only and the City's iCal holiday feed has no 2027 entries yet; date computed from the usual federal-holiday rule. ",
+      "confidence": "needs_check"
+    },
+    {
+      "date": "2027-05-31",
+      "kind": "umd_holiday",
+      "name": "Memorial Day",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2027-06-01",
+      "kind": "summer_session_start",
+      "name": "Summer Sessions I and I-A begin",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual. (Summer Term June 1-Aug 20, 2027.)",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)"
+    },
+    {
+      "date": "2027-06-17",
+      "kind": "summer_session_end",
+      "name": "Summer Session I-A ends",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-06-18",
+      "kind": "umd_holiday",
+      "name": "Juneteenth (earned 2027-06-19, a Saturday)",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2027-06-19",
+      "kind": "city_holiday",
+      "name": "Juneteenth",
+      "parking_effect": "City of College Park parking lots, on-street meters and the Downtown College Park Parking Garage are not enforced (City says meters are not enforced when City offices are closed for a City holiday).",
+      "source_url": "https://www.collegeparkmd.gov/394/City-Holidays",
+      "derived": true,
+      "derived_how": "The City Holidays page lists the holiday by name only and the City's iCal holiday feed has no 2027 entries yet; date computed from the usual federal-holiday rule. Falls on a Saturday; the City has not said which weekday (if any) it observes instead.",
+      "confidence": "needs_check"
+    },
+    {
+      "date": "2027-06-21",
+      "kind": "summer_session_start",
+      "name": "Summer Session I-B begins",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-07-04",
+      "kind": "city_holiday",
+      "name": "Independence Day",
+      "parking_effect": "City of College Park parking lots, on-street meters and the Downtown College Park Parking Garage are not enforced (City says meters are not enforced when City offices are closed for a City holiday).",
+      "source_url": "https://www.collegeparkmd.gov/394/City-Holidays",
+      "derived": true,
+      "derived_how": "The City Holidays page lists the holiday by name only and the City's iCal holiday feed has no 2027 entries yet; date computed from the usual federal-holiday rule. Falls on a Sunday (City meters are not enforced on Sundays anyway); the City has not said whether Monday 2027-07-05 is observed.",
+      "confidence": "needs_check"
+    },
+    {
+      "date": "2027-07-05",
+      "kind": "umd_holiday",
+      "name": "Independence Day (earned 2027-07-04, a Sunday)",
+      "parking_effect": "UMD meters not enforced (Labor Day excepted). On most university-observed holidays any vehicle may park in any campus lot; commuter overnight restrictions are not enforced all day. Posted lot signs, accessible spaces/transfer areas, fire lanes and non-parking areas are still enforced, and athletic/special-event restrictions still apply.",
+      "source_url": "https://uhr.umd.edu/employee-resources/holiday-calendar",
+      "rule_source": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 8 and 14; meter hours page 24)"
+    },
+    {
+      "date": "2027-07-09",
+      "kind": "summer_session_end",
+      "name": "Summer Sessions I and I-B end",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-07-12",
+      "kind": "summer_session_start",
+      "name": "Summer Sessions II and II-C begin",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-07-30",
+      "kind": "summer_session_end",
+      "name": "Summer Session II-C ends",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-08-02",
+      "kind": "summer_session_start",
+      "name": "Summer Session II-D begins",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-08-20",
+      "kind": "permit_expiry",
+      "name": "2026-27 student permits expire (Annual, Spring Only, Summer Only; resident, commuter, overnight storage, motorized scooter, motorcycle)",
+      "parking_effect": "Student permits from 2026-27 stop being valid after this date.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 16)"
+    },
+    {
+      "date": "2027-08-20",
+      "kind": "summer_session_end",
+      "name": "Summer Sessions II and II-D end",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+    },
+    {
+      "date": "2027-08-30",
+      "kind": "semester_start",
+      "name": "Fall 2027 first day of classes",
+      "parking_effect": "Not yet in the DOTS regulations (they cover Fall 2026-Summer 2027). DOTS has not published 2027-28 parking dates.",
+      "source_url": "https://provost.umd.edu/calendar"
+    }
+  ],
+  "ranges": [
+    {
+      "start": "2026-12-12",
+      "end": "2027-01-26",
+      "kind": "break_open_lots",
+      "name": "Exam week, winter break and winter term (DOTS web update, updated 12/18/26)",
+      "parking_effect": "Any vehicle with or without a DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual. Athletics restrictions still apply. (This notice does NOT list Lot 5 and runs to Jan 26; the regulations list Lot 5 and their open-lot periods end Jan 22 - see errors_found.json.)",
+      "source_url": "https://transportation.umd.edu/winter-parking-and-shuttle-update"
+    },
+    {
+      "start": "2026-12-12",
+      "end": "2026-12-21",
+      "kind": "break",
+      "name": "Fall study days and final exams (DOTS regulations; already past, kept for comparison)",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)"
+    },
+    {
+      "start": "2026-12-22",
+      "end": "2027-01-03",
+      "kind": "break",
+      "name": "Winter Break (DOTS regulations)",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)"
+    },
+    {
+      "start": "2026-12-24",
+      "end": "2027-01-03",
+      "kind": "campus_closed",
+      "name": "University holiday recess - campus closed, DOTS office closed, no Shuttle-UM",
+      "parking_effect": "No separate parking rule stated. UMD-observed holidays inside this span (Dec 28, 29, 30, 31, Jan 1) carry the holiday rule. Dec 24 is not a listed UMD holiday (Dec 25 Christmas is, but is before this file starts); Dec 26-27 and Jan 2-3 are weekends.",
+      "source_url": "https://transportation.umd.edu/node/231",
+      "other_sources": [
+        "https://transportation.umd.edu/winter-parking-and-shuttle-update",
+        "https://uhr.umd.edu/employee-resources/holiday-calendar"
+      ]
+    },
+    {
+      "start": "2027-01-04",
+      "end": "2027-01-22",
+      "kind": "winter_term",
+      "name": "Winter Term",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)",
+      "other_sources": [
+        "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+      ]
+    },
+    {
+      "start": "2027-01-23",
+      "end": "2027-01-26",
+      "kind": "intersemester",
+      "name": "Winter-to-spring intersemester",
+      "parking_effect": "Any vehicle with or without a DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 6, 9, 11, 15, 16, 18 and 19 (DOTS winter update runs to Tue Jan 26). The regulations' date table has no entry for Jan 23-26: its open-lot periods end with Winter Term on Jan 22. The newer web notice (12/18/26) is used for these 4 days.",
+      "source_url": "https://transportation.umd.edu/winter-parking-and-shuttle-update"
+    },
+    {
+      "start": "2027-01-27",
+      "end": "2027-05-11",
+      "kind": "semester",
+      "name": "Spring 2027 semester",
+      "parking_effect": "Any vehicle WITH a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters enforced as usual.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)",
+      "other_sources": [
+        "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+      ]
+    },
+    {
+      "start": "2027-03-14",
+      "end": "2027-03-21",
+      "kind": "break",
+      "name": "Spring Break",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual. Mar 15-17 are also UMD-observed holidays (meters not enforced).",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)",
+      "other_sources": [
+        "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/",
+        "https://uhr.umd.edu/employee-resources/holiday-calendar"
+      ]
+    },
+    {
+      "start": "2027-05-12",
+      "end": "2027-05-24",
+      "kind": "break",
+      "name": "Spring study days, final exams and commencement",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual. Commencement/special-event restrictions may apply.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)"
+    },
+    {
+      "start": "2027-05-13",
+      "end": "2027-05-20",
+      "kind": "finals",
+      "name": "Spring final exams",
+      "parking_effect": "Overnight commuter parking restrictions are not enforced during finals week.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-08/map_overnight.pdf",
+      "other_sources": [
+        "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+      ]
+    },
+    {
+      "start": "2027-05-23",
+      "end": "2027-05-26",
+      "kind": "commencement",
+      "name": "Commencement - college/department ceremonies (main ceremony May 24)",
+      "parking_effect": null,
+      "source_url": "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/",
+      "note": "Calendar sources state no parking effect; check events data / commencement.umd.edu for event parking."
+    },
+    {
+      "start": "2027-05-25",
+      "end": "2027-05-31",
+      "kind": "intersemester",
+      "name": "Spring-to-summer intersemester",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)"
+    },
+    {
+      "start": "2027-06-01",
+      "end": "2027-08-20",
+      "kind": "summer_term",
+      "name": "Summer Term",
+      "parking_effect": "Any vehicle with or without a current DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 5, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (page 8)",
+      "other_sources": [
+        "https://academiccatalog.umd.edu/about-university/academic-calendar/semester-calendar/"
+      ]
+    },
+    {
+      "start": "2027-08-21",
+      "end": "2027-08-29",
+      "kind": "intersemester_unpublished",
+      "name": "Summer-to-fall 2027 intersemester (dates derived)",
+      "parking_effect": null,
+      "derived": true,
+      "derived_how": "Gap between Summer Term end (2027-08-20, regulations) and Fall 2027 first day (2027-08-30, provost). DOTS has not published rules for this gap; the 2026 equivalent (Aug 22-30, 2026) was an open-lots period.",
+      "source_url": "https://provost.umd.edu/calendar"
+    },
+    {
+      "start": null,
+      "end": "2027-08-20",
+      "kind": "permit_validity",
+      "name": "2026-27 student parking permits (Annual / Spring Only / Summer Only)",
+      "parking_effect": "Valid until 2027-08-20. Fall Only permits expired 2026-12-21. Faculty/staff payroll-deduction registrations do not expire.",
+      "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (pages 16-17)",
+      "note": "Start date of the permit year is not printed in the fee table."
+    }
+  ]
+}

@@ -1,0 +1,1412 @@
+{
+  "reference": {
+    "Unrestricted after 4PM": [
+      128,
+      167,
+      63
+    ],
+    "Restricted after 4PM": [
+      90,
+      197,
+      203
+    ],
+    "Modified restricted": [
+      250,
+      168,
+      25
+    ],
+    "24-Hour restricted": [
+      227,
+      30,
+      38
+    ],
+    "Special restrictions": [
+      147,
+      80,
+      158
+    ]
+  },
+  "lots": [
+    {
+      "lot": "10a",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "11b",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "12a",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "14a",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "14b",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "14c",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "15",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "16a",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 6
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "16b",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 3,
+        "24-Hour restricted": 2
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "16f",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 2,
+        "24-Hour restricted": 2
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "18a",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "18b",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "19",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "1a",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": null,
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": null,
+      "map_matches": true
+    },
+    {
+      "lot": "1b",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 4
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "1c",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "1d",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "1f",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "22",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "2a",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "2b",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "3",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "4a",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "4b",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "4c",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "4h",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "4j",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "4k",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "4m",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "4n",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "4t",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "6",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": null,
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": null,
+      "map_matches": true
+    },
+    {
+      "lot": "8",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "9b",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "A",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "B",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1,
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "BB",
+      "typed": "Special restrictions",
+      "directory_colour": null,
+      "map_colour": "Special restrictions",
+      "map_votes": {
+        "Special restrictions": 1
+      },
+      "directory_matches": null,
+      "map_matches": true
+    },
+    {
+      "lot": "C1",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "CC1",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "CC2",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "CY",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "D",
+      "typed": "Special restrictions",
+      "directory_colour": "Special restrictions",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1,
+        "Special restrictions": 1,
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "DD",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "E",
+      "typed": "Special restrictions",
+      "directory_colour": "Special restrictions",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1,
+        "Special restrictions": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "F",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 2
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "FF2",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "G",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "GG1",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 3
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "GG2",
+      "typed": "Special restrictions",
+      "directory_colour": "Special restrictions",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "HC",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "HH",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "HP",
+      "typed": "Special restrictions",
+      "directory_colour": "Special restrictions",
+      "map_colour": "Special restrictions",
+      "map_votes": {
+        "Special restrictions": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "J1",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "J2",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "JJ1",
+      "typed": "24-Hour restricted",
+      "directory_colour": null,
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": null,
+      "map_matches": true
+    },
+    {
+      "lot": "JJ2",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "JJ3",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "K1",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "K3",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "K5",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "K7",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "KK",
+      "typed": "Special restrictions",
+      "directory_colour": "Special restrictions",
+      "map_colour": "Special restrictions",
+      "map_votes": {
+        "Special restrictions": 2
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "L",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 5,
+        "Modified restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "LL1",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "LL2",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "LL3",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "LL4",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "LL5",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 3
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "LL6",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Special restrictions",
+      "map_votes": {
+        "Special restrictions": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "MM1",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "MM2",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "MM3",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "N",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": null,
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 2
+      },
+      "directory_matches": null,
+      "map_matches": true
+    },
+    {
+      "lot": "N3",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "N4",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "N6",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 2
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "N7",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "N8",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "N9",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "O1",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "O3",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "O5",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "P1",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "P2",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "PH1",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 2
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "PH2",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "Q",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "Q1",
+      "typed": "Modified restricted",
+      "directory_colour": "Modified restricted",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "QQ",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "R2",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "R3",
+      "typed": "24-Hour restricted",
+      "directory_colour": null,
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": null,
+      "map_matches": true
+    },
+    {
+      "lot": "R4",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 2
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "RR",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "RR2",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "S3",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "S4",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "S7",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "S8",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "SDG",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Modified restricted",
+      "map_votes": {
+        "Modified restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "SS1",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "SS2",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Special restrictions",
+      "map_votes": {
+        "Special restrictions": 1,
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "T",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "TT",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "TV",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "U1",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "U2",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "UU",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "V2",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "V3",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": null,
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": null,
+      "map_matches": true
+    },
+    {
+      "lot": "W",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "W1",
+      "typed": "Restricted after 4PM",
+      "directory_colour": "Restricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "X1",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": null,
+      "map_votes": {},
+      "directory_matches": true,
+      "map_matches": null
+    },
+    {
+      "lot": "XX1",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "Y",
+      "typed": "Modified restricted",
+      "directory_colour": "Modified restricted",
+      "map_colour": "Modified restricted",
+      "map_votes": {
+        "Modified restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "YC",
+      "typed": "Special restrictions",
+      "directory_colour": "Special restrictions",
+      "map_colour": "Special restrictions",
+      "map_votes": {
+        "Special restrictions": 1,
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": true
+    },
+    {
+      "lot": "YY",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "Z",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 2
+      },
+      "directory_matches": true,
+      "map_matches": true
+    }
+  ],
+  "mismatches": [
+    {
+      "lot": "16b",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 3,
+        "24-Hour restricted": 2
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "16f",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 2,
+        "24-Hour restricted": 2
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "B",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1,
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "D",
+      "typed": "Special restrictions",
+      "directory_colour": "Special restrictions",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1,
+        "Special restrictions": 1,
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "E",
+      "typed": "Special restrictions",
+      "directory_colour": "Special restrictions",
+      "map_colour": "24-Hour restricted",
+      "map_votes": {
+        "24-Hour restricted": 1,
+        "Special restrictions": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "LL6",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Special restrictions",
+      "map_votes": {
+        "Special restrictions": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "Q1",
+      "typed": "Modified restricted",
+      "directory_colour": "Modified restricted",
+      "map_colour": "Unrestricted after 4PM",
+      "map_votes": {
+        "Unrestricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "SDG",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Modified restricted",
+      "map_votes": {
+        "Modified restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "SS2",
+      "typed": "24-Hour restricted",
+      "directory_colour": "24-Hour restricted",
+      "map_colour": "Special restrictions",
+      "map_votes": {
+        "Special restrictions": 1,
+        "24-Hour restricted": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    },
+    {
+      "lot": "YY",
+      "typed": "Unrestricted after 4PM",
+      "directory_colour": "Unrestricted after 4PM",
+      "map_colour": "Restricted after 4PM",
+      "map_votes": {
+        "Restricted after 4PM": 1
+      },
+      "directory_matches": true,
+      "map_matches": false
+    }
+  ]
+}

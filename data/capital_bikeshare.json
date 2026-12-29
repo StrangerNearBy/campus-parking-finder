@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Guilford Drive & Rowalt Drive / UMD",
+    "locationname": "Terrapin Row",
+    "numberofdocks": 15,
+    "status": "Open",
+    "lat": 38.977982,
+    "lon": -76.939242,
+    "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/16 (CapitalBikeShareStations)",
+    "coord_method": "official point (Transportation/FeatureServer/16 (CapitalBikeShareStations))",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.977982,-76.939242",
+    "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.977982,-76.939242",
+    "apple_maps_url": "https://maps.apple.com/?ll=38.977982,-76.939242&q=Guilford%20Drive%20%26%20Rowalt%20Drive%20/%20UMD",
+    "apple_directions_url": "https://maps.apple.com/?daddr=38.977982,-76.939242&dirflg=d"
+  },
+  {
+    "name": "Baltimore Avenue and Hotel Drive at UMD",
+    "locationname": "Baltimore Ave",
+    "numberofdocks": 15,
+    "status": "Open",
+    "lat": 38.986638,
+    "lon": -76.936081,
+    "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/16 (CapitalBikeShareStations)",
+    "coord_method": "official point (Transportation/FeatureServer/16 (CapitalBikeShareStations))",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.986638,-76.936081",
+    "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.986638,-76.936081",
+    "apple_maps_url": "https://maps.apple.com/?ll=38.986638,-76.936081&q=Baltimore%20Avenue%20and%20Hotel%20Drive%20at%20UMD",
+    "apple_directions_url": "https://maps.apple.com/?daddr=38.986638,-76.936081&dirflg=d"
+  },
+  {
+    "name": "Bowdoin Ave & Calvert Rd/ College Park Station",
+    "locationname": "College Park Metro Station (west side)",
+    "numberofdocks": 8,
+    "status": "Open",
+    "lat": 38.978162,
+    "lon": -76.92882,
+    "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/16 (CapitalBikeShareStations)",
+    "coord_method": "official point (Transportation/FeatureServer/16 (CapitalBikeShareStations))",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.978162,-76.928820",
+    "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.978162,-76.928820",
+    "apple_maps_url": "https://maps.apple.com/?ll=38.978162,-76.928820&q=Bowdoin%20Ave%20%26%20Calvert%20Rd/%20College%20Park%20Station",
+    "apple_directions_url": "https://maps.apple.com/?daddr=38.978162,-76.928820&dirflg=d"
+  },
+  {
+    "name": "Riverdale Park Town Center",
+    "locationname": "Riverdale Park Station",
+    "numberofdocks": 17,
+    "status": "Open",
+    "lat": 38.96215,
+    "lon": -76.935585,
+    "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/16 (CapitalBikeShareStations)",
+    "coord_method": "official point (Transportation/FeatureServer/16 (CapitalBikeShareStations))",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.962150,-76.935585",
+    "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.962150,-76.935585",
+    "apple_maps_url": "https://maps.apple.com/?ll=38.962150,-76.935585&q=Riverdale%20Park%20Town%20Center",
+    "apple_directions_url": "https://maps.apple.com/?daddr=38.962150,-76.935585&dirflg=d"
+  },
+  {
+    "name": "The Mall at Prince Georges",
+    "locationname": "The Mall at Prince George's",
+    "numberofdocks": 16,
+    "status": "Open",
+    "lat": 38.968851,
+    "lon": -76.954181,
+    "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/16 (CapitalBikeShareStations)",
+    "coord_method": "official point (Transportation/FeatureServer/16 (CapitalBikeShareStations))",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.968851,-76.954181",
+    "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.968851,-76.954181",
+    "apple_maps_url": "https://maps.apple.com/?ll=38.968851,-76.954181&q=The%20Mall%20at%20Prince%20Georges",
+    "apple_directions_url": "https://maps.apple.com/?daddr=38.968851,-76.954181&dirflg=d"
+  }
+]

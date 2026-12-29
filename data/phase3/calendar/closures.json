@@ -1,0 +1,225 @@
+{
+  "retrieved": "2026-12-28T15:50:06-05:00",
+  "note": "'closures' = confirmed by a person from official pages (closures_curated.json, last checked 2026-12-28). 'needs_review' = found automatically; a person must confirm before the app trusts it. UMD GIS TemporaryParkingClosure is stale (live layer newest record ends 2024-08-30) and is not used as a source of truth. calendar.transportation.umd.edu is offline. DOTS also posts temporary signs in lots and emails permit holders; those are not public, so this file can never be complete.",
+  "closures": [
+    {
+      "id": "purple-line-lrv-testing-c1-campus-dr",
+      "lots": [
+        "C1"
+      ],
+      "facility": "Lot C1 and the ADA, courier, service and state-vehicle spaces on Campus Drive",
+      "start": null,
+      "end": null,
+      "time_window": "22:00-06:00 on testing nights only",
+      "effect": "closed",
+      "status": "conditional_no_dates_scheduled",
+      "description": "On Purple Line overnight light-rail testing nights (10 p.m. to 6 a.m.), Lot C1 and several ADA, courier, service and state-vehicle spaces on Campus Drive cannot be reached. As of 2026-12-28 the Purple Line notices page says testing may happen on select nights in December 2026 and January 2027 but 'Nothing scheduled at this time'. No testing when there are major campus events. Campus Drive (Preinkert Dr to Union Dr), the connector road between Lot C1 and Lot L, and Rossborough Lane (Yale Ave to Diamondback Dr) close each testing night.",
+      "source_url": "https://transportation.umd.edu/purpleline-testing",
+      "source_updated": "2026-09-25",
+      "other_sources": [
+        "https://admin.umd.edu/initiatives-and-projects/purple-line/campus-construction-notices"
+      ]
+    },
+    {
+      "id": "rossborough-lane-entrance-restrictions",
+      "lots": [
+        "16b",
+        "16f",
+        "J1",
+        "J2",
+        "K3"
+      ],
+      "facility": "Lot 16b, Lot 16f, Lot J1, Lot J2, Lot K3 entrances",
+      "start": null,
+      "end": null,
+      "effect": "restricted",
+      "status": "active_dates_not_published",
+      "description": "Because of Rossborough Lane road closures: Lot 16b and Lot 16f can only be entered from Yale Avenue; Lot J1 only from Hotel Drive; Lot J2 only from Yale Avenue; Lot K3 only from Yale Avenue. DOTS lists this under its overnight-testing page; the Purple Line notices page lists the Rossborough Lane closures (west of Baltimore Ave near Turner Hall/Rossborough Inn, and east of Baltimore Ave to Diamondback Dr) as an ongoing closure with maps dated 2025-05-16. No start or end date is published. It is not clear whether the entrance limits apply all the time or only on testing nights (see errors_found.json).",
+      "source_url": "https://transportation.umd.edu/purpleline-testing",
+      "source_updated": "2026-09-25",
+      "other_sources": [
+        "https://admin.umd.edu/initiatives-and-projects/purple-line/campus-construction-notices",
+        "https://admin.umd.edu/sites/default/files/2025-05/2025-05-16%20-%20Rossborough%20Lane%20Road%20Closures%20%26%20Detours%20Maps.pdf"
+      ]
+    },
+    {
+      "id": "purple-line-periodic-lane-closures-lots-1-z",
+      "lots": [
+        "1",
+        "Z"
+      ],
+      "facility": "Alumni Drive near Union Drive (in Lots 1/Z) and Union Drive between Alumni Drive and Campus Drive",
+      "start": "2026-08-29T00:00:00-04:00",
+      "end": "2027-01-26T23:59:00-05:00",
+      "effect": "partial",
+      "status": "active",
+      "description": "Purple Line contractor runs periodic (not every day) lane and sidewalk closures through the end of January 2027, including Alumni Drive near Union Drive inside Lots 1/Z and Union Drive between Alumni Drive (in Lots 1/Z) and Campus Drive. One lane each direction stays open. Other listed spots are roads, not lots (Union Lane by Union Lane Garage, North Library Lane, Regents Drive, Campus Drive, Baltimore Ave, Rossborough Lane). The section header says 8.29.26-1.26.27; the text says 'through the end of January 2027'; the earlier date is used here.",
+      "source_url": "https://admin.umd.edu/initiatives-and-projects/purple-line/campus-construction-notices",
+      "source_updated": null,
+      "other_sources": [
+        "https://admin.umd.edu/sites/default/files/2026-08/2026-08-29%20-%20Periodic%20Lane%20%26%20Sidewalk%20Closures%20-%20Fall%202026%20-%20Notification%20Map_0.pdf"
+      ]
+    }
+  ],
+  "expired_curated": [],
+  "unconfirmed": [
+    {
+      "id": "gis-qa-j1-south-partial",
+      "lots": [
+        "J1"
+      ],
+      "facility": "Lot J1, south side",
+      "start": "2025-01-02",
+      "end": "2027-01-01",
+      "effect": "partial",
+      "description": "Record 'Partial Closure South Side of J1 Lot' exists only in UMD's TEST/QA GIS layer TemporaryParkingClosure_QA (last edited 2025-02-11). It is not in the live layer and no DOTS page mentions it. Do not show as fact.",
+      "source_url": "https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/TemporaryParkingClosure_QA/FeatureServer/0"
+    }
+  ],
+  "gis_open_records": [
+    {
+      "layer": "TemporaryParkingClosure_QA/FeatureServer/0",
+      "test_layer": true,
+      "NAME": "J1",
+      "STARTDATE": "2025-01-02",
+      "ENDDATE": "2027-01-01",
+      "DESCRIPTION": "Partial Closure South Side of J1 Lot",
+      "URL": null
+    }
+  ],
+  "needs_review": [
+    {
+      "source": "DOTS RSS",
+      "title": "DOTS Office Closure",
+      "source_url": "https://transportation.umd.edu/node/231",
+      "published": "2026-12-16T10:26:32-05:00",
+      "page_updated": null,
+      "lots_mentioned": [],
+      "changed_since_last_run": false,
+      "key_lines": [
+        "The DOTS Lobby in Regents Drive Parking Garage will be closed on Tuesday, Dec. 22 and Wednesday, Dec. 23. Please contact DOTS at 301-314-3687 or email transportation@umd.edu if you need assistance during this period.",
+        "DOTS will be closed during the university's holiday recess from Thursday, Dec. 24 through Sunday, Jan. 3."
+      ]
+    },
+    {
+      "source": "DOTS RSS",
+      "title": "Exam Week, Winter Break and Winter Term: Parking & Shuttle-UM Service Update",
+      "source_url": "https://transportation.umd.edu/winter-parking-and-shuttle-update",
+      "published": "2026-12-04T09:56:50-05:00",
+      "page_updated": "12/18/26",
+      "lots_mentioned": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "9",
+        "11",
+        "15",
+        "16",
+        "18",
+        "19"
+      ],
+      "changed_since_last_run": false,
+      "key_lines": [
+        "From Saturday, Dec. 12\u2013Tuesday, Jan. 26, any vehicle with or without a DOTS permit/CLPR may park in Lots 1, 2, 3, 4, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff Lots and meters are enforced as usual. Athletics restrictions still apply .",
+        "Campus will be closed Thursday, Dec. 24\u2013Sunday, Jan. 3",
+        "Shuttle-UM Closed",
+        "NITE Ride: Operates restricted service from 5:30 p.m. to 2:30 a.m.",
+        "Shuttle-UM Closed",
+        "NITE Ride: Operates restricted service from 5:30 p.m. to 2:30 a.m.",
+        "Shuttle-UM Closed",
+        "NITE Ride: Operates restricted service from 5:30 p.m. to 2:30 a.m.",
+        "Shuttle-UM Closed"
+      ]
+    },
+    {
+      "source": "DOTS RSS",
+      "title": "THANKSGIVING: MODIFIED PARKING AND SHUTTLE-UM SERVICE UPDATE",
+      "source_url": "https://transportation.umd.edu/about-us/updates/thanksgiving-parking-and-shuttle-update",
+      "published": "2026-11-10T09:30:34-05:00",
+      "page_updated": "11/23/26",
+      "lots_mentioned": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "9",
+        "11",
+        "15",
+        "16",
+        "18",
+        "19"
+      ],
+      "changed_since_last_run": false,
+      "key_lines": [
+        "The Department of Transportation Services Office, located on the ground floor of Regents Drive Garage, will be closed on Wednesday, Nov. 25 and will reopen on Monday, Nov. 30, for Thanksgiving Break.",
+        "Any vehicle with or without a current DOTS/CLPR may park in Lots 1, 2, 3, 4, 6, 9, 11, 15, 16, 18 and 19. Faculty/Staff lots and meters are enforced as usual. Special event restrictions still apply.",
+        "NO SERVICE: Shuttle-UM closed",
+        "NO SERVICE: Shuttle-UM closed"
+      ]
+    },
+    {
+      "source": "DOTS RSS",
+      "title": "Overnight Purple Line Track Testing - Parking and Shuttle Impacts",
+      "source_url": "https://transportation.umd.edu/purpleline-testing",
+      "published": "2026-09-25T10:15:39-04:00",
+      "page_updated": "9/25/26",
+      "lots_mentioned": [
+        "C1",
+        "16b",
+        "16f",
+        "J1",
+        "J2",
+        "K3"
+      ],
+      "changed_since_last_run": false,
+      "key_lines": [
+        "Purple Line contractors plan to continue conducting overnight light-rail vehicle testing between 10 p.m. and 6 a.m. on select days through the fall semester. During overnight testing, several parking locations will be impacted, and Shuttle-UM routes will run on a detour. For the most up-to-date information on testing dates, visit the UMD Purple Line campus construction and testing notices webpage .",
+        "Parking Spaces Inaccessible Overnight",
+        "Lot C1 ( view map )",
+        "Partial Lot Entrance Closures",
+        "Parking locations will be affected by the road closures on Rossborough Lane.",
+        "Lot 16b and Lot 16f entry restricted to Yale Avenue ( view map )",
+        "Lot J1 entry restricted to Hotel Drive and Lot J2 entry restricted to Yale Avenue ( view map )",
+        "Lot K3 entry restricted to Yale Avenue ( view map )"
+      ]
+    },
+    {
+      "source": "Purple Line notices",
+      "title": "UMD Purple Line campus construction and testing notices",
+      "source_url": "https://admin.umd.edu/initiatives-and-projects/purple-line/campus-construction-notices",
+      "published": null,
+      "page_updated": null,
+      "lots_mentioned": [
+        "C1",
+        "L",
+        "1",
+        "Z"
+      ],
+      "changed_since_last_run": false,
+      "key_lines": [
+        "Major Impacts - December 2026 & January 2027",
+        "Road Closures on Rossborough Lane ( see maps )",
+        "Sign Installation Noise along the Purple Line - 9.28.26-10.18.26",
+        "Campus-wide Periodic Lane & Sidewalk Closures - 8.29.26-1.26.27",
+        "Scheduled Dates (subject to change): Nothing scheduled at this time. Dates will be posted when available.",
+        "Connector road between Lot C1 (near Turner Hall) and Lot L (Lot C1 exit)",
+        "Alumni Drive near Union Drive (in Lots 1/Z)",
+        "Union Drive between Alumni Drive (in Lots 1/Z) and Campus Drive (near the Benjamin Building)",
+        "From the intersection of Campus and Regents Drives (near the M) to the connector road between Lots C1 and L (near Turner Hall)"
+      ]
+    }
+  ],
+  "source_status": {
+    "dots_calendar": "offline: DNS lookup failed ([Errno 8] nodename nor servname provided, or not known). Old calendar not usable.",
+    "https://transportation.umd.edu/node?_format=rss": "ok",
+    "https://transportation.umd.edu/taxonomy/term/6/feed": "ok",
+    "https://admin.umd.edu/initiatives-and-projects/purple-line/campus-construction-notices": "ok",
+    "TemporaryParkingClosure/FeatureServer/0": "ok: 2 records, newest end date 2024-08-30",
+    "TemporaryParkingClosure/FeatureServer/1": "ok: 1 records, newest end date 2023-08-25",
+    "TemporaryParkingClosure_QA/FeatureServer/0": "ok: 3 records, newest end date 2027-01-01",
+    "TemporaryParkingClosure_QA/FeatureServer/1": "ok: 1 records, newest end date 2023-08-25"
+  }
+}

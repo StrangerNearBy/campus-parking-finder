@@ -1,0 +1,2344 @@
+{
+ "retrieved": "2026-12-28",
+ "sources_dates": {
+  "parking_regulations.pdf": "2026-2027 edition, PDF created 2026-10-29 (local copy official_pdfs/parking_regulations.pdf)",
+  "Campus-parking-map.pdf": "2026 map, created 2026-09-01",
+  "FS rates web": "Updated July 22, 2026",
+  "FSoverflowMap.pdf": "created 2026-08-17",
+  "other DOTS pages": "no last-updated date shown; fetched 2026-12-28"
+ },
+ "lot_code_note": "All lot codes are exactly parking_lots.json 'lot'. Sources name lots by number/letter (e.g. 'Lot 1'); the DERIVED mapping to sub-lot codes is in pattern_lot_codes / assignable_lots. Extra keys beyond the requested schema (assignable_lots, overflow_lots, invalid_spaces, wide_pattern_literal, regs_extra_lots, pattern_lot_codes, period_rules, general_rules) are additive.",
+ "permit_types": [
+  {
+   "id": "student_commuter",
+   "name": "Student Commuter CLPR (by lot)",
+   "who": "Any enrolled UMD student living off campus (incl. Graduate Gardens/Graduate Hills residents). Lot chosen by credit hours and availability.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 387,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "fall_only",
+     "amount": 233,
+     "expires": "2026-12-21"
+    },
+    {
+     "term": "spring_only",
+     "amount": 233,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "summer_only",
+     "amount": 233,
+     "expires": "2027-08-20"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "2027-08-20",
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "Valid 24/7 in the assigned commuter lot and Lot 4 overflow, BUT commuter registrants may NOT park in commuter lots 3am-5am Mon-Fri (fine 7K $85). Must relocate for football/basketball/some events (Lots 1,3,4,6,9,11,SDG; Lot 11 for football). One vehicle on campus at a time (up to 2 plates registered).",
+   "notes": "Assignable lots by credits: 0-29 credits: Lots 6, 9, 11. 30+ credits: Lots 1, 6, 9, 11, SDG (DOTS web) - the Regs table ALSO lists Lot 3 for 30+ credits (conflict, see errors). Assigned lot codes: Lot 1=1a..1f, 6='6' (Terrapin Trail Garage), 9='9b', 11='11b', SDG. Overflow = Lot 4 (4a..4t). Fall-only does not guarantee the same spring lot.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/students",
+    "https://transportation.umd.edu/parking/students/fees-and-permit-types",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.14)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.15)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.16)"
+   ],
+   "assignable_lots": {
+    "credits_0_29": [
+     "6",
+     "9b",
+     "11b"
+    ],
+    "credits_30_plus": [
+     "1a",
+     "1b",
+     "1b (Campus Dr)",
+     "1b (S)",
+     "1c",
+     "1d",
+     "1e",
+     "1f",
+     "6",
+     "9b",
+     "11b",
+     "SDG"
+    ],
+    "credits_30_plus_regs_extra": [
+     "3"
+    ]
+   },
+   "overflow_lots": [
+    "4a",
+    "4b",
+    "4c",
+    "4h",
+    "4j",
+    "4k",
+    "4m",
+    "4n",
+    "4t"
+   ]
+  },
+  {
+   "id": "student_resident",
+   "name": "Student Resident CLPR (by housing area)",
+   "who": "On-campus resident students; lot set by residence hall, class standing and availability.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 750,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "fall_only",
+     "amount": 452,
+     "expires": "2026-12-21"
+    },
+    {
+     "term": "spring_only",
+     "amount": 452,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "summer_only",
+     "amount": 452,
+     "expires": "2027-08-20"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "2027-08-20",
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "Resident permits allow keeping the car on campus 24/7 in the assigned lot; also Lot 4 overflow. May be moved for some events (basketball page: Lot 6 resident holders do not have to relocate but are redirected to Lot 1 during the restricted window).",
+   "notes": "Housing -> lots: Fraternity Row, Old & New Leonardtown: Lot 16 (16a,16b,16f). North Hill (excl. Caroline, Wicomico, Carroll): Lots 2, 3, 6, 19 (19 only 60+ credits). South Campus Commons, South Hill, Caroline, Wicomico, Carroll, Prince Frederick: Lots 2, 3, 6, 19 (19 only 60+ credits). Cambridge, Denton, Ellicott, Pyon-Chen, Johnson-Whittle: Lots 2, 6. Graham Cracker: Lots 15, 16. Discovery House (graduate students): Lot 18 (18a,18b). Lot 19 is inside Mowatt Lane Garage.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/students",
+    "https://transportation.umd.edu/parking/students/fees-and-permit-types",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.14)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.16)"
+   ],
+   "assignable_lots": {
+    "fraternity_row_leonardtown": [
+     "16a",
+     "16b",
+     "16f"
+    ],
+    "north_hill_excl_caroline_wicomico_carroll": [
+     "2a",
+     "2b",
+     "2f",
+     "3",
+     "6",
+     "19"
+    ],
+    "south_campus_commons_south_hill_caroline_wicomico_carroll_prince_frederick": [
+     "2a",
+     "2b",
+     "2f",
+     "3",
+     "6",
+     "19"
+    ],
+    "cambridge_denton_ellicott_pyon_chen_johnson_whittle": [
+     "2a",
+     "2b",
+     "2f",
+     "6"
+    ],
+    "graham_cracker": [
+     "15",
+     "16a",
+     "16b",
+     "16f"
+    ],
+    "discovery_house_grad": [
+     "18a",
+     "18b"
+    ],
+    "lot_19_requires_60_credits": true
+   },
+   "overflow_lots": [
+    "4a",
+    "4b",
+    "4c",
+    "4h",
+    "4j",
+    "4k",
+    "4m",
+    "4n",
+    "4t"
+   ]
+  },
+  {
+   "id": "student_overnight_storage",
+   "name": "Overnight Storage Parking",
+   "who": "Any non-resident (off-campus) student who needs to park overnight or store a car 24/7; aimed at The View, Varsity, Enclave, Domain, Rambler, College Park/Terrapin Row residents. First-come first-served; when full, none left.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 955,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "fall_only",
+     "amount": 573,
+     "expires": "2026-12-21"
+    },
+    {
+     "term": "spring_only",
+     "amount": 573,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "summer_only",
+     "amount": 573,
+     "expires": "2027-08-20"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "2027-08-20",
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [
+     "11b",
+     "19"
+    ],
+    "patterns": [],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "Valid 24/7 in the assigned overnight lot (11b or 19). Lot 11 holders must relocate for some athletics events (football); basketball page says Lot 11 overnight holders need not relocate but are redirected to Lot 1 during the restricted window.",
+   "notes": "Assigned lot is either Lot 11 (11b) or Lot 19 (Mowatt Lane Garage). Student overflow Lot 4 applies to 'student parking registrations' generally (student page) - not stated specifically for overnight storage.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/students",
+    "https://transportation.umd.edu/parking/students/fees-and-permit-types",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.14)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.16)"
+   ],
+   "overflow_lots": [
+    "4a",
+    "4b",
+    "4c",
+    "4h",
+    "4j",
+    "4k",
+    "4m",
+    "4n",
+    "4t"
+   ]
+  },
+  {
+   "id": "student_courtyards_cy",
+   "name": "Courtyards (CY) resident parking",
+   "who": "Residents of the Courtyards who buy campus parking.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 387,
+     "note": "prevailing commuter student rate"
+    },
+    {
+     "term": "fall_only",
+     "amount": 233,
+     "note": "prevailing commuter rate"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "2027-08-20",
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [
+     "CY"
+    ],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Regs: commuter rate; 'overnight parking requires an overnight storage lot'. Lot CY is signed 24-hour restricted on the 2026 map.",
+   "notes": "Regs p.14 table lists 'Courtyards (CY) residents ... CY residents ... Prevailing commuter student rate; overnight parking requires an overnight storage lot'. The 'Available lot' column is blank in the text; lot CY assumed from the name (DERIVED). Lot CY is a letter lot (normally faculty/staff) - confirm with DOTS.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.14)"
+   ]
+  },
+  {
+   "id": "student_golden_id",
+   "name": "Golden ID License Plate Registration",
+   "who": "Qualified Golden ID (senior citizen) students; exclusive use of the person issued.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 387,
+     "note": "prevailing commuter student rate"
+    },
+    {
+     "term": "fall_only",
+     "amount": 233,
+     "note": "prevailing commuter rate"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [
+     "1a",
+     "1b",
+     "1b (Campus Dr)",
+     "1b (S)",
+     "1c",
+     "1d",
+     "1e",
+     "1f",
+     "4a",
+     "4b",
+     "4c",
+     "4h",
+     "4j",
+     "4k",
+     "4m",
+     "4n",
+     "4t",
+     "6",
+     "9b",
+     "11b"
+    ],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Subject to overnight (commuter 3am-5am) and special-event restrictions.",
+   "notes": "Valid lots: 1, 4, 6, 9 or 11.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.13)"
+   ]
+  },
+  {
+   "id": "umgc_student_lot4",
+   "name": "UMGC student registration (Lot 4)",
+   "who": "UMGC students taking classes at UMD for a full semester who park before 4pm or have valid ADA privileges; proof of UMGC registration required.",
+   "price": [
+    {
+     "term": "semester",
+     "amount": 0
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [
+     "4a",
+     "4b",
+     "4c",
+     "4h",
+     "4j",
+     "4k",
+     "4m",
+     "4n",
+     "4t"
+    ],
+    "patterns": [],
+    "overflow": false
+   },
+   "excluded_lots": [],
+   "time_rules": "Lot 4 only. Other UMGC students parking before 4pm must use meters/pay stations. UMGC students need no registration in unrestricted lots 4pm-7am Mon-Fri, all day weekends and university holidays (except Labor Day).",
+   "notes": "",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.13)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.14)"
+   ]
+  },
+  {
+   "id": "student_bundle_pack",
+   "name": "Student Bundle Pack (10 day permits)",
+   "who": "Commuter students who drive occasionally (Regs: students who do not need to park every day).",
+   "price": [
+    {
+     "term": "pack_of_10",
+     "amount": 75
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [
+     "4a",
+     "4b",
+     "4c",
+     "4h",
+     "4j",
+     "4k",
+     "4m",
+     "4n",
+     "4t",
+     "6"
+    ],
+    "patterns": [],
+    "overflow": false
+   },
+   "excluded_lots": [],
+   "time_rules": "One day of parking per permit; virtual, must be activated in the AIMS portal (umd.aimsparking.com) before parking each day.",
+   "notes": "Web: 'for Lots 4 or 6 based on availability'. Regs: 'often in Lots 4 or 6' (wording is looser). Sold online (web) / at DOTS office (Regs). Late-fall notice: sold online for after Thanksgiving through last day of classes.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/students/fees-and-permit-types",
+    "https://transportation.umd.edu/parking/students",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.16)"
+   ]
+  },
+  {
+   "id": "breaksgiving_permit",
+   "name": "Breaksgiving Permit",
+   "who": "Resident and Overnight Storage students.",
+   "price": [
+    {
+     "term": "period",
+     "amount": null,
+     "note": "price not published on the page"
+    }
+   ],
+   "valid_from": "2026-11-29",
+   "valid_to": "2026-12-21",
+   "valid_lots": {
+    "assigned_lot": null,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Valid November 29 - December 21, 2026. Registration opened November 9 via the parking portal.",
+   "notes": "Lots not stated on the DOTS page (presumably the holder's own lot - not confirmed). EXPIRED as of 2026-12-28.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/students"
+   ]
+  },
+  {
+   "id": "student_waitlist",
+   "name": "Parking waitlist (not a permit)",
+   "who": "Any student.",
+   "price": [
+    {
+     "term": "semester",
+     "amount": 0
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "end of each semester",
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Gives no parking rights; DOTS emails an offer when a lot opens.",
+   "notes": "",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/students"
+   ]
+  },
+  {
+   "id": "gsg_game_day_permit",
+   "name": "GSG Game Day Permit (graduate students)",
+   "who": "Graduate students, limited number, through the Graduate Student Government.",
+   "price": [
+    {
+     "term": "per_game",
+     "amount": null,
+     "note": "not published"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": null,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Basketball games only (basketball page: only games that require relocation).",
+   "notes": "Lots not published. Contact GSG.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.15)",
+    "https://transportation.umd.edu/parking/athletics-parking/basketball"
+   ]
+  },
+  {
+   "id": "graduate_student_access",
+   "name": "Graduate Student Access permit",
+   "who": "Unknown - named only on the DOTS basketball page.",
+   "price": [
+    {
+     "term": "unknown",
+     "amount": null
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": null,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Basketball page: holders are not required to relocate from assigned lots on game days but are redirected to Lot 1 during the restricted window.",
+   "notes": "Not described anywhere else (not in Regs). Who/where/price unknown.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/athletics-parking/basketball"
+   ]
+  },
+  {
+   "id": "medical_registration",
+   "name": "Temporary Medical Parking Registration",
+   "who": "Students, faculty or staff with a temporary medical condition; health provider completes the UMD Medical Parking Request Form.",
+   "price": [
+    {
+     "term": "temporary",
+     "amount": null,
+     "note": "regular registration fees apply if no pre-existing registration"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [
+     "student_lots"
+    ],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "No need to relocate for special events.",
+   "notes": "Regs: valid in all student lots. DOTS F/S page: for faculty/staff 'typically ... any staff lot'. Not valid in: ADA spaces, move in/out spaces, fire lanes, unpaid meter spaces, areas controlled by pay stations, service spaces, loading zones, courier spaces, car share spaces, carpool spaces, state vehicle spaces, designated tow-away zones, areas not designated as parking spaces",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.22)",
+    "https://transportation.umd.edu/parking/students/fees-and-permit-types",
+    "https://transportation.umd.edu/parking/faculty-staff/fees-and-permit-types"
+   ],
+   "invalid_spaces": [
+    "ADA spaces",
+    "move in/out spaces",
+    "fire lanes",
+    "unpaid meter spaces",
+    "areas controlled by pay stations",
+    "roadways",
+    "service areas",
+    "courier spaces",
+    "car share spaces",
+    "carpool spaces",
+    "state vehicle spaces",
+    "designated tow-away zones",
+    "areas not designated as parking spaces",
+    "loading zones"
+   ]
+  },
+  {
+   "id": "motorcycle",
+   "name": "Motorcycle registration (CLPR)",
+   "who": "Students, faculty/staff; state plate + PIP insurance; register at DOTS office (Regents Drive Garage) or add to an existing car registration for free.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 190,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "fall_only",
+     "amount": 114,
+     "expires": "2026-12-21"
+    },
+    {
+     "term": "spring_only",
+     "amount": 114,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "summer_only",
+     "amount": 114,
+     "expires": "2027-08-20"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "2027-08-20",
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "Motorcycle + car on one registration: both may not be on campus in the assigned/overflow lot at the same time (except unrestricted lots) unless two assignments. Motorized cycle areas must be vacated between end of spring and start of fall semester unless still riding.",
+   "notes": "Motorcycle only $190; motorcycle added to car registration = car fee only. With a car registration, may park in a car space in the assigned lot or a designated motorcycle area. Designated areas: see motorcycle_scooter_parking.json.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/motorized-cycle",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.16)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.32)"
+   ]
+  },
+  {
+   "id": "motorized_scooter_moped",
+   "name": "Motorized scooter / moped registration (DOTS plate)",
+   "who": "Owners of MVA-titled scooters/mopeds with PIP insurance; buy DOTS plate at DOTS office.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 190,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "fall_only",
+     "amount": 114,
+     "expires": "2026-12-21"
+    },
+    {
+     "term": "spring_only",
+     "amount": 114,
+     "expires": "2027-08-20"
+    },
+    {
+     "term": "summer_only",
+     "amount": 114,
+     "expires": "2027-08-20"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "2027-08-20",
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Must use designated motorcycle/scooter/moped areas; may use metered spaces if the meter is paid. Illegally parked = towed ($75).",
+   "notes": "Scooter + car = $190 + car fee. Motorcycle + scooter: student table $387, F/S table $380, web 'motorcycle fee + scooter fee' (=$380) - conflict.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/motorized-cycle",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.16)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.32)"
+   ]
+  },
+  {
+   "id": "fs_annual",
+   "name": "Faculty/Staff Annual (individual) registration",
+   "who": "UMD faculty and staff, assigned to a lot by their department Transportation Services Coordinator (TSC). Up to 4 vehicles; one on campus at a time.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 494,
+     "tier": "tier_1",
+     "salary": "$30,000 or less"
+    },
+    {
+     "term": "annual",
+     "amount": 559,
+     "tier": "tier_2",
+     "salary": "$30,001-$45,000"
+    },
+    {
+     "term": "annual",
+     "amount": 627,
+     "tier": "tier_3a",
+     "salary": "$45,001-$55,000"
+    },
+    {
+     "term": "annual",
+     "amount": 678.48,
+     "tier": "tier_3b",
+     "salary": "$55,001-$60,000"
+    },
+    {
+     "term": "annual",
+     "amount": 1008.53,
+     "tier": "tier_4",
+     "salary": "$60,001-$80,000"
+    },
+    {
+     "term": "annual",
+     "amount": 1066.96,
+     "tier": "tier_5",
+     "salary": "$80,001 or above"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "payroll-deduction registrations do not expire",
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [
+     "K1",
+     "K2",
+     "K3",
+     "K5",
+     "K7",
+     "P1",
+     "P2",
+     "SDG",
+     "U1",
+     "U2",
+     "V",
+     "V2",
+     "V3",
+     "X1",
+     "XX1",
+     "Z"
+    ],
+    "patterns": [
+     "fs_overflow_number_lots_map2026"
+    ],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "Valid in assigned lot per its posted restriction; overflow lots when needed or directed (events/construction).",
+   "notes": "F/S overflow lots: K, P, U, V, X/X1, XX1, Z, SDG (Stadium Drive Garage) and any lot beginning with a number except Lot 2. Affiliates charged Tier 3b; C1&2 non-exempt Tier 1, exempt Tier 2. Pre-tax payroll deduction over 20 pay periods. Semester permits also exist (payroll over 10 periods) but no semester price is published. Rates updated July 22, 2026 (web).",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/faculty-staff",
+    "https://transportation.umd.edu/parking/faculty-staff/fees-and-permit-types",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.16)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.17)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.20)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)",
+    "Campus-parking-map.pdf (DOTS 2026 Campus Parking Map, transportation.umd.edu/parking/maps/umd-campus-parking-map), legend"
+   ],
+   "wide_pattern_literal": "number_lots_except_2"
+  },
+  {
+   "id": "fs_daily_5pack",
+   "name": "Faculty/Staff Daily Permits (5-pack)",
+   "who": "UMD employees who park 4+ hours/day, 1-2 times per week. Request form at least 2 business days ahead; check/credit only.",
+   "price": [
+    {
+     "term": "pack_of_5",
+     "amount": 60
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "no expiration",
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [
+     "K1",
+     "K2",
+     "K3",
+     "K5",
+     "K7",
+     "P1",
+     "P2",
+     "SDG",
+     "U1",
+     "U2",
+     "V",
+     "V2",
+     "V3",
+     "X1",
+     "XX1",
+     "Z"
+    ],
+    "patterns": [
+     "fs_overflow_number_lots_map2026"
+    ],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "Single-use, virtual; activate in AIMS account on the day of use. May be asked to move to another overflow lot.",
+   "notes": "F/S overflow lots: K, P, U, V, X/X1, XX1, Z, SDG (Stadium Drive Garage) and any lot beginning with a number except Lot 2. Not refundable; balance can be applied to account.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/faculty-staff/fees-and-permit-types",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.17)"
+   ],
+   "wide_pattern_literal": "number_lots_except_2"
+  },
+  {
+   "id": "fs_2day_3day",
+   "name": "Faculty/Staff 2-Day (32 uses) / 3-Day (48 uses) per week permits",
+   "who": "UMD employees not on campus every day. Students incl. graduate students NOT eligible. Must cancel any annual/semester permit first.",
+   "price": [
+    {
+     "term": "2day_32_uses",
+     "amount": 76,
+     "tier": "tier_1",
+     "salary": "$30,000 or less"
+    },
+    {
+     "term": "2day_32_uses",
+     "amount": 86,
+     "tier": "tier_2",
+     "salary": "$30,001-$45,000"
+    },
+    {
+     "term": "2day_32_uses",
+     "amount": 96.48,
+     "tier": "tier_3a",
+     "salary": "$45,001-$55,000"
+    },
+    {
+     "term": "2day_32_uses",
+     "amount": 104.39,
+     "tier": "tier_3b",
+     "salary": "$55,001-$60,000"
+    },
+    {
+     "term": "2day_32_uses",
+     "amount": 155.16,
+     "tier": "tier_4",
+     "salary": "$60,001-$80,000"
+    },
+    {
+     "term": "2day_32_uses",
+     "amount": 164.14,
+     "tier": "tier_5",
+     "salary": "$80,001 or above"
+    },
+    {
+     "term": "3day_48_uses",
+     "amount": 114,
+     "tier": "tier_1",
+     "salary": "$30,000 or less"
+    },
+    {
+     "term": "3day_48_uses",
+     "amount": 129,
+     "tier": "tier_2",
+     "salary": "$30,001-$45,000"
+    },
+    {
+     "term": "3day_48_uses",
+     "amount": 144.72,
+     "tier": "tier_3a",
+     "salary": "$45,001-$55,000"
+    },
+    {
+     "term": "3day_48_uses",
+     "amount": 156.57,
+     "tier": "tier_3b",
+     "salary": "$55,001-$60,000"
+    },
+    {
+     "term": "3day_48_uses",
+     "amount": 232.73,
+     "tier": "tier_4",
+     "salary": "$60,001-$80,000"
+    },
+    {
+     "term": "3day_48_uses",
+     "amount": 246.23,
+     "tier": "tier_5",
+     "salary": "$80,001 or above"
+    }
+   ],
+   "valid_from": "Fall 2026: Regs say \"beginning Tuesday, September 2\" (Sept 2, 2026 is a Wednesday)",
+   "valid_to": "1 year from purchase date",
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [
+     "K1",
+     "K2",
+     "K3",
+     "K5",
+     "K7",
+     "P1",
+     "P2",
+     "SDG",
+     "U1",
+     "U2",
+     "V",
+     "V2",
+     "V3",
+     "X1",
+     "XX1",
+     "Z"
+    ],
+    "patterns": [
+     "fs_overflow_number_lots_map2026"
+    ],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "Each use activated the day of parking in AIMS.",
+   "notes": "F/S overflow lots: K, P, U, V, X/X1, XX1, Z, SDG (Stadium Drive Garage) and any lot beginning with a number except Lot 2. Regs version of the list also includes TV (web does not) - conflict. Payroll deduction over 10 pay periods or credit card.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/faculty-staff/fees-and-permit-types",
+    "https://transportation.umd.edu/parking/faculty-staff",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.17)"
+   ],
+   "regs_extra_lots": [
+    "TV"
+   ],
+   "wide_pattern_literal": "number_lots_except_2"
+  },
+  {
+   "id": "umgc_faculty_staff",
+   "name": "UMGC faculty/staff permit",
+   "who": "UMGC faculty and staff, via their transportation coordinator; renew every semester; nonrefundable.",
+   "price": [
+    {
+     "term": "semester",
+     "amount": null,
+     "note": "not published"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "each semester",
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Needed for F/S restricted areas. UMGC evening faculty/staff need no permit in unrestricted areas after 4pm weekdays, all day weekends and holidays (except Labor Day).",
+   "notes": "",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.18)",
+    "https://transportation.umd.edu/parking/faculty-staff"
+   ]
+  },
+  {
+   "id": "split_assignment",
+   "name": "Split Assignment",
+   "who": "Current faculty/staff with a work reason; department must have allotment space in both lots. Via TSC.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": null,
+     "note": "fee not published separately"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "Parking privileges in two assigned lots.",
+   "notes": "",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.20)"
+   ]
+  },
+  {
+   "id": "gate_card",
+   "name": "Gate Card",
+   "who": "Faculty/staff and departments only, with an active registration for the gated lot; max one card.",
+   "price": [
+    {
+     "term": "replacement",
+     "amount": 10
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [
+     "Y",
+     "W1"
+    ],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Opens the assigned gated lot (Y, W1; GIS also lists ES as gated, ESSR-approved). Card only works together with the matching registration.",
+   "notes": "All-campus gate cards may be requested by departments as needed.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.19)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.20)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)",
+    "Campus-parking-map.pdf (DOTS 2026 Campus Parking Map, transportation.umd.edu/parking/maps/umd-campus-parking-map), legend"
+   ]
+  },
+  {
+   "id": "administrative_permit",
+   "name": "Administrative (departmental) permit",
+   "who": "Issued to a department (limited); TSC controls use; must be shown with the user's own F/S registration; max 24 h per person.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 1153,
+     "note": "Regs 2026-27; DOTS TSC page says $1,097 - conflict; paid by department"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Not valid during athletic events. Not to be used to park closest to office or for convenient overflow.",
+   "notes": "Regs do not list which lots it opens (for meetings/special functions). Not valid in: ADA spaces, move in/out spaces, fire lanes, unpaid meter spaces, areas controlled by pay stations, roadways, service areas, courier spaces, car share spaces, carpool spaces, state vehicle spaces, designated tow-away zones, areas not designated as parking spaces, reserved event spaces (TSC page).",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.18)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)",
+    "https://transportation.umd.edu/parking/transportation-coordinators"
+   ],
+   "invalid_spaces": [
+    "ADA spaces",
+    "move in/out spaces",
+    "fire lanes",
+    "unpaid meter spaces",
+    "areas controlled by pay stations",
+    "roadways",
+    "service areas",
+    "courier spaces",
+    "car share spaces",
+    "carpool spaces",
+    "state vehicle spaces",
+    "designated tow-away zones",
+    "areas not designated as parking spaces",
+    "reserved event spaces"
+   ]
+  },
+  {
+   "id": "after_hours",
+   "name": "After-Hours CLPR",
+   "who": "Graduate Assistants, Teaching Assistants, Resident Assistants with a TSC letter; must already have a CLPR. Finite number in pre-determined lots.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 0,
+     "note": "no additional cost"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [],
+    "overflow": false
+   },
+   "excluded_lots": [],
+   "time_rules": "Lot designation valid ONLY 4pm-7am Mon-Fri and all day Sat-Sun. Not valid during athletic events.",
+   "notes": "Which lots are 'pre-determined' is not published.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.18)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)",
+    "https://transportation.umd.edu/parking/transportation-coordinators"
+   ]
+  },
+  {
+   "id": "all_campus",
+   "name": "All-Campus registration",
+   "who": "Individual faculty/staff with departmental approval, or off-campus departments; must also hold a regular F/S registration (assigned base lot).",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 1153,
+     "note": "in addition to tier fee; Regs 2026-27. TSC page says $1,097 - conflict"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "renew annually",
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [
+     "all_ungated_lots"
+    ],
+    "overflow": true
+   },
+   "excluded_lots": [
+    "HH",
+    "HP"
+   ],
+   "time_rules": "Not valid during athletic events.",
+   "notes": "DERIVED: 'All-Campus' wording implies any ungated lot; sources never list lots explicitly. Excluded: HH (TSC page 'Currently ... not permitted in Lot HH'), HP (GIS note 'No Courier or All-Campus permits allowed'). Not valid in: ADA spaces, move in/out spaces, fire lanes, unpaid meter spaces, areas controlled by pay stations, roadways, service areas, courier spaces, car share spaces, carpool spaces, state vehicle spaces, designated tow-away zones, areas not designated as parking spaces. Gated lots only with a gate card.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.18)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)",
+    "https://transportation.umd.edu/parking/transportation-coordinators",
+    "https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/CampusMapDefault_NoInsite/FeatureServer/12 (ParkingRestriction, field Additional)"
+   ],
+   "invalid_spaces": [
+    "ADA spaces",
+    "move in/out spaces",
+    "fire lanes",
+    "unpaid meter spaces",
+    "areas controlled by pay stations",
+    "roadways",
+    "service areas",
+    "courier spaces",
+    "car share spaces",
+    "carpool spaces",
+    "state vehicle spaces",
+    "designated tow-away zones",
+    "areas not designated as parking spaces"
+   ]
+  },
+  {
+   "id": "courier",
+   "name": "Courier permit",
+   "who": "Departments on request (limited); shown with a current CLPR.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 50,
+     "note": "issued on a two-year basis; paid by department"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "two-year issue",
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [
+     "fs_lots",
+     "student_lots"
+    ],
+    "overflow": null
+   },
+   "excluded_lots": [
+    "HP"
+   ],
+   "time_rules": "Valid 7am-4pm Mon-Fri unless noted. Violation 7D says a courier permit displayed longer than the 30-minute limit is a violation (30-min limit applies in courier spaces).",
+   "notes": "Valid only in courier spaces, faculty/staff lots and student lots. HP excluded (GIS note).",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.18)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.27)",
+    "https://transportation.umd.edu/parking/transportation-coordinators",
+    "https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/CampusMapDefault_NoInsite/FeatureServer/12 (ParkingRestriction, field Additional)"
+   ]
+  },
+  {
+   "id": "alumni",
+   "name": "Alumni permit",
+   "who": "Current dues-paying UMD Alumni Association members who are not students or employees; apply in person at DOTS (Regents Drive Garage).",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 387,
+     "note": "student commuter rate"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [
+     "4a",
+     "4b",
+     "4c",
+     "4h",
+     "4j",
+     "4k",
+     "4m",
+     "4n",
+     "4t"
+    ],
+    "patterns": [],
+    "overflow": false
+   },
+   "excluded_lots": [],
+   "time_rules": "Lot 4 only, Mon-Fri 7am-4pm. No overnight. Not valid during many athletic/special events.",
+   "notes": "",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.19)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)"
+   ]
+  },
+  {
+   "id": "emeritus",
+   "name": "Emeritus permit",
+   "who": "Persons designated emeriti by the UMD President.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 0
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [
+     "all_ungated_lots"
+    ],
+    "overflow": null
+   },
+   "excluded_lots": [
+    "Y",
+    "W1"
+   ],
+   "time_rules": "Subject to posted restrictions.",
+   "notes": "'Valid, ungated lot spaces throughout campus' (Regs).",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.19)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)"
+   ]
+  },
+  {
+   "id": "retiree",
+   "name": "Retiree permit",
+   "who": "Retired UMD faculty/staff not receiving pay/stipend and not students; bring retiree ID/paperwork.",
+   "price": [
+    {
+     "term": "two_years",
+     "amount": 0
+    }
+   ],
+   "valid_from": null,
+   "valid_to": "valid for two years",
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [
+     "K1",
+     "K2",
+     "K3",
+     "K5",
+     "K7",
+     "P1",
+     "P2",
+     "SDG",
+     "U1",
+     "U2",
+     "V",
+     "V2",
+     "V3",
+     "X1",
+     "XX1",
+     "Z"
+    ],
+    "patterns": [
+     "fs_overflow_number_lots_map2026"
+    ],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "",
+   "notes": "F/S overflow lots: K, P, U, V, X/X1, XX1, Z, SDG (Stadium Drive Garage) and any lot beginning with a number except Lot 2.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.19)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)"
+   ],
+   "wide_pattern_literal": "number_lots_except_2"
+  },
+  {
+   "id": "volunteer",
+   "name": "Volunteer permit",
+   "who": "Unpaid volunteers (not students), requested by a department on letterhead with TSC signature.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": 0
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "",
+   "notes": "Lots not published (assigned by department).",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.19)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)"
+   ]
+  },
+  {
+   "id": "non_positional",
+   "name": "Non-Positional Personnel registration",
+   "who": "People without a Workday appointment who are not volunteers; may be subsidized by the department.",
+   "price": [
+    {
+     "term": "annual",
+     "amount": null,
+     "note": "prevailing faculty/staff lot rate"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "",
+   "notes": "",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.19)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)"
+   ]
+  },
+  {
+   "id": "service_permit",
+   "name": "Service permit",
+   "who": "Service reps and vendors visiting departments (not students); application + DOTS approval.",
+   "price": [
+    {
+     "term": "3_month",
+     "amount": 300
+    },
+    {
+     "term": "6_month",
+     "amount": 600
+    },
+    {
+     "term": "9_month",
+     "amount": 900
+    },
+    {
+     "term": "annual",
+     "amount": 1153
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [
+     "fs_lots",
+     "student_lots"
+    ],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Up to 30 minutes in loading zones/docks.",
+   "notes": "Valid in posted service spaces or any legal space in F/S or student areas. Not valid in: ADA spaces, move in/out spaces, fire lanes, unpaid meter spaces, areas controlled by pay stations, roadways, service areas, courier spaces, car share spaces, carpool spaces, state vehicle spaces, designated tow-away zones, areas not designated as parking spaces.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.20)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.28)"
+   ],
+   "invalid_spaces": [
+    "ADA spaces",
+    "move in/out spaces",
+    "fire lanes",
+    "unpaid meter spaces",
+    "areas controlled by pay stations",
+    "roadways",
+    "service areas",
+    "courier spaces",
+    "car share spaces",
+    "carpool spaces",
+    "state vehicle spaces",
+    "designated tow-away zones",
+    "areas not designated as parking spaces"
+   ]
+  },
+  {
+   "id": "time_materials",
+   "name": "Time & Materials (T&M) permit",
+   "who": "Contractors on campus projects through UMD Procurement; not usable by UMD students/faculty/staff.",
+   "price": [
+    {
+     "term": "3_month",
+     "amount": 300
+    },
+    {
+     "term": "6_month",
+     "amount": 600
+    },
+    {
+     "term": "9_month",
+     "amount": 900
+    },
+    {
+     "term": "annual",
+     "amount": 1153
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Valid in State Vehicle or Service Vehicle spaces as long as necessary.",
+   "notes": "Contractor employees' personal vehicles are assigned a remote lot at prevailing fees (lot not published).",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.20)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.21)"
+   ]
+  },
+  {
+   "id": "carpool",
+   "name": "DOTS Carpool registration",
+   "who": "Two or more DOTS annual or semester permit holders commuting together (each must hold an active permit; daily and 2/3-day holders not eligible). Apply via DOTS Carpool Permit form.",
+   "price": [
+    {
+     "term": "discount",
+     "amount": null,
+     "note": "50% off annual or semester permit"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": true,
+    "explicit": [],
+    "patterns": [],
+    "overflow": true
+   },
+   "excluded_lots": [],
+   "time_rules": "Same as each member's permit.",
+   "notes": "May park in designated carpool spaces and in ALL lots assigned to each member (e.g. Lot 1 + Lot 11). 30 free daily passes per carpooler/year with annual permit (10 with semester). Keeps original lot if carpool dissolves.",
+   "source_urls": [
+    "https://transportation.umd.edu/sustainable-transportation/carpool",
+    "https://transportation.umd.edu/parking/students/fees-and-permit-types",
+    "https://transportation.umd.edu/parking/faculty-staff/fees-and-permit-types"
+   ],
+   "carpool_spaces": true
+  },
+  {
+   "id": "visitor_pay",
+   "name": "Visitor pay parking (no permit)",
+   "who": "Anyone.",
+   "price": [
+    {
+     "term": "hourly",
+     "amount": 4
+    },
+    {
+     "term": "daily_max_pay_station",
+     "amount": 20
+    },
+    {
+     "term": "meter_daily_max",
+     "amount": null,
+     "note": "Regs: individual meters have no daily max"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [
+     "Mowatt Visitor Lot",
+     "Xfinity Center Visitor Lot",
+     "SDG"
+    ],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Enforced 7am-midnight daily (unless meter says otherwise); not enforced on university holidays except Labor Day. 15 minutes or less at a pay station is free (still enter space number).",
+   "notes": "Garages with visitor spaces: Mowatt Lane, Union Lane, Stadium Drive, Regents Drive (not Terrapin Trail). Pay stations: card + validation PIN; ParkMobile in many zones. Meters: card only. See visitor_pay_parking.json for locations.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/visitors",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.23)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.24)"
+   ]
+  },
+  {
+   "id": "validation_pin",
+   "name": "Parking Validation (PIN) code",
+   "who": "Invited guests of university departments; issued to department transportation coordinators. Not for students or long-term faculty/staff parking.",
+   "price": [
+    {
+     "term": "per_code",
+     "amount": null,
+     "note": "charged to department; rate not published"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Used at pay stations instead of card payment.",
+   "notes": "Misuse fine $300 (7R).",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.24)",
+    "https://transportation.umd.edu/parking/transportation-coordinators",
+    "https://transportation.umd.edu/parking/visitors"
+   ]
+  },
+  {
+   "id": "prepaid_surface_lot",
+   "name": "Prepaid surface lot permit",
+   "who": "Requests in writing to the DOTS Executive Director (usually departments/events).",
+   "price": [
+    {
+     "term": "daily",
+     "amount": 20
+    },
+    {
+     "term": "weekly",
+     "amount": 100
+    },
+    {
+     "term": "monthly",
+     "amount": 400
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": null,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "",
+   "notes": "Lot set by DOTS on the permit.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.24)"
+   ]
+  },
+  {
+   "id": "prepaid_meter",
+   "name": "Prepaid parking meter permit",
+   "who": "Requests in writing to the DOTS Executive Director.",
+   "price": [
+    {
+     "term": "daily",
+     "amount": 20
+    },
+    {
+     "term": "weekly",
+     "amount": 100
+    },
+    {
+     "term": "monthly",
+     "amount": 400
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": null,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "",
+   "notes": "Replacement charged at full rate.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.24)"
+   ]
+  },
+  {
+   "id": "special_event_permit",
+   "name": "Special event parking permit / reserved spaces",
+   "who": "Departments/groups via Event Request Form.",
+   "price": [
+    {
+     "term": "per_space_prepaid_meter",
+     "amount": 20
+    },
+    {
+     "term": "per_space_surface_lot",
+     "amount": 20
+    },
+    {
+     "term": "oversized_vehicle_surface_lot",
+     "amount": 75
+    },
+    {
+     "term": "other_event_per_car",
+     "amount": 20
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": null,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "",
+   "notes": "Doubled if requested less than 1 business day ahead.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.25)"
+   ]
+  },
+  {
+   "id": "football_game_day",
+   "name": "Football game-day parking permit",
+   "who": "Anyone attending; buy online (umd.aceparking.com, linked from DOTS) or on site while space lasts.",
+   "price": [
+    {
+     "term": "prepaid",
+     "amount": null,
+     "range": [
+      30,
+      50
+     ],
+     "note": "Regs + football page \"Single game permits\"; same page also says $25-$45 (conflict)"
+    },
+    {
+     "term": "on_site",
+     "amount": null,
+     "range": [
+      30,
+      60
+     ]
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Almost all campus lots are reserved for football on home game days; registrants must follow relocation emails.",
+   "notes": "Lots by permit: see DOTS football parking map (https://transportation.umd.edu/sites/default/files/2026-09/Football-map.pdf) - not parsed here; see events_rules.json. ADA: SDG north entrance with prepaid permit + placard.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/athletics-parking/football",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.25)"
+   ]
+  },
+  {
+   "id": "basketball_game_day",
+   "name": "Basketball game-day parking permit",
+   "who": "Anyone attending men's basketball at Xfinity Center.",
+   "price": [
+    {
+     "term": "presale_non_conference",
+     "amount": 22
+    },
+    {
+     "term": "presale_conference",
+     "amount": 27
+    },
+    {
+     "term": "on_site_non_conference",
+     "amount": 32
+    },
+    {
+     "term": "on_site_conference",
+     "amount": 37
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [
+     "Regents Drive Garage"
+    ],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Basketball lots (4b,4c,4j,6,9b,11b,P1,P2,UU,XX1,Regents Drive Garage,Xfinity Visitor Lot) close ~3h before tipoff or 4pm (whichever earlier); entry only with game-day or F/S permit (UID). Free alternative: Lot 1.",
+   "notes": "Presale permits effective for Regents Drive Garage. On-site sales by credit card at Regents Drive Garage. ADA: Terrapin Trail Garage (Lot 6) with game-day permit + ADA placard (on-site ADA sales $32/$37). Regs list basketball $22-27 prepaid, $32-37 on-site.",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/athletics-parking/basketball",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.25)"
+   ]
+  },
+  {
+   "id": "terrapin_club_football",
+   "name": "Terrapin Club Football Parking Permit",
+   "who": "Terrapin Club members / season ticket holders, through the Athletics ticket office.",
+   "price": [
+    {
+     "term": "season",
+     "amount": null,
+     "note": "via Athletics"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Must park only in the space shown on the permit (violation 7S, $85).",
+   "notes": "",
+   "source_urls": [
+    "https://transportation.umd.edu/parking/athletics-parking/football",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.29)"
+   ]
+  },
+  {
+   "id": "ada_placard_with_campus_permit",
+   "name": "State ADA placard/plate + valid DOTS CLPR/permit",
+   "who": "Anyone with state-issued disability identification AND a current campus registration.",
+   "price": [
+    {
+     "term": "n/a",
+     "amount": 0,
+     "note": "no extra fee; meters and pay stations free"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [
+     "all_ungated_lots"
+    ],
+    "overflow": null
+   },
+   "excluded_lots": [
+    "Y",
+    "W1"
+   ],
+   "time_rules": "Any time the underlying lot rules allow; display both the DOTS permit and the state placard/plate.",
+   "notes": "May park in any ungated lot beginning with a letter or number, including ADA spaces; gated lots only with a gate card; meters and multi-space pay station spaces free. Not valid in: fire lanes, move in/out spaces, roadways, loading zones, designated tow-away zones, service spaces, courier spaces, car share (Zipcar) spaces, carpool spaces, state vehicle spaces, areas not designated as parking.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.22)",
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.23)",
+    "https://transportation.umd.edu/parking/accessible-parking"
+   ],
+   "invalid_spaces": [
+    "fire lanes",
+    "move in/out spaces",
+    "roadways",
+    "loading zones",
+    "designated tow-away zones",
+    "service spaces",
+    "courier spaces",
+    "car share (Zipcar) spaces",
+    "carpool spaces",
+    "state vehicle spaces",
+    "areas not designated as parking"
+   ]
+  },
+  {
+   "id": "ada_placard_visitor",
+   "name": "State ADA placard/plate WITHOUT a campus permit (visitor)",
+   "who": "Visitors with valid state disability identification.",
+   "price": [
+    {
+     "term": "ada_space",
+     "amount": 4,
+     "note": "standard visitor rate via ParkMobile zone on nearby sign"
+    },
+    {
+     "term": "single_space_meter",
+     "amount": 0,
+     "note": "free for 2x posted time or 4 hours, whichever shorter"
+    }
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "valid_lots": {
+    "assigned_lot": false,
+    "explicit": [],
+    "patterns": [],
+    "overflow": null
+   },
+   "excluded_lots": [],
+   "time_rules": "Any campus ADA space (600+) when paid through ParkMobile; meters free up to 2x meter time or 4h max; pay station spaces (ADA or not) must be paid.",
+   "notes": "May NOT use non-ADA permit spaces in permit lots. Football: SDG north entrance; basketball: Terrapin Trail Garage (Lot 6) with game-day permit.",
+   "source_urls": [
+    "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.23)",
+    "https://transportation.umd.edu/parking/accessible-parking",
+    "https://transportation.umd.edu/parking/visitors",
+    "https://transportation.umd.edu/parking/athletics-parking/football",
+    "https://transportation.umd.edu/parking/athletics-parking/basketball"
+   ],
+   "ada_spaces_only": true
+  }
+ ],
+ "pattern_definitions": {
+  "number_lots_except_2": "Regs p.17/19 and DOTS F/S pages: 'any lot that begins with a number, with the exception of Lot 2'. DERIVED code list: every parking_lots.json code whose leading number is not 2 (2a,2b,2f excluded). Taken literally this also includes 8, 10a, 12a, 14a-c, 17a-d, 22, 22b, 22c, 24d, which the 2026 map overflow list does NOT name; see errors_found.json. For safe advice use fs_overflow_number_lots_map2026.",
+  "fs_overflow_number_lots_map2026": "2026 Campus Parking Map legend 'Overflow Parking Lots for Registered Parkers - Faculty/Staff: ... 1, 3, 4, 6, 9, 11, 15, 16, 18, 19'. DERIVED code list: all sub-lots of those numbers (e.g. Lot 1 = 1a..1f; Lot 4 = 4a..4t; Lot 6 = Terrapin Trail Garage; Lot 19 = inside Mowatt Lane Garage). Both the map and the Regs agree on these, so this is the safe set.",
+  "fs_overflow_letter_lots": "Regs/web letter part of the F/S overflow list: K, P, U, V, X (map/Regs) or X1 (web/daily permits), XX1, Z, SDG (Stadium Drive Garage). DERIVED code list: K1,K2,K3,K5,K7 for K; P1,P2 for P (not PH1/PH2); U1,U2 for U (not UU); V,V2,V3 for V; X1 for X; XX1; Z; SDG. Matching 'K' to all K-sub-lots is an interpretation (sources never list sub-lots).",
+  "student_overflow": "Student overflow lot is Lot 4 (2026 map legend; DOTS student page). DERIVED code list: 4a,4b,4c,4h,4j,4k,4m,4n,4t.",
+  "student_lots": "Lots whose sign begins with a number are student lots (DOTS parking page 'Parking signage'; 2026 map). DERIVED: all codes beginning with a digit.",
+  "fs_lots": "Lots whose sign begins with a letter are faculty/staff lots regardless of sub-number (DOTS parking page). DERIVED: codes of 1-3 capital letters plus optional digit; named visitor/pay areas and GIS-only 'SDStar' excluded.",
+  "all_ungated_lots": "DERIVED: student_lots + fs_lots minus gated lots Y and W1 (2026 map 'Gated Parking Lots: Lots Y and W1'). GIS also marks ES as gated (ESSR-approved) - treat ES as gated too.",
+  "gated_lots": "2026 map legend: Lots Y and W1. GIS note on ES: 'Gated, permits approved by ESSR'.",
+  "break_open_student_lots": "Regs p.8: during breaks/intersemester/summer any vehicle with or without a DOTS permit may park in Lots 1,2,3,4,5,6,9,11,15,16,18,19 (web Dec 12-Jan 26 notice omits Lot 5; no Lot 5 exists in parking_lots.json). DERIVED code list = sub-lots of those numbers."
+ },
+ "pattern_lot_codes": {
+  "number_lots_except_2": [
+   "1a",
+   "1b",
+   "1b (Campus Dr)",
+   "1b (S)",
+   "1c",
+   "1d",
+   "1e",
+   "1f",
+   "3",
+   "4a",
+   "4b",
+   "4c",
+   "4h",
+   "4j",
+   "4k",
+   "4m",
+   "4n",
+   "4t",
+   "6",
+   "8",
+   "9b",
+   "10a",
+   "11b",
+   "12a",
+   "14a",
+   "14b",
+   "14c",
+   "15",
+   "16a",
+   "16b",
+   "16f",
+   "17a",
+   "17b",
+   "17c",
+   "17d",
+   "18a",
+   "18b",
+   "19",
+   "22",
+   "22b",
+   "22c",
+   "24d"
+  ],
+  "fs_overflow_number_lots_map2026": [
+   "1a",
+   "1b",
+   "1b (Campus Dr)",
+   "1b (S)",
+   "1c",
+   "1d",
+   "1e",
+   "1f",
+   "3",
+   "4a",
+   "4b",
+   "4c",
+   "4h",
+   "4j",
+   "4k",
+   "4m",
+   "4n",
+   "4t",
+   "6",
+   "9b",
+   "11b",
+   "15",
+   "16a",
+   "16b",
+   "16f",
+   "18a",
+   "18b",
+   "19"
+  ],
+  "fs_overflow_letter_lots": [
+   "K1",
+   "K2",
+   "K3",
+   "K5",
+   "K7",
+   "P1",
+   "P2",
+   "SDG",
+   "U1",
+   "U2",
+   "V",
+   "V2",
+   "V3",
+   "X1",
+   "XX1",
+   "Z"
+  ],
+  "student_overflow": [
+   "4a",
+   "4b",
+   "4c",
+   "4h",
+   "4j",
+   "4k",
+   "4m",
+   "4n",
+   "4t"
+  ],
+  "student_lots": [
+   "1a",
+   "1b",
+   "1b (Campus Dr)",
+   "1b (S)",
+   "1c",
+   "1d",
+   "1e",
+   "1f",
+   "2a",
+   "2b",
+   "2f",
+   "3",
+   "4a",
+   "4b",
+   "4c",
+   "4h",
+   "4j",
+   "4k",
+   "4m",
+   "4n",
+   "4t",
+   "6",
+   "8",
+   "9b",
+   "10a",
+   "11b",
+   "12a",
+   "14a",
+   "14b",
+   "14c",
+   "15",
+   "16a",
+   "16b",
+   "16f",
+   "17a",
+   "17b",
+   "17c",
+   "17d",
+   "18a",
+   "18b",
+   "19",
+   "22",
+   "22b",
+   "22c",
+   "24d"
+  ],
+  "fs_lots": [
+   "A",
+   "AA",
+   "B",
+   "BB",
+   "C1",
+   "C2",
+   "CC1",
+   "CC2",
+   "CY",
+   "D",
+   "DD",
+   "E",
+   "ES",
+   "F",
+   "FD",
+   "FF2",
+   "G",
+   "GG1",
+   "GG2",
+   "HC",
+   "HH",
+   "HP",
+   "II",
+   "J1",
+   "J2",
+   "JJ1",
+   "JJ2",
+   "JJ3",
+   "K1",
+   "K2",
+   "K3",
+   "K5",
+   "K7",
+   "KK",
+   "L",
+   "LL1",
+   "LL2",
+   "LL3",
+   "LL4",
+   "LL5",
+   "LL6",
+   "MM1",
+   "MM2",
+   "MM3",
+   "MV",
+   "N",
+   "N3",
+   "N4",
+   "N5",
+   "N6",
+   "N7",
+   "N8",
+   "N9",
+   "NN",
+   "O1",
+   "O3",
+   "O5",
+   "P1",
+   "P2",
+   "PH1",
+   "PH2",
+   "Q",
+   "Q1",
+   "QQ",
+   "R2",
+   "R3",
+   "R4",
+   "RR",
+   "RR2",
+   "S3",
+   "S4",
+   "S7",
+   "S8",
+   "S9",
+   "SA",
+   "SDG",
+   "SS1",
+   "SS2",
+   "T",
+   "TT",
+   "TV",
+   "U1",
+   "U2",
+   "UU",
+   "V",
+   "V2",
+   "V3",
+   "W",
+   "W1",
+   "W2",
+   "X1",
+   "XX1",
+   "Y",
+   "YC",
+   "YY",
+   "Z"
+  ],
+  "all_ungated_lots": [
+   "1a",
+   "1b",
+   "1b (Campus Dr)",
+   "1b (S)",
+   "1c",
+   "1d",
+   "1e",
+   "1f",
+   "2a",
+   "2b",
+   "2f",
+   "3",
+   "4a",
+   "4b",
+   "4c",
+   "4h",
+   "4j",
+   "4k",
+   "4m",
+   "4n",
+   "4t",
+   "6",
+   "8",
+   "9b",
+   "10a",
+   "11b",
+   "12a",
+   "14a",
+   "14b",
+   "14c",
+   "15",
+   "16a",
+   "16b",
+   "16f",
+   "17a",
+   "17b",
+   "17c",
+   "17d",
+   "18a",
+   "18b",
+   "19",
+   "22",
+   "22b",
+   "22c",
+   "24d",
+   "A",
+   "AA",
+   "B",
+   "BB",
+   "C1",
+   "C2",
+   "CC1",
+   "CC2",
+   "CY",
+   "D",
+   "DD",
+   "E",
+   "ES",
+   "F",
+   "FD",
+   "FF2",
+   "G",
+   "GG1",
+   "GG2",
+   "HC",
+   "HH",
+   "HP",
+   "II",
+   "J1",
+   "J2",
+   "JJ1",
+   "JJ2",
+   "JJ3",
+   "K1",
+   "K2",
+   "K3",
+   "K5",
+   "K7",
+   "KK",
+   "L",
+   "LL1",
+   "LL2",
+   "LL3",
+   "LL4",
+   "LL5",
+   "LL6",
+   "MM1",
+   "MM2",
+   "MM3",
+   "MV",
+   "N",
+   "N3",
+   "N4",
+   "N5",
+   "N6",
+   "N7",
+   "N8",
+   "N9",
+   "NN",
+   "O1",
+   "O3",
+   "O5",
+   "P1",
+   "P2",
+   "PH1",
+   "PH2",
+   "Q",
+   "Q1",
+   "QQ",
+   "R2",
+   "R3",
+   "R4",
+   "RR",
+   "RR2",
+   "S3",
+   "S4",
+   "S7",
+   "S8",
+   "S9",
+   "SA",
+   "SDG",
+   "SS1",
+   "SS2",
+   "T",
+   "TT",
+   "TV",
+   "U1",
+   "U2",
+   "UU",
+   "V",
+   "V2",
+   "V3",
+   "W",
+   "W2",
+   "X1",
+   "XX1",
+   "YC",
+   "YY",
+   "Z"
+  ],
+  "gated_lots": [
+   "Y",
+   "W1"
+  ],
+  "break_open_student_lots": [
+   "1a",
+   "1b",
+   "1b (Campus Dr)",
+   "1b (S)",
+   "1c",
+   "1d",
+   "1e",
+   "1f",
+   "2a",
+   "2b",
+   "2f",
+   "3",
+   "4a",
+   "4b",
+   "4c",
+   "4h",
+   "4j",
+   "4k",
+   "4m",
+   "4n",
+   "4t",
+   "6",
+   "9b",
+   "11b",
+   "15",
+   "16a",
+   "16b",
+   "16f",
+   "18a",
+   "18b",
+   "19"
+  ]
+ },
+ "ada_rules": [
+  {
+   "rule": "Vehicles displaying state-issued ADA identification may NOT park in fire lanes, move in/out spaces, roadways, loading zones, designated tow-away zones, service, courier, car share (Zipcar), carpool or state vehicle spaces, or any area not designated as a parking space.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.22)"
+  },
+  {
+   "rule": "ADA placard WITH a current valid CLPR/campus permit: may park in parking spaces in any ungated lot that begins with a letter or number, including ADA spaces in those lots.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.23)"
+  },
+  {
+   "rule": "ADA placard WITH campus permit: individuals with campus gate cards may also access designated gated lots (Y, W1).",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.23)"
+  },
+  {
+   "rule": "ADA placard WITH campus permit: individual metered spaces and multi-space pay station spaces are free (no payment required).",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.23)"
+  },
+  {
+   "rule": "ADA placard WITHOUT campus permit (visitors): may park in any of the 600+ campus ADA spaces and pay the standard visitor rate via the ParkMobile app using the zone number on the nearby sign.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.23) ; https://transportation.umd.edu/parking/accessible-parking"
+  },
+  {
+   "rule": "ADA placard WITHOUT campus permit: individual metered spaces are free for twice the meter's posted time or four hours, whichever is shorter.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.23)"
+  },
+  {
+   "rule": "ADA placard WITHOUT campus permit: spaces controlled by a multi-space pay station (ADA or regular) must be paid.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.23) ; https://transportation.umd.edu/parking/accessible-parking"
+  },
+  {
+   "rule": "ADA spaces inside faculty/staff and student lots also require a campus parking registration (definition of Accessible (ADA) parking space).",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.9)"
+  },
+  {
+   "rule": "Display the DOTS permit together with the state plate/placard; hanging placard from the rear-view mirror.",
+   "source_url": "https://transportation.umd.edu/parking/accessible-parking"
+  },
+  {
+   "rule": "Fines: parking in an ADA space/transfer area without valid state ADA ID = $300 (7c) and towable; illegal use of a state ADA permit = $500 (7p).",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.26) ; https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.31)"
+  },
+  {
+   "rule": "Temporary medical registrations do NOT allow parking in ADA spaces.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.22) ; https://transportation.umd.edu/parking/students/fees-and-permit-types"
+  },
+  {
+   "rule": "Lot HP is 'ADA Parking only' and requires CLPR/permit or payment at all times; no Courier or All-Campus permits (GIS).",
+   "source_url": "Campus-parking-map.pdf (DOTS 2026 Campus Parking Map, transportation.umd.edu/parking/maps/umd-campus-parking-map), legend ; https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/CampusMapDefault_NoInsite/FeatureServer/12 (ParkingRestriction, field Additional)"
+  },
+  {
+   "rule": "Football: ADA parking at Stadium Drive Garage north entrance with an online game-day permit plus ADA plate/placard (also first-come on site). Basketball: ADA parking at Terrapin Trail Garage (Lot 6) with game-day permit plus ADA placard.",
+   "source_url": "https://transportation.umd.edu/parking/athletics-parking/football ; https://transportation.umd.edu/parking/athletics-parking/basketball"
+  },
+  {
+   "rule": "University holidays: ADA spaces/transfer areas remain enforced.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.8)"
+  }
+ ],
+ "period_rules": [
+  {
+   "period": "Fall/Spring semester",
+   "dates": [
+    "2026-08-31..2026-12-11",
+    "2027-01-27..2027-05-11"
+   ],
+   "rule": "Normal permit rules. (Regs text also says 'Any vehicle with a current DOTS permit/CLPR may park in Lots 1,2,3,4,5,6,9,11,15,16,18,19' during semesters - contradicts assigned-lot rules; NOT applied; see errors.)",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.8)"
+  },
+  {
+   "period": "Breaks/intersemester/summer",
+   "dates": [
+    "2026-08-22..2026-08-30",
+    "2026-10-12..2026-10-13",
+    "2026-11-25..2026-11-29",
+    "2026-12-12..2026-12-21",
+    "2026-12-22..2027-01-03",
+    "2027-01-04..2027-01-22",
+    "2027-03-14..2027-03-21",
+    "2027-05-12..2027-05-24",
+    "2027-05-25..2027-05-31",
+    "2027-06-01..2027-08-20"
+   ],
+   "rule": "Any vehicle with or without a DOTS permit may park in Lots 1,2,3,4,5,6,9,11,15,16,18,19 (pattern break_open_student_lots). Faculty/staff lots and meters enforced as usual.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.8)"
+  },
+  {
+   "period": "Winter notice (web)",
+   "dates": [
+    "2026-12-12..2027-01-26"
+   ],
+   "rule": "Any vehicle with or without a permit may park in Lots 1,2,3,4,6,9,11,15,16,18,19; F/S lots and meters enforced. Web runs to Jan 26 (Regs: winter term ends Jan 22, spring starts Jan 27).",
+   "source_url": "https://transportation.umd.edu/parking/students ; https://transportation.umd.edu/parking/faculty-staff"
+  },
+  {
+   "period": "University holidays",
+   "dates": null,
+   "rule": "On most university-observed holidays any vehicle may park in any lot; meters not enforced. Labor Day is treated as a Sunday and meters are enforced. ADA spaces, fire lanes etc. still enforced; athletics restrictions still apply.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.8)"
+  }
+ ],
+ "general_rules": [
+  {
+   "rule": "Posted lot signage takes priority over printed regulations.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.7)"
+  },
+  {
+   "rule": "University System of Maryland (non-UMD) permits are not valid at UMD College Park.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.7)"
+  },
+  {
+   "rule": "Only one registered vehicle per registrant on campus at a time, except a second vehicle at a meter/pay station or in a lot unrestricted at that time (7L, $170/vehicle).",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.28)"
+  },
+  {
+   "rule": "Lot signs: black text = unrestricted after 4pm weekdays and weekends; red text = special restrictions. Letter = faculty/staff lot; number = student lot. 'Faculty Staff Restrictions' lots: after 4pm only F/S registrants. 'Modified' lots: 4-8pm F/S only, after 8pm anyone until 7am.",
+   "source_url": "https://transportation.umd.edu/parking"
+  },
+  {
+   "rule": "Commuter registrants may not park in commuter lots Mon-Fri 3am-5am (7K).",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.15) ; https://transportation.umd.edu/parking"
+  },
+  {
+   "rule": "Vehicles over 18'6\" long x 8' wide cannot register.",
+   "source_url": "https://transportation.umd.edu/sites/default/files/2026-10/parking_regulations.pdf (p.32)"
+  }
+ ]
+}

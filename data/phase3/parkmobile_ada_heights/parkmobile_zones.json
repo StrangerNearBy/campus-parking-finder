@@ -1,0 +1,504 @@
+{
+ "source_pdf": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+ "source_last_updated": "Map says 'Updated: 9/26'; PDF metadata created 2026-08-17; DOTS URL folder 2026-08",
+ "collected": "2026-12-28",
+ "zones": [
+  {
+   "zone": "6101",
+   "location_label": "Green lot west of the Field Hockey/Lacrosse Field, north of Regents Dr (Xfinity Center visitor lot)",
+   "lat": 38.994457,
+   "lon": -76.938039,
+   "coord_derived": true,
+   "matched_pay_location": "XFINITY Center Visitor Lot (30 Min Meter), 11 m from derived point",
+   "lot": "XFINITY Center Visitor Lot (GIS name; 134/135 spaces; not in 2026 PDF lot directory)",
+   "confidence": "high",
+   "method": "Zone label position from pdftotext -bbox; the green (or red-leader) area tied to the label found by colour detection on a 300-dpi render (pdftoppm); area centroid converted to lat/lon with an affine fit of the main map (derived, see georeference); derived point falls inside the GIS polygon of that lot.",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    429.2,
+    253.6
+   ],
+   "pdf_green_area_centroid_pt": [
+    429.76,
+    263.83
+   ],
+   "notes": [
+    "Derived point is inside the GIS polygon \"XFINITY Center Visitor Lot\". GIS has this lot twice (XFINITY/Xfinity) with 135 and 134 spaces."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.994457,-76.938039",
+   "apple_maps_url": "https://maps.apple.com/?ll=38.994457,-76.938039&q=ParkMobile%20zone%206101"
+  },
+  {
+   "zone": "6102",
+   "location_label": "Union Lane Garage (green box beside \"Union Lane Garage\" label)",
+   "lat": 38.988618,
+   "lon": -76.945777,
+   "coord_derived": true,
+   "matched_pay_location": "Union Lane Parking Garage (Pay Station), 6 m",
+   "lot": "Union Lane Parking Garage (bldg 179)",
+   "confidence": "high",
+   "method": "Zone label position from pdftotext -bbox; the green (or red-leader) area tied to the label found by colour detection on a 300-dpi render (pdftoppm); area centroid converted to lat/lon with an affine fit of the main map (derived, see georeference)",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    230.0,
+    432.9
+   ],
+   "pdf_green_area_centroid_pt": [
+    246.04,
+    437.81
+   ],
+   "notes": [
+    "Garage green area was also used as a control point, so its fit error is small by construction."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.988618,-76.945777",
+   "apple_maps_url": "https://maps.apple.com/?ll=38.988618,-76.945777&q=ParkMobile%20zone%206102"
+  },
+  {
+   "zone": "6103",
+   "location_label": "Mowatt Lane Garage plus the strip just north of it (Mowatt visitor lot)",
+   "lat": 38.98212,
+   "lon": -76.945523,
+   "coord_derived": true,
+   "matched_pay_location": "Mowatt Lane Parking Garage (Pay Station), 7 m from garage part",
+   "lot": "Mowatt Lane Parking Garage (bldg 404); north strip = GIS \"Mowatt Visitor Lot\"",
+   "confidence": "high",
+   "method": "Zone label position from pdftotext -bbox; the green (or red-leader) area tied to the label found by colour detection on a 300-dpi render (pdftoppm); area centroid converted to lat/lon with an affine fit of the main map (derived, see georeference); red leader line joins label to both green parts.",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    222.2,
+    633.3
+   ],
+   "pdf_green_area_centroid_pt": [
+    251.73,
+    640.36
+   ],
+   "parts_lat_lon": [
+    [
+     38.981884,
+     -76.945507
+    ],
+    [
+     38.982356,
+     -76.945539
+    ]
+   ],
+   "notes": [
+    "Two green parts: garage (38.981884,-76.945507) and a thin strip north of it (38.982356,-76.945539) which falls inside the GIS polygon \"Mowatt Visitor Lot\". Mixed-use garage: ParkMobile applies to visitor spaces only."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.98212,-76.945523",
+   "apple_maps_url": "https://maps.apple.com/?ll=38.98212,-76.945523&q=ParkMobile%20zone%206103"
+  },
+  {
+   "zone": "6104",
+   "location_label": "Regents Drive Garage",
+   "lat": 38.989708,
+   "lon": -76.941493,
+   "coord_derived": true,
+   "matched_pay_location": "Regents Drive Parking Garage (Pay Station), 3 m",
+   "lot": "Regents Drive Parking Garage (bldg 202)",
+   "confidence": "high",
+   "method": "Zone label position from pdftotext -bbox; the green (or red-leader) area tied to the label found by colour detection on a 300-dpi render (pdftoppm); area centroid converted to lat/lon with an affine fit of the main map (derived, see georeference)",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    344.1,
+    389.3
+   ],
+   "pdf_green_area_centroid_pt": [
+    347.53,
+    405.91
+   ],
+   "notes": [
+    "DOTS visitor map: visitor parking on the roof only (from garages.json). Mixed-use garage."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.989708,-76.941493",
+   "apple_maps_url": "https://maps.apple.com/?ll=38.989708,-76.941493&q=ParkMobile%20zone%206104"
+  },
+  {
+   "zone": "6105",
+   "location_label": "Stadium Drive Garage",
+   "lat": 38.991116,
+   "lon": -76.948693,
+   "coord_derived": true,
+   "matched_pay_location": "Stadium Drive Parking Garage (Pay Station), 12 m",
+   "lot": "Stadium Drive Parking Garage (bldg 218, lot SDG)",
+   "confidence": "high",
+   "method": "Zone label position from pdftotext -bbox; the green (or red-leader) area tied to the label found by colour detection on a 300-dpi render (pdftoppm); area centroid converted to lat/lon with an affine fit of the main map (derived, see georeference)",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    174.4,
+    379.3
+   ],
+   "pdf_green_area_centroid_pt": [
+    177.3,
+    362.09
+   ],
+   "notes": [
+    "Largest fit residual of the control points (19 m) is this garage, because the green shape is a long curved building."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.991116,-76.948693",
+   "apple_maps_url": "https://maps.apple.com/?ll=38.991116,-76.948693&q=ParkMobile%20zone%206105"
+  },
+  {
+   "zone": "6115",
+   "location_label": "On-street spaces on Valley Dr, west part (in front of Eppley Recreation Center) and one short segment south of Valley Dr",
+   "lat": 38.993009,
+   "lon": -76.946326,
+   "coord_derived": true,
+   "matched_pay_location": "Eppley Rec Center/ Pool pay stations (3-12 m from three Valley Dr segments); LL6 (Pay Station) 20 m from the 4th segment",
+   "lot": null,
+   "confidence": "high",
+   "method": "Red leader lines from label to four green curb segments; each segment converted with main-map affine fit (derived)",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    226.5,
+    292.6
+   ],
+   "parts_lat_lon": [
+    [
+     38.99308,
+     -76.947176
+    ],
+    [
+     38.993084,
+     -76.946638
+    ],
+    [
+     38.993092,
+     -76.945936
+    ],
+    [
+     38.992781,
+     -76.945554
+    ]
+   ],
+   "notes": [
+    "On-street/curb pay-station spaces, not a lot. Segment 4 (38.992781,-76.945554) is next to the LL6 pay station."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.993009,-76.946326",
+   "apple_maps_url": "https://maps.apple.com/?ll=38.993009,-76.946326&q=ParkMobile%20zone%206115"
+  },
+  {
+   "zone": "6116",
+   "location_label": "On-street spaces on Valley Dr, east part (in front of School of Public Health)",
+   "lat": 38.993065,
+   "lon": -76.943693,
+   "coord_derived": true,
+   "matched_pay_location": "School of Public Health pay stations (7-12 m from each segment)",
+   "lot": null,
+   "confidence": "high",
+   "method": "Red leader lines from label to three green curb segments; main-map affine fit (derived)",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    295.2,
+    292.2
+   ],
+   "parts_lat_lon": [
+    [
+     38.993025,
+     -76.944188
+    ],
+    [
+     38.993083,
+     -76.943699
+    ],
+    [
+     38.993087,
+     -76.943192
+    ]
+   ],
+   "notes": [
+    "On-street pay-station spaces."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.993065,-76.943693",
+   "apple_maps_url": "https://maps.apple.com/?ll=38.993065,-76.943693&q=ParkMobile%20zone%206116"
+  },
+  {
+   "zone": "6119",
+   "location_label": "North-campus inset: small green lot west of Greenmead Dr, near University Blvd",
+   "lat": 39.001792,
+   "lon": -76.944695,
+   "coord_derived": true,
+   "matched_pay_location": null,
+   "lot": "Probably lot 4h (derived point is 24 m from the lot 4h GIS polygon edge; 11 m from the 4-H Headquarters building pin)",
+   "confidence": "medium",
+   "method": "Same, but the zone is in the north-campus inset (Greenmead Dr / University Blvd) which has its own scale; converted with a separate affine fit of the inset (derived, see georeference.inset)",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    49.6,
+    189.5
+   ],
+   "pdf_green_area_centroid_pt": [
+    46.1,
+    194.07
+   ],
+   "notes": [
+    "No official pay station or meter within 375 m: this looks like a ParkMobile-only zone. Lot match is by proximity only."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=39.001792,-76.944695",
+   "apple_maps_url": "https://maps.apple.com/?ll=39.001792,-76.944695&q=ParkMobile%20zone%206119"
+  },
+  {
+   "zone": "6120",
+   "location_label": "North-campus inset: green lot north of the Courtyards apartments, east of Greenmead Dr",
+   "lat": 39.004222,
+   "lon": -76.941755,
+   "coord_derived": true,
+   "matched_pay_location": null,
+   "lot": null,
+   "confidence": "low",
+   "method": "Same, but the zone is in the north-campus inset (Greenmead Dr / University Blvd) which has its own scale; converted with a separate affine fit of the inset (derived, see georeference.inset)",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    72.2,
+    129.1
+   ],
+   "pdf_green_area_centroid_pt": [
+    100.49,
+    138.1
+   ],
+   "notes": [
+    "Derived point sits on the Avrum Gudelsky building pin (bldg 795, 6 m away) and is 65-70 m from GIS lots 4m and 8. The PDF inset draws no building there, so either the inset basemap or the building pin is out of date. No official pay station or meter within 565 m (ParkMobile-only zone). Lot code NOT known."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=39.004222,-76.941755",
+   "apple_maps_url": "https://maps.apple.com/?ll=39.004222,-76.941755&q=ParkMobile%20zone%206120"
+  },
+  {
+   "zone": "6124",
+   "location_label": "Green patch east of Baltimore Ave (US 1) at Pontiac St",
+   "lat": 38.993888,
+   "lon": -76.933444,
+   "coord_derived": true,
+   "matched_pay_location": null,
+   "lot": "V3 (derived point is inside the GIS polygon of lot V3)",
+   "confidence": "medium",
+   "method": "Zone label position from pdftotext -bbox; the green (or red-leader) area tied to the label found by colour detection on a 300-dpi render (pdftoppm); area centroid converted to lat/lon with an affine fit of the main map (derived, see georeference)",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    534.1,
+    288.0
+   ],
+   "pdf_green_area_centroid_pt": [
+    538.43,
+    281.9
+   ],
+   "notes": [
+    "No official pay station or meter within 390 m (ParkMobile-only zone). Lot V3 is a permit lot (Unrestricted after 4PM) in parking_lots.json; the green patch covers only the north part of it. Which spaces take ParkMobile must be checked on the sign."
+   ],
+   "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.993888,-76.933444",
+   "apple_maps_url": "https://maps.apple.com/?ll=38.993888,-76.933444&q=ParkMobile%20zone%206124"
+  },
+  {
+   "zone": "6127",
+   "location_label": "Label only, at the right (east) edge of the map near Norwich Rd / Rhode Island Ave; no green area drawn",
+   "lat": null,
+   "lon": null,
+   "coord_derived": false,
+   "matched_pay_location": null,
+   "lot": null,
+   "confidence": "low",
+   "method": "Label found with pdftotext -bbox; no green/red area is linked to it, so the zone is probably just off the map to the east. Not georeferenced.",
+   "source": "data/official_pdfs/Parkmobile_Map.pdf (DOTS 'Parkmobile Zones', marked 'Updated: 9/26', PDF created 2026-08-17; same file DOTS links at https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map -> https://transportation.umd.edu/sites/default/files/2026-08/Parkmobile_Map.pdf), page 1",
+   "pdf_label_position_pt": [
+    588.2,
+    635.2
+   ],
+   "notes": [
+    "Label position, if converted with the main-map fit, would be about 38.982154,-76.931289, but that is only where the label is printed, not the zone. Left null on purpose."
+   ]
+  }
+ ],
+ "zone_numbers_not_on_map": [
+  "6106",
+  "6107",
+  "6108",
+  "6109",
+  "6110",
+  "6111",
+  "6112",
+  "6113",
+  "6114",
+  "6117",
+  "6118",
+  "6121",
+  "6122",
+  "6123",
+  "6125",
+  "6126"
+ ],
+ "zone_numbers_not_on_map_note": "Only 11 distinct zone numbers are printed on the map (6119 and 6120 are each printed twice in the PDF text layer, same place). DOTS says ADA spaces and other visitor areas use 'the zone number listed on the nearby sign', so other zones exist on signs but are not published in any map or data we found.",
+ "georeference": {
+  "main_map": {
+   "control_points": 16,
+   "residual_m": 10.7,
+   "leave_one_out_rms_m": 13.3,
+   "max_residual_m": 27.0,
+   "model": "6-parameter affine, PDF points -> local metres around 38.99,-76.94 -> lat/lon",
+   "scale_m_per_pdf_point": 3.66,
+   "control_point_list": [
+    {
+     "building": "Terrapin Trail Parking Garage",
+     "pdf_pt": [
+      305,
+      243
+     ],
+     "residual_m": 9.6
+    },
+    {
+     "building": "Eppley Recreation Center",
+     "pdf_pt": [
+      259,
+      288
+     ],
+     "residual_m": 4.4
+    },
+    {
+     "building": "Xfinity Center",
+     "pdf_pt": [
+      352,
+      231
+     ],
+     "residual_m": 9.7
+    },
+    {
+     "building": "Yahentamitsi Dining Hall",
+     "pdf_pt": [
+      275,
+      366
+     ],
+     "residual_m": 10.8
+    },
+    {
+     "building": "Stadium Drive Parking Garage",
+     "pdf_pt": [
+      177.3,
+      362.09
+     ],
+     "residual_m": 19.4
+    },
+    {
+     "building": "Clarice Smith Performing Arts Center",
+     "pdf_pt": [
+      133,
+      376
+     ],
+     "residual_m": 8.3
+    },
+    {
+     "building": "Regents Drive Parking Garage",
+     "pdf_pt": [
+      347.53,
+      405.91
+     ],
+     "residual_m": 3.4
+    },
+    {
+     "building": "Hornbake Library",
+     "pdf_pt": [
+      344,
+      454
+     ],
+     "residual_m": 8.7
+    },
+    {
+     "building": "Stamp Student Union",
+     "pdf_pt": [
+      271,
+      451
+     ],
+     "residual_m": 6.0
+    },
+    {
+     "building": "Union Lane Parking Garage",
+     "pdf_pt": [
+      246.04,
+      437.81
+     ],
+     "residual_m": 6.0
+    },
+    {
+     "building": "Cole Student Activities Building",
+     "pdf_pt": [
+      220,
+      459
+     ],
+     "residual_m": 27.0
+    },
+    {
+     "building": "McKeldin Library",
+     "pdf_pt": [
+      262,
+      517
+     ],
+     "residual_m": 2.8
+    },
+    {
+     "building": "Memorial Chapel",
+     "pdf_pt": [
+      361,
+      572
+     ],
+     "residual_m": 3.7
+    },
+    {
+     "building": "South Campus Dining Hall",
+     "pdf_pt": [
+      295,
+      604
+     ],
+     "residual_m": 5.0
+    },
+    {
+     "building": "Mowatt Lane Parking Garage",
+     "pdf_pt": [
+      251.73,
+      640.36
+     ],
+     "residual_m": 7.1
+    },
+    {
+     "building": "The Hotel at the University of Maryland",
+     "pdf_pt": [
+      493,
+      488
+     ],
+     "residual_m": 9.3
+    }
+   ],
+   "how": "Map label centres (pdftotext -bbox) matched to official building pins in buildings.json. For the 4 garages with green ParkMobile areas the green-area centroid was used instead of the label. Bob 'Turtle' Smith Stadium and Maryland Softball were dropped (labels are printed over the playing field, far from the building pin). With labels only (18 points) RMS was 27.7 m.",
+   "error_note": "Building pins are building centroids and labels are printed next to buildings, so ~10 m of the residual is label placement, not map error. Treat zone coordinates as +/- 15-30 m."
+  },
+  "inset": {
+   "control_points": 10,
+   "residual_m": 5.3,
+   "leave_one_out_rms_m": 7.6,
+   "scale_m_per_pdf_point": 4.61,
+   "how": "The inset has no building labels. Courtyard 100-700, Courtyard Clubhouse, Courtyard Maintenance Shed and Crane Aquaculture Building were identified by shape/position and matched to their buildings.json pins. Identification is by eye, so a wrong match is possible."
+  },
+  "control_points": 26,
+  "residual_m": 10.7
+ },
+ "official_parkmobile_info": {
+  "how_to_pay": [
+   "Download the Parkmobile app (map lists AppStore, Google Play, Windows Store), register, enter the zone number shown on the sign, start a session; optional reminder 15 minutes before expiry. Or call 1-877-727-5758. Register at www.parkmobile.com. (Parkmobile_Map.pdf page 1)",
+   "DOTS visitors page: 'You can pay for visitor parking through the Parkmobile app in many visitor parking zones' and 'You can also pay with the Parkmobile app in pay station areas.' (https://transportation.umd.edu/parking/visitors, fetched 2026-12-28)",
+   "Visitor map: 'When parking in pay station locations visitors may start/add parking time through the Parkmobile app.' (official_pdfs/map_visitor.pdf, updated 9/24)",
+   "DOTS: 'If using ParkMobile, make sure your transaction goes through before you leave your vehicle.' (https://transportation.umd.edu/parking)"
+  ],
+  "rates": "$4 per hour, $20 daily maximum (visitors page). Regulations 2026-27 p.23: multi-space pay station $4/hour with $20 daily max; individual meter $4/hour, NO daily max. Enforcement 7 a.m. to midnight, 7 days; meters not enforced on university holidays except Labor Day (visitors page).",
+  "parkmobile_convenience_fee": null,
+  "parkmobile_convenience_fee_note": "No ParkMobile transaction/convenience fee is published on any DOTS page or PDF we found.",
+  "free_15_min": "At pay stations, 15 minutes or less is free but you must still enter your space at the pay station (visitors page). Not stated for ParkMobile.",
+  "refunds": "DOTS does not issue refunds for completed transactions (visitors page).",
+  "ada_and_parkmobile": "All 600+ campus ADA spaces are open to visitors with a valid ADA placard; pay the visitor rate via ParkMobile using the zone number on the nearby sign (visitors page; accessible-parking page; Regulations p.23).",
+  "ev_and_parkmobile": "Visitors at EV chargers pay the hourly rate by meter, pay station or ParkMobile depending on location (Regulations p.31).",
+  "dots_phone": "301-314-3687 (4-DOTS)",
+  "sources": [
+   "https://transportation.umd.edu/parking/visitors",
+   "https://transportation.umd.edu/parking/maps/parkmobile-number-locator-map",
+   "https://transportation.umd.edu/parking/accessible-parking",
+   "https://transportation.umd.edu/parking",
+   "data/official_pdfs/parking_regulations.pdf (DOTS Parking & Transportation Regulations 2026-2027, PDF created 2026-10-29)",
+   "data/official_pdfs/map_visitor.pdf"
+  ]
+ }
+}

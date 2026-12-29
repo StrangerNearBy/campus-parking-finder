@@ -1,0 +1,1171 @@
+{
+  "retrieved": "2026-12-28",
+  "notes": [
+    "Times are local America/New_York. Effects 'free_event_parking','road_closure','info' were added beyond the requested enum.",
+    "'lots' = parking_lots.json codes; 'lots_source' = codes exactly as DOTS/UMD wrote them.",
+    "DOTS manages parking only for football and MEN'S basketball. Other sports: see umterps.com (only women's basketball has a readable parking page).",
+    "Source dates: football pages/PDFs Sep 2026 (map updated 8/28/26, tow notices PDF modified 2026-09-25); basketball map/tow notice PDFs Oct 14-15 2026; winter update 12/18/26.",
+    "Feeds: DOTS Parking RSS https://transportation.umd.edu/taxonomy/term/6/feed (news only, no structured game-day data). Athletics iCal https://umterps.com/calendar.ashx/calendar.ics?sport_id=N (3=football,5=MBB,11=WBB,0=all)."
+  ],
+  "event_types": [
+    {
+      "event_type": "football",
+      "venue": "SECU Stadium",
+      "managed_by": "DOTS",
+      "source_pages": [
+        "https://transportation.umd.edu/parking/athletics-parking/football",
+        "https://transportation.umd.edu/parking/athletics-parking/football-vehicle-relocation",
+        "https://transportation.umd.edu/parking/athletics-parking/non-attendee",
+        "https://transportation.umd.edu/sites/default/files/2026-09/Football-map.pdf",
+        "https://transportation.umd.edu/sites/default/files/2026-09/FB%20Tow%20Notices.pdf"
+      ],
+      "rules": [
+        {
+          "lots_source": [
+            "4b",
+            "4c",
+            "4j",
+            "9b",
+            "11b",
+            "A",
+            "C1",
+            "CC1",
+            "FF2",
+            "GG1",
+            "L",
+            "PH1",
+            "MM2",
+            "MV",
+            "O1",
+            "O3",
+            "P1",
+            "P2",
+            "RR2",
+            "XX1",
+            "XVL"
+          ],
+          "lots": [
+            "11b",
+            "4b",
+            "4c",
+            "4j",
+            "9b",
+            "A",
+            "C1",
+            "CC1",
+            "FF2",
+            "GG1",
+            "L",
+            "MM2",
+            "MV",
+            "Mowatt Visitor Lot",
+            "O1",
+            "O3",
+            "P1",
+            "P2",
+            "PH1",
+            "RR2",
+            "XFINITY Center Visitor Lot",
+            "XX1",
+            "Xfinity Center Visitor Lot"
+          ],
+          "effect": "vacate_by",
+          "when": {
+            "relative_to": "event_date",
+            "days_before": 1,
+            "time": "23:59",
+            "text": "by 11:59 p.m. the Friday before every Saturday home game"
+          },
+          "details": "All NON-faculty/staff vehicles must leave. Faculty/staff registered to that lot may stay (tow notice). Relocation may start 4 p.m. Friday. Violators cited $85 and towed $100. Lot becomes football-permit lot on game day.",
+          "price": {
+            "citation_usd": 85,
+            "tow_fee_usd": 100
+          },
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/football-vehicle-relocation",
+          "lot_mapping_notes": [
+            "MV: DOTS writes 'MV (Mowatt Visitor Lot)'; parking_lots.json has two records for it",
+            "XVL: name match; parking_lots.json has two duplicate records with different capitalisation"
+          ],
+          "applies_to": "students, visitors, non-faculty/staff",
+          "dates": [
+            "2026-09-05",
+            "2026-09-19",
+            "2026-09-26",
+            "2026-10-17",
+            "2026-10-31",
+            "2026-11-14",
+            "2026-11-28"
+          ]
+        },
+        {
+          "lots_source": [
+            "1b",
+            "1c",
+            "1d",
+            "1f",
+            "3",
+            "Z",
+            "JJ1",
+            "JJ2",
+            "JJ3",
+            "LL4",
+            "R2",
+            "MM1",
+            "N4",
+            "N9",
+            "Q",
+            "Q1",
+            "R3",
+            "MM3",
+            "YC",
+            "SPH meters",
+            "SDG",
+            "ULG"
+          ],
+          "lots": [
+            "1b",
+            "1c",
+            "1d",
+            "1f",
+            "3",
+            "JJ1",
+            "JJ2",
+            "JJ3",
+            "LL4",
+            "MM1",
+            "MM3",
+            "N4",
+            "N9",
+            "Q",
+            "Q1",
+            "R2",
+            "R3",
+            "SDG",
+            "YC",
+            "Z",
+            "PAY-02: School of Public Health (Pay Station)",
+            "PAY-03: School of Public Health (Pay Station)",
+            "PAY-18: School of Public Health (Pay Station)",
+            "GARAGE-VISITOR: Union Lane Garage (visitor)"
+          ],
+          "effect": "vacate_by",
+          "when": {
+            "relative_to": "event_date",
+            "days_before": 0,
+            "time": "02:00",
+            "text": "by 2 a.m. the Saturday of every home game"
+          },
+          "details": "EVERYONE must leave, including faculty/staff registrants (tow notice: 'Faculty & staff registrants in this lot MUST relocate'). Cited $85 and towed $100.",
+          "price": {
+            "citation_usd": 85,
+            "tow_fee_usd": 100
+          },
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/football-vehicle-relocation ; https://transportation.umd.edu/sites/default/files/2026-09/FB%20Tow%20Notices.pdf",
+          "lot_mapping_notes": [
+            "SPH meters: UNMATCHED - School of Public Health meters / 'SPH Visitor'; no matching lot code",
+            "SDG: exact",
+            "ULG: UNMATCHED - Union Lane Garage: exists in garages.json (bldg 179) but has NO record in parking_lots.json",
+            "2026-12-28 verification: 'SPH meters' mapped to the three School of Public Health pay stations in lot_rules.json (PAY-02, PAY-03, PAY-18); 'ULG' mapped to the Union Lane Garage visitor area record."
+          ],
+          "applies_to": "everyone",
+          "dates": [
+            "2026-09-05",
+            "2026-09-19",
+            "2026-09-26",
+            "2026-10-17",
+            "2026-10-31",
+            "2026-11-14",
+            "2026-11-28"
+          ]
+        },
+        {
+          "lots_source": [
+            "SDG",
+            "YC",
+            "Z"
+          ],
+          "lots": [
+            "SDG",
+            "YC",
+            "Z"
+          ],
+          "effect": "event_permit_only",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 6,
+            "until": "after game",
+            "text": "football permits valid from 6 hours before kickoff"
+          },
+          "details": "Red Zone game-day permit lots; enter via Stadium Dr from University Blvd (MD-193).",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/sites/default/files/2026-09/Football-map.pdf ; https://transportation.umd.edu/parking/athletics-parking/non-attendee",
+          "lot_mapping_notes": [
+            "SDG: exact"
+          ]
+        },
+        {
+          "lots_source": [
+            "1b",
+            "1c",
+            "1d",
+            "1f",
+            "3",
+            "A",
+            "JJ2",
+            "MV",
+            "O1",
+            "O3"
+          ],
+          "lots": [
+            "1b",
+            "1c",
+            "1d",
+            "1f",
+            "3",
+            "A",
+            "JJ2",
+            "MV",
+            "Mowatt Visitor Lot",
+            "O1",
+            "O3"
+          ],
+          "effect": "event_permit_only",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 6,
+            "text": "from 6 hours before kickoff"
+          },
+          "details": "Gold Zone game-day permit lots; enter via Adelphi Rd / Campus Dr.",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/sites/default/files/2026-09/Football-map.pdf ; https://transportation.umd.edu/parking/athletics-parking/non-attendee",
+          "lot_mapping_notes": [
+            "MV: DOTS writes 'MV (Mowatt Visitor Lot)'; parking_lots.json has two records for it"
+          ]
+        },
+        {
+          "lots_source": [
+            "4b",
+            "4j",
+            "9b",
+            "11b",
+            "CC1",
+            "FF2",
+            "P1",
+            "P2",
+            "PH",
+            "TTG",
+            "UU",
+            "XX1/XVL"
+          ],
+          "lots": [
+            "11b",
+            "4b",
+            "4j",
+            "6",
+            "9b",
+            "CC1",
+            "FF2",
+            "P1",
+            "P2",
+            "PH1",
+            "PH2",
+            "UU",
+            "XFINITY Center Visitor Lot",
+            "XX1",
+            "Xfinity Center Visitor Lot"
+          ],
+          "effect": "event_permit_only",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 6,
+            "text": "from 6 hours before kickoff"
+          },
+          "details": "Blue Zone game-day permit lots; enter via Paint Branch Dr from MD-193. TTG also sells on-site permits and is the recommended relocation garage (enter before attendants post, about 6 h before kickoff; no re-entry until after the game).",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/sites/default/files/2026-09/Football-map.pdf ; https://transportation.umd.edu/parking/athletics-parking/football-vehicle-relocation",
+          "lot_mapping_notes": [
+            "PH: ambiguous: map/road-closure text says 'PH'; relocation text says PH1. Both candidates listed",
+            "TTG: garages.json: Terrapin Trail Garage contains lot 6; DOTS writes '6 (Terrapin Trail Garage)'",
+            "XX1/XVL: map label covers both XX1 and the Xfinity visitor lot"
+          ]
+        },
+        {
+          "lots_source": [
+            "C1",
+            "GG1",
+            "L",
+            "RDG",
+            "ULG"
+          ],
+          "lots": [
+            "B",
+            "C1",
+            "GG1",
+            "L",
+            "RR",
+            "Regents Drive Garage"
+          ],
+          "effect": "event_permit_only",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 6,
+            "text": "from 6 hours before kickoff"
+          },
+          "details": "Green Zone game-day permit lots; enter via Rt 1 main gate (Campus Dr).",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/sites/default/files/2026-09/Football-map.pdf ; https://transportation.umd.edu/parking/athletics-parking/non-attendee",
+          "lot_mapping_notes": [
+            "RDG: derived: 'Regents Drive Garage' record plus lots B and RR listed inside it in garages.json",
+            "ULG: UNMATCHED - Union Lane Garage: exists in garages.json (bldg 179) but has NO record in parking_lots.json"
+          ]
+        },
+        {
+          "lots_source": [
+            "Q",
+            "J1",
+            "R2",
+            "R3",
+            "S7",
+            "LL4",
+            "Alumni Dr",
+            "N9",
+            "N4",
+            "MM1",
+            "SPH meters"
+          ],
+          "lots": [
+            "J1",
+            "LL4",
+            "MM1",
+            "N4",
+            "N9",
+            "Q",
+            "R2",
+            "R3",
+            "S7",
+            "PAY-02: School of Public Health (Pay Station)",
+            "PAY-03: School of Public Health (Pay Station)",
+            "PAY-18: School of Public Health (Pay Station)"
+          ],
+          "effect": "closed",
+          "when": {
+            "relative_to": "event_date",
+            "text": "game day (most also must be vacated by 2 a.m.)"
+          },
+          "details": "'Closed for FB Operations' on DOTS football map (N9 = paratransit, N4/MM1/SPH Visitor = Quickbus). NOTE: LL4 is also listed as a Red-entrance lot in the road-closure text (conflict, see errors).",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/sites/default/files/2026-09/Football-map.pdf",
+          "lot_mapping_notes": [
+            "Alumni Dr: UNMATCHED - street (Alumni Drive) closed for football operations; not a lot",
+            "SPH meters: UNMATCHED - School of Public Health meters / 'SPH Visitor'; no matching lot code",
+            "2026-12-28 verification: 'SPH meters' mapped to the three School of Public Health pay stations in lot_rules.json (PAY-02, PAY-03, PAY-18)."
+          ]
+        },
+        {
+          "lots_source": [
+            "SDG",
+            "YC",
+            "Z",
+            "1b",
+            "1c",
+            "1d",
+            "1f",
+            "3",
+            "A",
+            "JJ2",
+            "MV",
+            "O1",
+            "O3",
+            "4b",
+            "4j",
+            "9b",
+            "11b",
+            "CC1",
+            "FF2",
+            "P1",
+            "P2",
+            "PH",
+            "TTG",
+            "UU",
+            "XX1/XVL",
+            "C1",
+            "GG1",
+            "L",
+            "RDG",
+            "ULG"
+          ],
+          "lots": [
+            "11b",
+            "1b",
+            "1c",
+            "1d",
+            "1f",
+            "3",
+            "4b",
+            "4j",
+            "6",
+            "9b",
+            "A",
+            "B",
+            "C1",
+            "CC1",
+            "FF2",
+            "GG1",
+            "JJ2",
+            "L",
+            "MV",
+            "Mowatt Visitor Lot",
+            "O1",
+            "O3",
+            "P1",
+            "P2",
+            "PH1",
+            "PH2",
+            "RR",
+            "Regents Drive Garage",
+            "SDG",
+            "UU",
+            "XFINITY Center Visitor Lot",
+            "XX1",
+            "Xfinity Center Visitor Lot",
+            "YC",
+            "Z"
+          ],
+          "effect": "tailgate",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 6,
+            "until": "end of game",
+            "text": "setup and tailgating from 6 hours before kickoff; not permitted after the game ends"
+          },
+          "details": "Tailgating allowed with a valid game-day permit in football lots. DOTS does not list separate tailgate-only lots.",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/non-attendee",
+          "lot_mapping_notes": [
+            "SDG: exact",
+            "MV: DOTS writes 'MV (Mowatt Visitor Lot)'; parking_lots.json has two records for it",
+            "PH: ambiguous: map/road-closure text says 'PH'; relocation text says PH1. Both candidates listed",
+            "TTG: garages.json: Terrapin Trail Garage contains lot 6; DOTS writes '6 (Terrapin Trail Garage)'",
+            "XX1/XVL: map label covers both XX1 and the Xfinity visitor lot",
+            "RDG: derived: 'Regents Drive Garage' record plus lots B and RR listed inside it in garages.json",
+            "ULG: UNMATCHED - Union Lane Garage: exists in garages.json (bldg 179) but has NO record in parking_lots.json"
+          ]
+        },
+        {
+          "lots_source": [
+            "SDG",
+            "YC",
+            "Z",
+            "1b",
+            "1c",
+            "1d",
+            "1f",
+            "3",
+            "A",
+            "JJ2",
+            "MV",
+            "O1",
+            "O3",
+            "4b",
+            "4j",
+            "9b",
+            "11b",
+            "CC1",
+            "FF2",
+            "P1",
+            "P2",
+            "PH",
+            "TTG",
+            "UU",
+            "XX1/XVL",
+            "C1",
+            "GG1",
+            "L",
+            "RDG",
+            "ULG"
+          ],
+          "lots": [
+            "11b",
+            "1b",
+            "1c",
+            "1d",
+            "1f",
+            "3",
+            "4b",
+            "4j",
+            "6",
+            "9b",
+            "A",
+            "B",
+            "C1",
+            "CC1",
+            "FF2",
+            "GG1",
+            "JJ2",
+            "L",
+            "MV",
+            "Mowatt Visitor Lot",
+            "O1",
+            "O3",
+            "P1",
+            "P2",
+            "PH1",
+            "PH2",
+            "RR",
+            "Regents Drive Garage",
+            "SDG",
+            "UU",
+            "XFINITY Center Visitor Lot",
+            "XX1",
+            "Xfinity Center Visitor Lot",
+            "YC",
+            "Z"
+          ],
+          "effect": "pay_event_rate",
+          "when": {
+            "relative_to": "start",
+            "text": "advance online until midnight before; on-site on game day while space lasts"
+          },
+          "details": "Prepaid online permit via ACE Parking (umd.aceparking.com). Price depends on game tier. DOTS states two different advance price ranges on the same page.",
+          "price": {
+            "advance_usd_range_A": [
+              25,
+              45
+            ],
+            "advance_usd_range_B": [
+              30,
+              50
+            ],
+            "onsite_usd": [
+              30,
+              60
+            ],
+            "note": "same page says $25-$45 and $30-$50 for advance permits; on-site $30-$60; buy at https://umd.aceparking.com/events/results?address=&city=College%20Park"
+          },
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/football",
+          "lot_mapping_notes": [
+            "SDG: exact",
+            "MV: DOTS writes 'MV (Mowatt Visitor Lot)'; parking_lots.json has two records for it",
+            "PH: ambiguous: map/road-closure text says 'PH'; relocation text says PH1. Both candidates listed",
+            "TTG: garages.json: Terrapin Trail Garage contains lot 6; DOTS writes '6 (Terrapin Trail Garage)'",
+            "XX1/XVL: map label covers both XX1 and the Xfinity visitor lot",
+            "RDG: derived: 'Regents Drive Garage' record plus lots B and RR listed inside it in garages.json",
+            "ULG: UNMATCHED - Union Lane Garage: exists in garages.json (bldg 179) but has NO record in parking_lots.json"
+          ]
+        },
+        {
+          "lots_source": [
+            "SDG"
+          ],
+          "lots": [
+            "SDG"
+          ],
+          "effect": "ada",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 6
+          },
+          "details": "ADA parking via SDG NORTH entrance. Need ADA plate/placard plus a prepaid football permit, or buy on-site (extra fees may apply). Paratransit vans at Hagerstown Hall (Lot N9), College Park Metro, Quickbus hub; 301-314-3687.",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/football",
+          "lot_mapping_notes": [
+            "SDG: exact"
+          ]
+        },
+        {
+          "lots_source": [
+            "Mowatt Lane Garage"
+          ],
+          "lots": [
+            "19",
+            "U2"
+          ],
+          "effect": "free_event_parking",
+          "when": {
+            "relative_to": "event_date",
+            "text": "game day, if space available"
+          },
+          "details": "Non-attendees (visitors, faculty/staff without UID) may park free in Mowatt Lane Garage if space is available. Commuter student registrations are NOT valid on game days.",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/non-attendee",
+          "lot_mapping_notes": [
+            "Mowatt Lane Garage: derived: garages.json lots_inside for Mowatt Lane Garage"
+          ]
+        },
+        {
+          "lots_source": [
+            "TTG"
+          ],
+          "lots": [
+            "6"
+          ],
+          "effect": "pay_event_rate",
+          "when": {
+            "relative_to": "event_date"
+          },
+          "details": "On-site single-game permit for non-attendees/commuters at Terrapin Trail Garage, credit/debit only. Access permits (from DOTS office before game) also valid here.",
+          "price": {
+            "onsite_usd": [
+              30,
+              60
+            ]
+          },
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/non-attendee",
+          "lot_mapping_notes": [
+            "TTG: garages.json: Terrapin Trail Garage contains lot 6; DOTS writes '6 (Terrapin Trail Garage)'"
+          ]
+        },
+        {
+          "lots_source": [],
+          "lots": [],
+          "effect": "road_closure",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 4,
+            "until": {
+              "relative_to": "end",
+              "hours_after": 2
+            }
+          },
+          "details": "Stadium Dr between SDG north entrance and RDG north entrance, and Fieldhouse Dr between Union Ln and Lot Z, closed. No east-west thoroughfare. Farm Dr closed during games. Denton/Ellicott/Heritage, Eppley Rec, Center for Young Children: enter at University Blvd & Stadium Dr only.",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/football ; https://transportation.umd.edu/parking/athletics-parking/non-attendee"
+        },
+        {
+          "lots_source": [],
+          "lots": [],
+          "effect": "info",
+          "when": {
+            "relative_to": "event_date",
+            "days_after": 2,
+            "time": "07:00"
+          },
+          "details": "All registered vehicles must be back in their assigned lot by 7 a.m. the Monday after the game to avoid citation. Campus RV/bus parking no longer available on game days.",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/football-vehicle-relocation ; https://transportation.umd.edu/parking/athletics-parking/football"
+        }
+      ]
+    },
+    {
+      "event_type": "mens_basketball",
+      "venue": "XFINITY Center",
+      "managed_by": "DOTS",
+      "source_pages": [
+        "https://transportation.umd.edu/parking/athletics-parking/basketball",
+        "https://transportation.umd.edu/sites/default/files/2026-10/basketball-tow-notice.pdf",
+        "https://transportation.umd.edu/sites/default/files/2026-10/Basketball%20Parking%20Map.pdf"
+      ],
+      "rules": [
+        {
+          "lots_source": [
+            "4b",
+            "4c",
+            "4j",
+            "6",
+            "9b",
+            "11b",
+            "P1",
+            "P2",
+            "UU",
+            "XX1",
+            "RDG",
+            "XVL"
+          ],
+          "lots": [
+            "11b",
+            "4b",
+            "4c",
+            "4j",
+            "6",
+            "9b",
+            "B",
+            "P1",
+            "P2",
+            "RR",
+            "Regents Drive Garage",
+            "UU",
+            "XFINITY Center Visitor Lot",
+            "XX1",
+            "Xfinity Center Visitor Lot"
+          ],
+          "effect": "event_permit_only",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 3,
+            "or_clock": "16:00",
+            "rule": "earlier of (start-3h) and 16:00",
+            "until": {
+              "relative_to": "start",
+              "hours_after": 1
+            }
+          },
+          "details": "No lot entry except game-day permit or Faculty/Staff UID. Students/visitors redirected to Lot 1. Lot 6 residents, Lot 11 overnight and Graduate Student Access permit holders need not relocate but cannot enter during closure. Rules may change per game (emailed to registrants only).",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/basketball ; https://transportation.umd.edu/sites/default/files/2026-10/basketball-tow-notice.pdf",
+          "lot_mapping_notes": [
+            "6: exact",
+            "RDG: derived: 'Regents Drive Garage' record plus lots B and RR listed inside it in garages.json",
+            "XVL: name match; parking_lots.json has two duplicate records with different capitalisation"
+          ],
+          "dates": [
+            {
+              "date": "2026-10-18",
+              "no_lot_entry_from": "12:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2026-11-02",
+              "no_lot_entry_from": "16:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2026-11-13",
+              "no_lot_entry_from": "16:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2026-11-16",
+              "no_lot_entry_from": "15:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2026-11-20",
+              "no_lot_entry_from": "16:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2026-12-02",
+              "no_lot_entry_from": "16:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2026-12-09",
+              "no_lot_entry_from": "16:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2026-12-15",
+              "no_lot_entry_from": "16:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2026-12-29",
+              "no_lot_entry_from": "15:30",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2027-01-02",
+              "no_lot_entry_from": "15:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2027-01-05",
+              "no_lot_entry_from": "16:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2027-01-16",
+              "no_lot_entry_from": "11:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2027-01-19",
+              "no_lot_entry_from": "16:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2027-01-26",
+              "no_lot_entry_from": "16:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2027-02-09",
+              "no_lot_entry_from": "15:30",
+              "vehicle_relocation": true
+            },
+            {
+              "date": "2027-02-13",
+              "no_lot_entry_from": "09:00",
+              "vehicle_relocation": false
+            },
+            {
+              "date": "2027-02-24",
+              "no_lot_entry_from": "15:30",
+              "vehicle_relocation": true
+            },
+            {
+              "date": "2027-03-07",
+              "no_lot_entry_from": "10:00",
+              "vehicle_relocation": false
+            }
+          ]
+        },
+        {
+          "lots_source": [
+            "4b",
+            "4c",
+            "4j",
+            "6",
+            "9b",
+            "11b",
+            "P1",
+            "P2",
+            "UU",
+            "XX1"
+          ],
+          "lots": [
+            "11b",
+            "4b",
+            "4c",
+            "4j",
+            "6",
+            "9b",
+            "P1",
+            "P2",
+            "UU",
+            "XX1"
+          ],
+          "effect": "vacate_by",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 2,
+            "text": "move 2 hours before tipoff (tow notice: 'move cars by 4:30 PM' for 6:30 p.m. games)"
+          },
+          "details": "Only on relocation games: commuter students and guests must move; vehicles cited and relocated. Faculty/staff need not relocate. Alternate parking Lot 1. Academic-conflict form must be sent before game day.",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/basketball ; https://transportation.umd.edu/sites/default/files/2026-10/basketball-tow-notice.pdf",
+          "lot_mapping_notes": [
+            "6: exact"
+          ],
+          "applies_to": "commuter students and guests",
+          "dates": [
+            {
+              "date": "2027-02-09",
+              "opponent": "Nebraska",
+              "vacate_by": "16:30"
+            },
+            {
+              "date": "2027-02-24",
+              "opponent": "Minnesota",
+              "vacate_by": "16:30"
+            }
+          ]
+        },
+        {
+          "lots_source": [
+            "RDG"
+          ],
+          "lots": [
+            "B",
+            "RR",
+            "Regents Drive Garage"
+          ],
+          "effect": "pay_event_rate",
+          "when": {
+            "relative_to": "start",
+            "text": "online sales end midnight before the event; limited on-site sales day of game"
+          },
+          "details": "Game-day permit valid for Regents Drive Garage, buy online via ACE Parking. On-site credit card at RDG.",
+          "price": {
+            "presale_nonconference_usd": 22,
+            "presale_conference_usd": 27,
+            "onsite_nonconference_usd": 32,
+            "onsite_conference_usd": 37
+          },
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/basketball",
+          "lot_mapping_notes": [
+            "RDG: derived: 'Regents Drive Garage' record plus lots B and RR listed inside it in garages.json"
+          ]
+        },
+        {
+          "lots_source": [
+            "1"
+          ],
+          "lots": [
+            "1a",
+            "1b",
+            "1c",
+            "1d",
+            "1e",
+            "1f"
+          ],
+          "effect": "free_event_parking",
+          "when": {
+            "relative_to": "start"
+          },
+          "details": "Fans may park free in Lot 1 and walk to Xfinity Center (no Lot 1 shuttle). Lot 1 is also where displaced students/visitors are sent.",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/basketball ; https://umterps.com/sports/2018/6/18/mens-basketball-game-day-information",
+          "lot_mapping_notes": [
+            "1: derived/ambiguous: DOTS says 'Lot 1'; data only has sub-lots 1a-1f. Which sub-lots DOTS means is not stated"
+          ]
+        },
+        {
+          "lots_source": [
+            "TTG"
+          ],
+          "lots": [
+            "6"
+          ],
+          "effect": "ada",
+          "when": {
+            "relative_to": "start",
+            "hours_before": 3,
+            "or_clock": "16:00"
+          },
+          "details": "ADA parking in Terrapin Trail Garage (Lot 6): show prepaid game-day permit + ADA permit (no extra payment), or buy on-site (credit card, ADA placard holders only) $32 non-conference / $37 conference.",
+          "price": {
+            "onsite_nonconference_usd": 32,
+            "onsite_conference_usd": 37
+          },
+          "source_url": "https://transportation.umd.edu/parking/athletics-parking/basketball",
+          "lot_mapping_notes": [
+            "TTG: garages.json: Terrapin Trail Garage contains lot 6; DOTS writes '6 (Terrapin Trail Garage)'"
+          ]
+        }
+      ]
+    },
+    {
+      "event_type": "womens_basketball",
+      "venue": "XFINITY Center",
+      "managed_by": "UMD Athletics (DOTS does not manage)",
+      "source_pages": [
+        "https://umterps.com/sports/2018/10/26/womens-basketball-game-day-information"
+      ],
+      "rules": [
+        {
+          "lots_source": [
+            "9b",
+            "4b",
+            "11b",
+            "XX1/XVL",
+            "RDG",
+            "TTG"
+          ],
+          "lots": [
+            "11b",
+            "4b",
+            "6",
+            "9b",
+            "B",
+            "RR",
+            "Regents Drive Garage",
+            "XFINITY Center Visitor Lot",
+            "XX1",
+            "Xfinity Center Visitor Lot"
+          ],
+          "effect": "free_event_parking",
+          "when": {
+            "relative_to": "start",
+            "text": "page says both 'free parking' (no time limit) and 'after 4 p.m. on weekdays and anytime on weekends' - conflicting"
+          },
+          "details": "UMD Athletics (not DOTS) says free parking for women's basketball in these lots; obey posted signs. DOTS does not publish women's basketball lot closures. Treat weekday before 4 p.m. as normal lot rules.",
+          "price": null,
+          "source_url": "https://umterps.com/sports/2018/10/26/womens-basketball-game-day-information",
+          "lot_mapping_notes": [
+            "XX1/XVL: map label covers both XX1 and the Xfinity visitor lot",
+            "RDG: derived: 'Regents Drive Garage' record plus lots B and RR listed inside it in garages.json",
+            "TTG: garages.json: Terrapin Trail Garage contains lot 6; DOTS writes '6 (Terrapin Trail Garage)'"
+          ]
+        },
+        {
+          "lots_source": [
+            "TTG"
+          ],
+          "lots": [
+            "6"
+          ],
+          "effect": "ada",
+          "when": {
+            "relative_to": "start"
+          },
+          "details": "Most handicap spaces are in Terrapin Trail Garage (Lot 6), shortest walk via Gate E. Placard/plate required.",
+          "price": null,
+          "source_url": "https://umterps.com/sports/2018/10/26/womens-basketball-game-day-information",
+          "lot_mapping_notes": [
+            "TTG: garages.json: Terrapin Trail Garage contains lot 6; DOTS writes '6 (Terrapin Trail Garage)'"
+          ]
+        }
+      ]
+    },
+    {
+      "event_type": "winter_break_2026_27",
+      "venue": null,
+      "managed_by": "DOTS",
+      "source_pages": [
+        "https://transportation.umd.edu/winter-parking-and-shuttle-update"
+      ],
+      "rules": [
+        {
+          "lots_source": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "9",
+            "11",
+            "15",
+            "16",
+            "18",
+            "19"
+          ],
+          "lots": [
+            "11b",
+            "15",
+            "19",
+            "1a",
+            "1b",
+            "1c",
+            "1d",
+            "1e",
+            "1f",
+            "3",
+            "6"
+          ],
+          "effect": "info",
+          "when": {
+            "start_date": "2026-12-12",
+            "end_date": "2027-01-26"
+          },
+          "details": "Any vehicle, with or without permit, may park in these lot families. Faculty/Staff lots and meters enforced as usual. Athletics (basketball) restrictions STILL apply. Lot numbers are families (e.g. '4' = 4a,4b,...); only exact matches mapped here.",
+          "price": null,
+          "source_url": "https://transportation.umd.edu/winter-parking-and-shuttle-update",
+          "lot_mapping_notes": [
+            "1: derived/ambiguous: DOTS says 'Lot 1'; data only has sub-lots 1a-1f. Which sub-lots DOTS means is not stated",
+            "2: UNMATCHED",
+            "4: UNMATCHED",
+            "6: exact",
+            "9: UNMATCHED",
+            "11: derived/ambiguous: DOTS says 'Lot 11' (resident/overnight); only 11b exists in data",
+            "16: UNMATCHED",
+            "18: UNMATCHED"
+          ]
+        }
+      ]
+    },
+    {
+      "event_type": "commencement",
+      "venue": null,
+      "rules": [],
+      "note": "No current DOTS/UMD page with commencement parking rules found (DOTS site search returned nothing on 2026-12-28)."
+    },
+    {
+      "event_type": "maryland_day",
+      "venue": null,
+      "rules": [],
+      "note": "No current published parking rules found."
+    },
+    {
+      "event_type": "move_in_move_out",
+      "venue": null,
+      "rules": [],
+      "note": "No current published parking rules found."
+    }
+  ],
+  "unmatched_lot_codes": [
+    {
+      "code": "ULG",
+      "note": "Union Lane Garage: exists in garages.json (bldg 179) but has NO record in parking_lots.json"
+    },
+    {
+      "code": "Union Lane Garage",
+      "note": "same as ULG"
+    },
+    {
+      "code": "Alumni Dr",
+      "note": "street (Alumni Drive) closed for football operations; not a lot"
+    },
+    {
+      "code": "SPH meters",
+      "note": "School of Public Health meters / 'SPH Visitor'; no matching lot code"
+    },
+    {
+      "code": "11b RV & Bus",
+      "note": "area of 11b named in road-closure text; no separate code (RV/bus parking no longer offered on football days)"
+    },
+    {
+      "code": "2",
+      "note": "lot family number (e.g. '4' covers 4a,4b,...); no exact code"
+    },
+    {
+      "code": "4",
+      "note": "lot family number (e.g. '4' covers 4a,4b,...); no exact code"
+    },
+    {
+      "code": "9",
+      "note": "lot family number (e.g. '4' covers 4a,4b,...); no exact code"
+    },
+    {
+      "code": "16",
+      "note": "lot family number (e.g. '4' covers 4a,4b,...); no exact code"
+    },
+    {
+      "code": "18",
+      "note": "lot family number (e.g. '4' covers 4a,4b,...); no exact code"
+    }
+  ],
+  "ambiguous_lot_codes": [
+    {
+      "code": "RDG",
+      "mapped_to": [
+        "Regents Drive Garage",
+        "B",
+        "RR"
+      ],
+      "note": "derived: 'Regents Drive Garage' record plus lots B and RR listed inside it in garages.json"
+    },
+    {
+      "code": "XVL",
+      "mapped_to": [
+        "XFINITY Center Visitor Lot",
+        "Xfinity Center Visitor Lot"
+      ],
+      "note": "name match; parking_lots.json has two duplicate records with different capitalisation"
+    },
+    {
+      "code": "Mowatt Lane Garage",
+      "mapped_to": [
+        "19",
+        "U2"
+      ],
+      "note": "derived: garages.json lots_inside for Mowatt Lane Garage"
+    },
+    {
+      "code": "PH",
+      "mapped_to": [
+        "PH1",
+        "PH2"
+      ],
+      "note": "ambiguous: map/road-closure text says 'PH'; relocation text says PH1. Both candidates listed"
+    },
+    {
+      "code": "1",
+      "mapped_to": [
+        "1a",
+        "1b",
+        "1c",
+        "1d",
+        "1e",
+        "1f"
+      ],
+      "note": "derived/ambiguous: DOTS says 'Lot 1'; data only has sub-lots 1a-1f. Which sub-lots DOTS means is not stated"
+    },
+    {
+      "code": "11",
+      "mapped_to": [
+        "11b"
+      ],
+      "note": "derived/ambiguous: DOTS says 'Lot 11' (resident/overnight); only 11b exists in data"
+    },
+    {
+      "code": "JJ",
+      "mapped_to": [
+        "JJ1",
+        "JJ2",
+        "JJ3"
+      ],
+      "note": "derived/ambiguous: DOTS says 'JJ'; data has JJ1-JJ3"
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "policy": {
+    "rate": "$0.20 per kWh",
+    "idle_fee": "$0.40/min after a 15-min grace period (campus registrants)",
+    "parking": "EV-only spaces; need a campus permit or pay the hourly visitor rate.",
+    "source": "transportation.umd.edu/sustainable-transportation/electric-vehicle-charging"
+  },
+  "sites_dots_map": [
+    {
+      "site": "Regents Drive Garage",
+      "where": "Entrance Level - Lot B, Northeast Corner",
+      "level2_spaces": 20,
+      "bldg_num": "202",
+      "lat": 38.989798,
+      "lon": -76.941175,
+      "source": "DOTS EV Charging Station Map, updated 10/24 (transportation.umd.edu/sites/default/files/2026-08/ChargingStationMap.pdf)",
+      "charger_points": [
+        [
+          38.989798,
+          -76.941175
+        ]
+      ],
+      "coord_method": "official EV charger point(s) (Transportation/ElectricVehicleCharging, 1 point(s))",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.989798,-76.941175",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.989798,-76.941175",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.989798,-76.941175&q=Regents%20Drive%20Garage%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.989798,-76.941175&dirflg=d"
+    },
+    {
+      "site": "Union Lane Garage",
+      "where": "East side top level",
+      "level2_spaces": 10,
+      "bldg_num": "179",
+      "lat": 38.988201,
+      "lon": -76.945509,
+      "source": "DOTS EV Charging Station Map, updated 10/24 (transportation.umd.edu/sites/default/files/2026-08/ChargingStationMap.pdf)",
+      "charger_points": [
+        [
+          38.988153,
+          -76.945508
+        ],
+        [
+          38.988254,
+          -76.945508
+        ],
+        [
+          38.988195,
+          -76.94551
+        ]
+      ],
+      "coord_method": "official EV charger point(s) (Transportation/ElectricVehicleCharging, 3 point(s))",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.988201,-76.945509",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.988201,-76.945509",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.988201,-76.945509&q=Union%20Lane%20Garage%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.988201,-76.945509&dirflg=d"
+    },
+    {
+      "site": "Stadium Drive Garage",
+      "where": "North side near atrium",
+      "level2_spaces": 6,
+      "bldg_num": "218",
+      "lat": 38.991376,
+      "lon": -76.948767,
+      "source": "DOTS EV Charging Station Map, updated 10/24 (transportation.umd.edu/sites/default/files/2026-08/ChargingStationMap.pdf)",
+      "charger_points": [
+        [
+          38.991376,
+          -76.948767
+        ]
+      ],
+      "coord_method": "official EV charger point(s) (Transportation/ElectricVehicleCharging, 1 point(s))",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.991376,-76.948767",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.991376,-76.948767",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.991376,-76.948767&q=Stadium%20Drive%20Garage%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.991376,-76.948767&dirflg=d"
+    },
+    {
+      "site": "Mowatt Visitor Lot",
+      "where": null,
+      "level2_spaces": 6,
+      "bldg_num": null,
+      "lat": 38.982205,
+      "lon": -76.946038,
+      "source": "DOTS EV Charging Station Map, updated 10/24 (transportation.umd.edu/sites/default/files/2026-08/ChargingStationMap.pdf)",
+      "charger_points": [
+        [
+          38.982203,
+          -76.946084
+        ],
+        [
+          38.982207,
+          -76.945991
+        ]
+      ],
+      "coord_method": "official EV charger point(s) (Transportation/ElectricVehicleCharging, 2 point(s))",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.982205,-76.946038",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.982205,-76.946038",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.982205,-76.946038&q=Mowatt%20Visitor%20Lot%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.982205,-76.946038&dirflg=d"
+    },
+    {
+      "site": "Turner Hall",
+      "where": "Visitor Center",
+      "level2_spaces": 4,
+      "bldg_num": "079",
+      "lat": 38.986267,
+      "lon": -76.937472,
+      "source": "DOTS EV Charging Station Map, updated 10/24 (transportation.umd.edu/sites/default/files/2026-08/ChargingStationMap.pdf)",
+      "charger_points": [
+        [
+          38.986267,
+          -76.937472
+        ]
+      ],
+      "coord_method": "official EV charger point(s) (Transportation/ElectricVehicleCharging, 1 point(s))",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.986267,-76.937472",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.986267,-76.937472",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.986267,-76.937472&q=Turner%20Hall%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.986267,-76.937472&dirflg=d"
+    },
+    {
+      "site": "Terrapin Trail Garage",
+      "where": "Southwest Corner",
+      "level2_spaces": 2,
+      "bldg_num": "403",
+      "lat": 38.995029,
+      "lon": -76.943343,
+      "source": "DOTS EV Charging Station Map, updated 10/24 (transportation.umd.edu/sites/default/files/2026-08/ChargingStationMap.pdf)",
+      "charger_points": [],
+      "coord_method": "official building pin of the garage; the exact charger position is not published",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.995029,-76.943343",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.995029,-76.943343",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.995029,-76.943343&q=Terrapin%20Trail%20Garage%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.995029,-76.943343&dirflg=d"
+    },
+    {
+      "site": "Chesapeake (Lot NN)",
+      "where": null,
+      "level2_spaces": 2,
+      "bldg_num": "338",
+      "lat": 38.998434,
+      "lon": -76.942566,
+      "source": "DOTS EV Charging Station Map, updated 10/24 (transportation.umd.edu/sites/default/files/2026-08/ChargingStationMap.pdf)",
+      "charger_points": [
+        [
+          38.998434,
+          -76.942566
+        ]
+      ],
+      "coord_method": "official EV charger point(s) (Transportation/ElectricVehicleCharging, 1 point(s))",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.998434,-76.942566",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.998434,-76.942566",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.998434,-76.942566&q=Chesapeake%20%28Lot%20NN%29%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.998434,-76.942566&dirflg=d"
+    },
+    {
+      "site": "American Center for Physics",
+      "where": "Listed under 'Other locations with UMD charging stations' (off the main map)",
+      "level2_spaces": 4,
+      "bldg_num": null,
+      "lat": null,
+      "lon": null,
+      "source": "DOTS EV Charging Station Map, updated 10/24 (transportation.umd.edu/sites/default/files/2026-08/ChargingStationMap.pdf)",
+      "charger_points": [],
+      "coord_method": "none: no official geometry published",
+      "google_maps_url": null,
+      "google_directions_url": null,
+      "apple_maps_url": null,
+      "apple_directions_url": null
+    }
+  ],
+  "gis_points": [
+    {
+      "location": "Union Lane Garage",
+      "charging_ports": 2,
+      "lat": 38.988153,
+      "lon": -76.945508,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.988153,-76.945508",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.988153,-76.945508",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.988153,-76.945508&q=Union%20Lane%20Garage%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.988153,-76.945508&dirflg=d"
+    },
+    {
+      "location": "Lot EE",
+      "charging_ports": null,
+      "lat": 38.98937,
+      "lon": -76.937332,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.989370,-76.937332",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.989370,-76.937332",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.989370,-76.937332&q=Lot%20EE%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.989370,-76.937332&dirflg=d"
+    },
+    {
+      "location": "Lot NN",
+      "charging_ports": 1,
+      "lat": 38.998435,
+      "lon": -76.942566,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.998435,-76.942566",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.998435,-76.942566",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.998435,-76.942566&q=Lot%20NN%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.998435,-76.942566&dirflg=d"
+    },
+    {
+      "location": "Stadium Drive Garage",
+      "charging_ports": 2,
+      "lat": 38.991376,
+      "lon": -76.948767,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.991376,-76.948767",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.991376,-76.948767",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.991376,-76.948767&q=Stadium%20Drive%20Garage%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.991376,-76.948767&dirflg=d"
+    },
+    {
+      "location": "Lot MV",
+      "charging_ports": 2,
+      "lat": 38.982203,
+      "lon": -76.946084,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.982203,-76.946084",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.982203,-76.946084",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.982203,-76.946084&q=Lot%20MV%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.982203,-76.946084&dirflg=d"
+    },
+    {
+      "location": "Turner Hall",
+      "charging_ports": 1,
+      "lat": 38.986267,
+      "lon": -76.937472,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.986267,-76.937472",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.986267,-76.937472",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.986267,-76.937472&q=Turner%20Hall%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.986267,-76.937472&dirflg=d"
+    },
+    {
+      "location": "Regents Drive Garage",
+      "charging_ports": null,
+      "lat": 38.989798,
+      "lon": -76.941175,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.989798,-76.941175",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.989798,-76.941175",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.989798,-76.941175&q=Regents%20Drive%20Garage%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.989798,-76.941175&dirflg=d"
+    },
+    {
+      "location": "Union Lane Garage",
+      "charging_ports": 2,
+      "lat": 38.988254,
+      "lon": -76.945508,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.988254,-76.945508",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.988254,-76.945508",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.988254,-76.945508&q=Union%20Lane%20Garage%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.988254,-76.945508&dirflg=d"
+    },
+    {
+      "location": "Union Lane Garage",
+      "charging_ports": 2,
+      "lat": 38.988195,
+      "lon": -76.94551,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.988195,-76.945510",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.988195,-76.945510",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.988195,-76.945510&q=Union%20Lane%20Garage%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.988195,-76.945510&dirflg=d"
+    },
+    {
+      "location": "Lot MV",
+      "charging_ports": 2,
+      "lat": 38.982207,
+      "lon": -76.945991,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.982207,-76.945991",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.982207,-76.945991",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.982207,-76.945991&q=Lot%20MV%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.982207,-76.945991&dirflg=d"
+    },
+    {
+      "location": "Patapasco Building ",
+      "charging_ports": 1,
+      "lat": 38.976527,
+      "lon": -76.924909,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.976527,-76.924909",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.976527,-76.924909",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.976527,-76.924909&q=Patapasco%20Building%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.976527,-76.924909&dirflg=d"
+    },
+    {
+      "location": "Patapasco Building ",
+      "charging_ports": 1,
+      "lat": 38.976509,
+      "lon": -76.924835,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.976509,-76.924835",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.976509,-76.924835",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.976509,-76.924835&q=Patapasco%20Building%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.976509,-76.924835&dirflg=d"
+    },
+    {
+      "location": "Service Building Alley",
+      "charging_ports": 2,
+      "lat": 38.986196,
+      "lon": -76.935682,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.986196,-76.935682",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.986196,-76.935682",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.986196,-76.935682&q=Service%20Building%20Alley%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.986196,-76.935682&dirflg=d"
+    },
+    {
+      "location": "Lot X1",
+      "charging_ports": 1,
+      "lat": 38.997139,
+      "lon": -76.921798,
+      "source": "UMD campus map GIS: https://services9.arcgis.com/1rOwFRpAwrxe0rBl/arcgis/rest/services/Transportation/FeatureServer/10 (ElectricVehicleCharging)",
+      "coord_method": "official EV charger point",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=38.997139,-76.921798",
+      "google_directions_url": "https://www.google.com/maps/dir/?api=1&destination=38.997139,-76.921798",
+      "apple_maps_url": "https://maps.apple.com/?ll=38.997139,-76.921798&q=Lot%20X1%20EV%20charging",
+      "apple_directions_url": "https://maps.apple.com/?daddr=38.997139,-76.921798&dirflg=d"
+    }
+  ],
+  "notes": [
+    "The DOTS EV page says 50 Level 2 stations; the DOTS EV map (updated 10/24) says 54 and its site counts add up to 54.",
+    "The GIS layer has only 14 points and includes sites not on the EV map (Lot EE, Lot X1, Patapsco Building, Service Building Alley).",
+    "The 2026 campus parking map also draws EV icons at places not on the EV map. Verify before showing these as charging sites."
+  ]
+}
