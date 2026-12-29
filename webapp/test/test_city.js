@@ -1,5 +1,5 @@
 // Checks when the city garage and meters may be picked.   Run: node webapp/test/test_city.js
-const assert = require("assert"), D = require("../data.js"), E = require("../engine.js").create(D);
+const assert = require("assert"), D = require("../data.js"), ENGINE = require("../engine.js"), E = ENGINE.create(D);
 const places = () => D.off.map(off => ({ off, dist: 100 })), T = (d, h, m = 0) => Date.UTC(2027, 1, d, h, m); // February 2027
 const at = (t, stay, found = {}) => {
   const p = places(), r = E.addCity({ free: null, paid: null, ...found }, p, t, stay), of = kind => p.find(r => r.off.city === kind).city;
@@ -18,4 +18,18 @@ r = at(T(14, 12), 120); assert(r.garage.next === T(16, 8), "Sunday then a holida
 r = at(Date.UTC(2026, 11, 31, 10), 60); assert(r.paid && !r.free, "a half-day closing still counts as paid");
 const near = { dist: 50 }, far = { dist: 500 };
 assert(at(T(2, 14), 120, { paid: near }).paid === near && at(T(2, 14), 120, { paid: far }).paid.off, "only the closer one wins");
+
+// Paid picks must be worth it
+const w = (free, big, paid, capped) => E.worthIt({ free, big, paid, capped }), F = { dist: 100 }, B = { dist: 400 }, P = { dist: 1100 }, C = { dist: 90 }, G = { dist: 700 };
+let x = w(F, B, P, P); assert(!x.paid && !x.capped && x.backup === B, "a far paid pick gives way to a bigger free lot");
+x = w(F, F, P, null); assert(!x.paid && !x.backup, "no second card when the closest free lot is already big");
+x = w(F, F, C, null); assert(!x.paid, "nobody pays for the same walk");
+x = w(G, G, B, P); assert(x.paid === B && !x.capped && !x.backup, "a paid spot that saves 4 minutes stays");
+x = w(null, null, P, P); assert(x.paid === P && x.capped === P, "with nothing free, paid always stays");
+const holiday = Date.UTC(2026, 11, 29, 14, 41); // every campus lot is free; the city garage used to be the paid pick everywhere
+for (const p of D.places) {
+  const off = D.off.map(o => ({ off: o, dist: ENGINE.distance(p.lat, p.lon, o.lat, o.lon) }));
+  const r = E.worthIt(E.addCity(E.nearest(p.lat, p.lon, holiday, { role: "visitor" }, 60), off, holiday, 60));
+  assert(r.free && !(r.paid && r.paid.dist > r.free.dist - 146), p.n);
+}
 console.log("city parking checks passed");

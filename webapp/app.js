@@ -134,7 +134,7 @@ function compute() {
   const t = at();
   if (S.mode === "car") {
     const off = byDist(DATA.off).map(r => ({ off: r.x, dist: r.dist }));
-    const find = stay => E.addCity(E.nearest(S.dest.lat, S.dest.lon, t, user(), stay, onFoot), off, t, stay);
+    const find = stay => E.worthIt(E.addCity(E.nearest(S.dest.lat, S.dest.lon, t, user(), stay, onFoot), off, t, stay));
     R = find(S.setup.stay);
     // Nothing lasts the whole stay: still name the closest spot usable now, and say when to leave.
     if (!R.free && !R.paid) R = { ...find(30), short: true };
@@ -204,9 +204,10 @@ function drawList() {
       if (R.short) html += `<p class="note game">Nothing here lasts ${hours(S.setup.stay)}. These work for part of your stay.</p>`;
       html += mine.slice(0, 2).includes(R.free) ? "" // already shown under "Your lot"
         : R.free ? pickCard(R.free, "best", R.free.st?.why === "permit" ? "Closest with your permit" : "Closest free") : `<p class="note">No free parking for a stay this long.</p>`;
+      if (R.backup && !mine.slice(0, 2).includes(R.backup)) html += pickCard(R.backup, "best", "Closest free with more spaces");
       html += R.paid ? pickCard(R.paid, "best pay", R.capped === R.paid ? "Closest paid, $20 a day at most" : "Closest paid") : R.free ? "" : `<p class="note">No paid parking is open either. Try another time.</p>`;
       if (R.capped && R.capped !== R.paid) html += lotCard(R.capped, "best pay", "Closest with a $20 daily limit");
-      const all = rows.concat(R.off).filter(r => ![R.free, R.paid, R.capped].includes(r) && !mine.slice(0, 2).includes(r)).sort((a, b) => a.dist - b.dist);
+      const all = rows.concat(R.off).filter(r => ![R.free, R.backup, R.paid, R.capped].includes(r) && !mine.slice(0, 2).includes(r)).sort((a, b) => a.dist - b.dist);
       html += notes.day + head("More parking nearby") + all.slice(0, S.limit).map(r => r.off ? offCard(r) : lotCard(r)).join("") + more(all.length);
     } else html += notes.day + rows.slice(0, S.limit).map(r => lotCard(r)).join("") + more(rows.length);
     if (!rows.length) html += `<p class="note">No lots match. Choose All, or try another time.</p>`;

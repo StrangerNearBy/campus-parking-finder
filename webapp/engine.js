@@ -160,16 +160,16 @@ var ENGINE = (function () {
     function nearest(lat, lon, t, u, minStay = 30, meters = (a, b) => distance(lat, lon, a, b)) {
       const rows = D.lots.map(l => ({ lot: l, dist: Math.min(...l.pts.map(p => meters(p[0], p[1]))) }))
         .sort((a, b) => a.dist - b.dist);
-      let free = null, paid = null, capped = null; // capped = pay station or garage with the $20 daily maximum
+      let free = null, big = null, paid = null, capped = null; // capped = pay station or garage with the $20 daily maximum
       for (const r of rows) {
         const st = r.st = canPark(r.lot, t, u);
         const lasts = end => end === null || end - t >= minStay * MIN;
         const longEnough = lasts(st.leaveBy);
         if (!st.allowed || !r.lot.ok || r.lot.noPick || r.lot.offMap || ((r.lot.gated || (r.lot.adaUnclear && !u.ada_placard)) && !holds(r.lot, u, t)) || !longEnough) continue;
         if (st.pay || !lasts(st.until)) { paid = paid || r; // free now but paid before the stay ends counts as paid
-          if (CAPPED.includes(r.lot.kind)) capped = capped || r; } else free = free || r;
+          if (CAPPED.includes(r.lot.kind)) capped = capped || r; } else { free = free || r; if (isBig(r)) big = big || r; }
       }
-      return { rows, free, paid, capped };
+      return { rows, free, big, paid, capped };
     }
     // City of College Park garage and meters: $2 an hour, Monday to Saturday, 8 AM to 10 PM, free on Sundays and city holidays.
     // pick: only for a stay inside those hours, because the city publishes no overnight rules, and never a meter
@@ -187,8 +187,20 @@ var ENGINE = (function () {
     function addCity(found, places, t, stay) {
       for (const r of places) if (r.off.city) {
         r.city = city(r.off, t, stay);
+        if (r.city.pick === "free" && isBig(r) && (!found.big || r.dist < found.big.dist)) found.big = r;
         const k = r.city.pick; if (k && (!found[k] || r.dist < found[k].dist)) found[k] = r;
       }
+      return found;
+    }
+    // big: a garage, or a lot with at least 50 spaces, so there is a fair chance of finding one open
+    const isBig = r => r.off ? r.off.spaces >= 50 : r.lot.spaces >= 50 || r.lot.kind.startsWith("garage");
+    // Nobody pays for the same walk. Keep a paid pick only if it saves at least 2 minutes (146 m) over the closest free one.
+    // If that free lot is small, name a bigger free one too.
+    function worthIt(found) {
+      const { free, big } = found, no = r => free && r && r.dist > free.dist - 146;
+      if (no(found.capped)) found.capped = null;
+      if (no(found.paid)) found.paid = null;
+      found.backup = free && !found.paid && big !== free ? big : null;
       return found;
     }
     // The day from midnight to midnight as [start minute, end minute, status] blocks.
@@ -207,7 +219,7 @@ var ENGINE = (function () {
       for (let m = 0; m < minutes; m += 15) if (status(l, t + m * MIN, u).pay) days[dayStart(t + m * MIN)] = (days[dayStart(t + m * MIN)] || 0) + 1;
       return Object.values(days).reduce((sum, n) => sum + (capped ? Math.min(20, n) : n), 0);
     }
-    return { canPark, nearest, addCity, holds, context, dayBlocks, cost };
+    return { canPark, nearest, addCity, worthIt, holds, context, dayBlocks, cost };
   }
   return { create, distance, nowInCollegePark, norm, DAYS, DAY, MIN };
 })();
