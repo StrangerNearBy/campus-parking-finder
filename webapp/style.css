@@ -163,13 +163,14 @@ button,.card,.btn-round,.go a{transition:background var(--fast),color var(--fast
 .mk .me::after{content:"";position:absolute;left:50%;top:calc(100% + 4px);width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--you);border:3px solid #fff;box-shadow:0 0 3px rgb(0 0 0/.5);box-sizing:border-box}
 
 #scrim{position:fixed;inset:0;background:rgb(0 0 0/.42);z-index:1000;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
-#sheet{position:fixed;inset:auto 0 0;z-index:1001;max-height:calc(100dvh - 56px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:20px 20px 0 0;max-width:640px;margin:auto;padding:4px var(--pad) calc(28px + env(safe-area-inset-bottom));animation:up .3s var(--ease)}
+#sheet{position:fixed;inset:auto 0 var(--keyboard,0);z-index:1001;max-height:calc(var(--seen,100dvh) - 56px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:20px 20px 0 0;max-width:640px;margin:auto;padding:4px var(--pad) calc(28px + env(safe-area-inset-bottom));animation:up .3s var(--ease)}
 #sheet:focus{outline:0}
 #sheet.closing{animation:down .2s ease-in forwards}
 @keyframes up{from{transform:translateY(100%)}}
 @keyframes down{to{transform:translateY(100%)}}
 @keyframes drop{from{transform:translateY(-8px);opacity:0}}
 .open-sheet #scrim{opacity:1;visibility:visible}
+@media (max-width:899.98px){.open-sheet{overflow:hidden}} /* the page behind stays still */
 .bar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:4px;position:sticky;top:-4px;margin:0 -16px;padding:4px 16px 8px 4px;background:var(--bg);border-bottom:1px solid transparent;transition:border-color var(--fast);z-index:2}
 .bar.on{border-color:var(--line)}
 .bar::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--edge);grid-column:1/-1;margin:4px auto;transform:translateX(6px)}

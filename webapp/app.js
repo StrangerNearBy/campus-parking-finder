@@ -713,12 +713,13 @@ $("sheet").addEventListener("click", e => {
 // A double tap on a card would otherwise press whatever appears under the finger, such as "I parked here".
 $("sheet").addEventListener("click", e => { if (e.detail && Date.now() - openedAt < 800 && !e.target.closest("#back")) { e.preventDefault(); e.stopPropagation(); } }, true);
 // Drag the sheet down to close it: from anywhere if it was not scrolled since it opened. After scrolling, only from the top bar
-// once the page rests at the top, so a swipe meant to scroll back up never closes it. A form closes only from the bar, so typed text is not lost.
+// once the page rests at the top, so a swipe meant to scroll back up never closes it. A form that is filled in closes only from the bar, so typed text is not lost.
+const typed = () => { const f = $("sheet").querySelector("form"); return !!f && [...new FormData(f).values()].some(Boolean); };
 let drag = null; // null: no touch, or a touch that is scrolling
 $("sheet").addEventListener("scroll", e => { if (e.target.scrollTop > 0) scrolledAt = Date.now(); }, { passive: true });
 $("sheet").addEventListener("touchstart", e => {
   const t = e.touches[0], bar = !!e.target.closest(".bar"); if (drag?.on) settle();
-  const canClose = $("sheet").scrollTop <= 0 && (bar ? Date.now() - scrolledAt > 500 : !scrolledAt && !$("sheet").querySelector("form"));
+  const canClose = $("sheet").scrollTop <= 0 && (bar ? Date.now() - scrolledAt > 500 : !scrolledAt && !typed());
   drag = !canClose || wide.matches || e.touches.length > 1 || $("sheet").classList.contains("closing") ? null : { x: t.clientX, y: t.clientY, on: false, dy: 0, speed: 0, at: e.timeStamp };
 }, { passive: true });
 $("sheet").addEventListener("touchmove", e => {
@@ -740,6 +741,12 @@ $("sheet").addEventListener("touchend", e => {
   const flick = d.dy > 30 && d.speed > .35 && e.timeStamp - d.at < 60;
   if (d.dy > 110 || flick) closeSheet(); else settle();
 });
+// Phones lay the keyboard over the page without resizing it, so the form is moved and shortened to stay above it.
+window.visualViewport?.addEventListener("resize", fitKeyboard); window.visualViewport?.addEventListener("scroll", fitKeyboard);
+function fitKeyboard() {
+  const v = visualViewport, covered = Math.round(innerHeight - v.height - v.offsetTop), open = v.scale === 1 && innerHeight - v.height > 100, s = $("sheet").style;
+  if (open) { s.setProperty("--keyboard", Math.max(0, covered) + "px"); s.setProperty("--seen", v.height + "px"); } else { s.removeProperty("--keyboard"); s.removeProperty("--seen"); }
+}
 $("sheet").addEventListener("touchcancel", () => { if (drag?.on) settle(); drag = null; });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
 $("sheet").addEventListener("submit", e => { e.preventDefault(); sendForm(e.target); });
