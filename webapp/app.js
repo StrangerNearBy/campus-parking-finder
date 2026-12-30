@@ -506,7 +506,8 @@ function shareLink() {
   const q = [];
   if (S.dest.c) q.push("to=" + S.dest.lat + "," + S.dest.lon); // named places only: never the sender's own location or a dropped pin
   if (S.time !== null) q.push("time=" + new Date(S.time).toISOString().slice(0, 16));
-  return location.href.split("#")[0] + location.hash + (q.length ? "?" + q.join("&") : "");
+  const page = new URL(Math.random() < .5 ? "r/" : "./", location.href.split("#")[0]); // r/ is the same app with the other preview picture
+  return page.href + location.hash + (q.length ? "?" + q.join("&") : "");
 }
 function openShared() {
   const [page, query] = location.hash.split("?"); if (!query) return;
