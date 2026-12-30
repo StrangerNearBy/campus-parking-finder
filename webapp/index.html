@@ -59,6 +59,13 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
       </div>
       <button type="button" id="notice-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
+    <script>
+    // Shorter from the second visit. Done here, before the first paint, so the page does not jump.
+    try { if (localStorage.getItem("terppark.visits") > 0) {
+      document.querySelector("#notice p").textContent = "Always follow posted signs and official UMD parking regulations.";
+      document.querySelector("#notice a").textContent = "Disclaimer";
+    } } catch {}
+    </script>
 
     <header>
       <a class="brand" href="#"><img class="mark" src="icon-96.png" alt="" width="32" height="32">TerpPark</a><span class="beta">Beta</span>
