@@ -477,6 +477,11 @@ function installSheet() {
   return `<h1>Add to Home Screen</h1><div class="box"><p>Open TerpPark from your Home Screen, like any other app.</p><p>If you opened it from a link inside another app, open terppark.com in your browser first.</p></div>
   ${/Android/.test(navigator.userAgent) ? android + iphone : iphone + android}`;
 }
+function disclaimerSheet() {
+  return `<h1>Disclaimer</h1><div class="box"><p>This platform is an independent, student-developed initiative and is not affiliated with or endorsed by the University of Maryland or its Department of Transportation Services (DOTS).</p>
+  <p>While we strive to provide accurate and up-to-date parking information, regulations and restrictions may change without notice. Users are responsible for verifying parking eligibility and complying with official parking regulations.</p>
+  <p>The platform and its developers assume no responsibility for parking citations, fines, towing, losses, or damages resulting from reliance on the information provided.</p></div>`;
+}
 function aboutSheet() {
   const box = (h, ...ps) => `<h2>${h}</h2><div class="box">${ps.filter(Boolean).map(p => `<p>${p}</p>`).join("")}</div>`;
   const operators = {}; // some operators list several lots on one page
@@ -575,6 +580,7 @@ function route() {
   let html = "", item;
   if (kind === "rules") html = rulesSheet();
   else if (kind === "about") html = aboutSheet();
+  else if (kind === "disclaimer") html = disclaimerSheet();
   else if (kind === "install") html = installSheet();
   else if (kind === "feedback") html = feedbackSheet();
   else if (kind === "report") html = reportSheet(reportName(rest));
