@@ -22,8 +22,8 @@ a{color:inherit}
 
 #home{padding:calc(12px + env(safe-area-inset-top)) var(--pad) calc(24px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
 header{display:flex;align-items:center;gap:8px;min-height:48px;margin-bottom:8px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:-.02em;text-decoration:none;min-height:44px}
-.mark{display:block;width:28px;height:28px}
+.brand{display:flex;align-items:center;gap:6px;font-weight:600;font-size:17px;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.mark{display:block;width:32px;height:32px;margin-left:-1px}
 .beta{color:#111;background:var(--gold);font-weight:500;font-size:12px;padding:1px 8px;border-radius:var(--r-s)}
 .btn-round{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px;text-decoration:none}
 #theme{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:99px;color:var(--mute)}
