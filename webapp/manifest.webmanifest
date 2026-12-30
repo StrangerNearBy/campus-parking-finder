@@ -1,2 +1,2 @@
 {"name":"TerpPark","short_name":"TerpPark","description":"Closest parking you can use right now at UMD","start_url":"./","display":"standalone","background_color":"#F4F4F2","theme_color":"#E21833",
-"icons":[{"src":"icon-96.png","sizes":"96x96","type":"image/png"},{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+"icons":[{"src":"icon-96.png","sizes":"96x96","type":"image/png"},{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
