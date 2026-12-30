@@ -37,7 +37,9 @@ header{display:flex;align-items:center;gap:8px;min-height:48px;margin-bottom:8px
 .notice{display:flex;align-items:center;gap:4px;background:var(--tip);border:1px solid var(--tip-line);border-radius:var(--r-l);padding:0 0 0 15px;margin:0 0 12px;font-size:13px;color:var(--tip-ink)}
 #notice{position:relative;padding:12px 15px}#notice button{position:absolute;top:0;right:0}
 #notice strong{display:block;padding-right:32px;font-size:15px;font-weight:600;line-height:20px}#notice p{margin-top:4px;line-height:19px;text-wrap:pretty}
-#notice a{display:inline-block;position:relative;margin-top:8px;font-weight:500;line-height:20px;text-underline-offset:3px}#notice a::after{content:"";position:absolute;inset:-12px -16px}
+#notice a{display:inline-block;position:relative;margin-top:8px;font-weight:500;line-height:20px;text-underline-offset:3px}#notice a::after{content:"";position:absolute;inset:-12px -16px}#notice .install{margin-left:32px}
+@media (display-mode:standalone){#notice .install{display:none}} /* already on the Home Screen */
+.steps ol{margin:0;padding-left:20px}.steps li{padding-left:4px}.steps li+li{margin-top:8px}.steps li::marker{color:var(--mute)}
 .notice p{flex:1}.notice button{width:44px;height:44px;display:grid;place-items:center}.notice .i{width:17px;height:17px}
 
 .search{position:relative;margin:0 0 12px}

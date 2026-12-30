@@ -465,6 +465,18 @@ function rulesSheet() {
 }
 
 const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+// Steps from Apple's iPhone User Guide and Google Chrome Help, read on 2026-12-29.
+function installSheet() {
+  const steps = (h, src, ...li) => `<h2>${h}</h2><div class="box steps"><ol>${li.map(x => `<li>${x}</li>`).join("")}</ol></div><p class="fine">Source: ${link(...src)}</p>`;
+  const iphone = steps("iPhone, in Safari", ["https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios", "Apple"],
+      "Open terppark.com in Safari.", "Tap Share. If you do not see it, tap the menu button in the address bar first.", "Scroll down and tap Add to Home Screen.", "Turn on Open as Web App, then tap Add.") +
+    steps("iPhone, in Chrome", ["https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DiOS", "Google"],
+      "Open terppark.com in Chrome.", "Tap Share, to the right of the address bar.", "Tap Add to Home Screen, then Add.");
+  const android = steps("Android, in Chrome", ["https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid", "Google"],
+      "Open terppark.com in Chrome.", "Tap More, to the right of the address bar.", "Tap Install and create shortcut, then Install.", "Follow the steps on the screen.");
+  return `<h1>Add to Home Screen</h1><div class="box"><p>Open TerpPark from your Home Screen, like any other app.</p><p>If you opened it from a link inside another app, open terppark.com in your browser first.</p></div>
+  ${/Android/.test(navigator.userAgent) ? android + iphone : iphone + android}`;
+}
 function aboutSheet() {
   const box = (h, ...ps) => `<h2>${h}</h2><div class="box">${ps.filter(Boolean).map(p => `<p>${p}</p>`).join("")}</div>`;
   const operators = {}; // some operators list several lots on one page
@@ -555,6 +567,7 @@ function route() {
   let html = "", item;
   if (kind === "rules") html = rulesSheet();
   else if (kind === "about") html = aboutSheet();
+  else if (kind === "install") html = installSheet();
   else if (kind === "report") html = reportSheet(reportName(rest));
   else if (kind === "lot" && (item = LOTS[id])) html = lotSheet(item);
   else if (kind === "off" && (item = DATA.off.find(o => o.id === id))) html = offSheet(item);
@@ -743,7 +756,7 @@ setTheme(root.dataset.theme);
 try { localStorage.removeItem("terppark.car"); } catch {} // older saves could come from an accidental double tap
 try { localStorage.removeItem("terppark.notice"); } catch {} // it used to stay closed
 // From the second visit, after the notice is closed and until this is closed too: how to keep the app on the home screen. Not when it already runs from there.
-{ const visits = (store.get("visits") || 0) + 1, phone = /iPhone|iPad/.test(navigator.userAgent) ? "Tap Share, then Add to Home Screen, to open TerpPark like an app." : /Android/.test(navigator.userAgent) ? "Open the browser menu, then Add to Home screen, to open TerpPark like an app." : "";
+{ const visits = (store.get("visits") || 0) + 1, phone = /iPhone|iPad/.test(navigator.userAgent) ? "Tap Share, then Add to Home Screen, to open TerpPark like an app." : /Android/.test(navigator.userAgent) ? "In Chrome, tap More, then Install and create shortcut, to open TerpPark like an app." : "";
   store.set("visits", visits); $("tip").firstElementChild.textContent = phone;
   tipDue = !!phone && visits > 1 && !store.get("tip") && !matchMedia("(display-mode:standalone)").matches && !navigator.standalone; }
 $("tip-x").addEventListener("click", () => { $("tip").hidden = true; tipDue = false; store.set("tip", 1); });
