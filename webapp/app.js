@@ -17,7 +17,7 @@ if (!Number.isFinite(S.setup.stay)) S.setup.stay = 120;
 let R = { rows: [] }, live = {}, map, layer, lastPins = "";
 
 // Where problem reports and feedback go: the /exec address of the Google Sheet script. Empty: the form opens but says it cannot send yet.
-let REPORT_URL = "";
+let REPORT_URL = "https://script.google.com/macros/s/AKfycby8cI4yTTYQKNFSkY58aAmJnyMcLb389_2cw46wVXAvyRXqVwPebGdNCC0Fzrp2Zh4/exec";
 const reportLink = page => `<a class="report" href="#report/${page.split("/").map(encodeURIComponent).join("/")}">Report a problem</a>`;
 
 /* ---------- words ---------- */
