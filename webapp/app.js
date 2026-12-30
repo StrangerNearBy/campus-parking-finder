@@ -383,6 +383,23 @@ function payText(l, price) {
   return "$4 an hour with ParkMobile. The zone number is on the sign.";
 }
 const gameText = (l, t) => { const g = E.nextGame(l, t, user()); return g && `Closes ${moment(g.s, t)} for a game: ${esc(g.name)}.`; };
+// "When can I park here?": the next 7 days for the user's permit, with days that read the same joined together.
+const dayName = d => Math.floor(d / DAY) === Math.floor(ENGINE.nowInCollegePark() / DAY) ? "Today" : DAYS[new Date(d).getUTCDay()];
+function weekRows(l, t) {
+  const from = b => b[0] === 0 && b[1] === 1440 ? "all day" : b[0] === 0 ? "until " + clock(b[1]) : b[1] === 1440 ? "from " + clock(b[0]) : clock(b[0]) + " to " + clock(b[1]);
+  const first = t - t % DAY, rows = [];
+  for (let i = 0; i < 7; i++) {
+    const d = first + i * DAY; if (iso(d) > LAST_DAY) break; // no official calendar after that
+    const blocks = E.dayBlocks(l, d, user()), parts = blocks.filter(b => b[2].allowed).map(b => `<i class="dot ${state(b[2])}"></i>${b[2].pay ? "Paid" : "Free"} ${from(b)}`);
+    const html = (parts.join("<br>") || `<i class="dot no"></i>` + ({ ada: "ADA placard only", closed: "Closed", event: "Closed for a game" }[blocks[0][2].why] || (S.setup.permit ? "Not with your permit" : "Permit only"))) + (parts.length && blocks.some(b => b[2].why === "event") ? "<small>Closes for a game</small>" : ""), last = rows.at(-1);
+    if (last && last.html === html) last.to = d; else rows.push({ d, to: d, html });
+  }
+  return rows.map(r => ({ day: r.d === r.to ? dayName(r.d) : r.to - r.d === 6 * DAY ? "Every day" : dayName(r.d) + (r.to - r.d === DAY ? " and " : " to ") + dayName(r.to), html: r.html }));
+}
+function whenHtml(l, st, t) {
+  const opens = !st.allowed && st.until !== null && st.next.allowed && st.until < t + 7 * DAY && iso(st.until) <= LAST_DAY;
+  return `<h2>When can I park here?</h2><div class="box hours when">${opens ? `<p class="opens"><span>${st.next.pay ? "Next open to you, paid" : "Next free for you"}<b>${st.until - st.until % DAY === t - t % DAY ? dayName(t) + ", " : ""}${moment(st.until, t)}</b></span><button type="button" data-at="${st.until}">Plan for then</button></p>` : ""}${weekRows(l, t).map(r => `<div><span>${r.day}</span><p>${r.html}</p></div>`).join("")}</div>`;
+}
 function lotSheet(l) {
   const t = at(), st = E.canPark(l, t, user()), d = Math.min(...l.pts.map(p => onFoot(p[0], p[1])));
   if (l.noPick) return `<h1>${title(l)}</h1>${from(d)}<div class="box"><p class="warn">UMD's visitor page does not list this garage for visitor parking. Do not park here as a visitor unless a sign says you can.</p><p>With a Lot 6 permit, see <a href="#lot/6">Lot 6</a>.</p></div>${go(l.lat, l.lon)}`;
@@ -404,6 +421,7 @@ function lotSheet(l) {
   ${go(l.lat, l.lon)}
   ${parkButton(l.id)}${fullButton(l.id, st.allowed)}
   ${price ? `<h2>Paying</h2>${costs(st, m => E.cost(l, t, m, user()), t)}<div class="box"><p>${payText(l, price)}</p>${l.zone ? `<p>ParkMobile zone ${l.zone}. Check that it matches the sign.</p>` : ""}</div>` : ""}
+  ${whenHtml(l, st, t)}
   <h2>Who can park here</h2>${override ? `<p class="note game">${{ event: "A game", closed: "A closure", holiday: "A university holiday", break: "The break" }[st.why]} replaces these hours at the time you picked.</p>` : ""}
   <div class="box hours">${hourRows(l).map(r => { const on = !override && r.ws.includes(cur); return `<div class="${on ? "on " + state(st) : ""}"><span>${dayText(r.d)}<br>${r.s % 1440 === r.e % 1440 ? "All day" : (clock(r.s) + " – " + clock(r.e)).replace(/ (?=[AP]M)/g, "&nbsp;")}</span><p>${esc(r.text)}${on ? "<small>At this time</small>" : ""}</p></div>`; }).join("")}</div>
   ${commuter ? `<p class="fine">Commuter permits do not work from 3 to 5 AM, Monday to Friday.</p>` : ""}
@@ -662,6 +680,7 @@ $("sheet").addEventListener("scroll", () => $("sheet").querySelector(".bar")?.cl
 $("sheet").addEventListener("click", e => {
   if (e.target.closest("#back")) { if (reportFrom && location.hash.startsWith("#report")) history.back(); else closeSheet(); } // from the form, back to the page it is about
   if (e.target.closest("#share")) share(e.target.closest("#share"));
+  if (e.target.closest("[data-at]")) { S.time = +e.target.closest("[data-at]").dataset.at; draw(); route(); }
   const { park, full, notfull } = e.target.closest("[data-park],[data-full],[data-notfull]")?.dataset || {}, id = park || full;
   if (notfull) { setFull(notfull, false); draw(); route(); }
   if (park) store.set("parked", { id, t: ENGINE.nowInCollegePark(), stay: S.setup.stay });

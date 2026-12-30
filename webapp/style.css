@@ -200,6 +200,10 @@ button,.card,.btn-round,.go a{transition:background var(--fast),color var(--fast
 .hours div:first-child{border:0}
 .hours span{color:var(--mute)}
 .hours .on{background:var(--now);box-shadow:inset 4px 0 var(--free)}.hours .on.no{box-shadow:inset 4px 0 var(--no)}.hours .on.pay{box-shadow:inset 4px 0 var(--pay)}
+.when .opens{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;background:var(--free-bg)}
+.when .opens span{font-size:13px;color:var(--text)}.when .opens b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.when button{flex:none;min-height:44px;padding:0 16px;border-radius:var(--r-m);background:var(--card);border:1px solid var(--edge);font-size:15px;font-weight:500}
+.when .opens+div{border-top:0}.when .dot{margin-right:8px}
 .hours small{display:block;color:var(--mute);font-size:13px}
 details.box summary{font-weight:500;color:var(--ink);cursor:pointer;min-height:24px}
 details.box p,details.box li{font-size:15px;margin-top:8px;overflow-wrap:anywhere}
