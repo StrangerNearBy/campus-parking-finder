@@ -1,4 +1,4 @@
-// TerpPark interface. Rules come from engine.js, facts from data.js. Nothing is sent anywhere, except a problem report that someone chooses to send.
+// TerpPark interface. Rules come from engine.js, facts from data.js. Nothing is sent anywhere, except a problem report or feedback that someone chooses to send.
 const { DAY, MIN, DAYS, distance, norm } = ENGINE, E = ENGINE.create(DATA), $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const store = { get(k) { try { return JSON.parse(localStorage.getItem("terppark." + k)); } catch { return null; } },
@@ -16,7 +16,7 @@ const S = { mode: "car", dest: DATA.places.find(p => placeKey(p) === lastPlace) 
 if (!Number.isFinite(S.setup.stay)) S.setup.stay = 120;
 let R = { rows: [] }, live = {}, map, layer, lastPins = "";
 
-// Where problem reports go: the /exec address of the Google Sheet script. Empty: the form opens but says it cannot send yet.
+// Where problem reports and feedback go: the /exec address of the Google Sheet script. Empty: the form opens but says it cannot send yet.
 let REPORT_URL = "";
 const reportLink = page => `<a class="report" href="#report/${page.split("/").map(encodeURIComponent).join("/")}">Report a problem</a>`;
 
@@ -240,7 +240,7 @@ function drawList() {
   } else {
     html = `<p class="note">${S.mode === "bike" ? BIKE_NOTE : MOTO_NOTE}</p>` + rows.slice(0, S.limit).map(spotCard).join("") + more(rows.length);
   }
-  list.innerHTML = html + `<p class="fine">Not affiliated with UMD. <a href="#about">About and credits</a>. <a href="#report">Report a problem</a></p><p class="fine">Walks follow mapped footpaths and are estimates. Entrances may add a minute or two. Space counts are totals, not open spaces right now. Data checked ${dateText(Date.parse(DATA.built))}.</p>`;
+  list.innerHTML = html + `<p class="fine">Not affiliated with UMD. <a href="#about">About and credits</a>. <a href="#report">Report a problem</a>. <a href="#feedback">Send feedback</a></p><p class="fine">Walks follow mapped footpaths and are estimates. Entrances may add a minute or two. Space counts are totals, not open spaces right now. Data checked ${dateText(Date.parse(DATA.built))}.</p>`;
 }
 const more = n => n > S.limit ? `<button type="button" class="more" id="more">Show more (${n - S.limit} left)</button>` : "";
 
@@ -500,10 +500,10 @@ function aboutSheet() {
     `Map data, walking paths and pictures: © ${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors")}, available under the Open Database License`,
     `Map software: ${link("https://github.com/Leaflet/Leaflet/blob/main/LICENSE", "Leaflet")}, © 2010-2026 Volodymyr Agafonkin, © 2010-2011 CloudMade, BSD 2-Clause License`)}
   ${box("Names and trademarks", "University, company and product names belong to their owners. They appear here only to say which place or service we mean.")}
-  ${box("Privacy", "There is no account. Your permit, saved car, notes, saved places and location stay on this device. If you share a link, it includes the place and time you chose, never your location.", REPORT_URL && "If you report a problem, the page name and what you enter go to a private Google Sheet. Your name, permit and location are not included. Google receives your IP address, as with any website, but it is not in the sheet.", "The map comes from OpenStreetMap, the map software from unpkg, and bike counts from the bikeshare feed. Map pictures load for the area you are viewing. Those services and the site's host receive normal web requests, which include your IP address.")}${reportLink("about")}`;
+  ${box("Privacy", "There is no account. Your permit, saved car, notes, saved places and location stay on this device. If you share a link, it includes the place and time you chose, never your location.", REPORT_URL && "If you report a problem, the page name and what you enter go to a private Google Sheet. Feedback goes there too. Your name, permit and location are not included. Google receives your IP address, as with any website, but it is not in the sheet.", "The map comes from OpenStreetMap, the map software from unpkg, and bike counts from the bikeshare feed. Map pictures load for the area you are viewing. Those services and the site's host receive normal web requests, which include your IP address.")}${reportLink("about")}<a class="report" href="#feedback">Send feedback</a>`;
 }
 
-/* ---------- problem reports ---------- */
+/* ---------- problem reports and feedback ---------- */
 const KINDS = ["Wrong rule", "Wrong price", "Wrong location", "Lot is closed", "App is not working", "Something else"]; // the sheet script accepts only these
 const reportName = ([kind, ...id]) => (kind === "lot" && LOTS[id.join("/")] && fullName(LOTS[id.join("/")])) || (kind === "off" && DATA.off.find(o => o.id === id.join("/"))?.name) || { rules: "Parking rules", about: "About page" }[kind] || "The app";
 function reportSheet(name) {
@@ -512,21 +512,29 @@ function reportSheet(name) {
   <form id="report" data-page="${esc(name)}" novalidate><fieldset><legend>What is wrong?</legend><div>${KINDS.map(k => `<label><input type="radio" name="kind" value="${k}">${k}</label>`).join("")}</div></fieldset>
   <label class="ask" for="details">Details <small>optional</small></label><textarea id="details" name="details" maxlength="500" placeholder="What does the sign say?"></textarea>
   <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <p class="fine">We only get what you enter here and the page name. Please leave out your name, phone number and plate.</p>
+  <p class="fine">Your report is anonymous.</p>
   <p id="oops" role="alert" hidden></p><button class="send"${REPORT_URL ? "" : " disabled"}>${REPORT_URL ? "Send report" : "Not open yet"}</button></form>`;
 }
-async function sendReport(form) {
-  const { kind, details, website } = Object.fromEntries(new FormData(form)), btn = form.querySelector(".send"), oops = $("oops");
+function feedbackSheet() {
+  return `<h1>Send feedback</h1>${REPORT_URL ? "" : `<p class="note game">Feedback opens soon. This form cannot send anything yet.</p>`}
+  <form id="feedback" novalidate><fieldset><legend class="ask">How is TerpPark so far?</legend><div>${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="stars" value="${n}" aria-label="${n} ${n === 1 ? "star" : "stars"}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></label>`).join("")}</div></fieldset>
+  <label class="ask" for="details">Your feedback <small>optional</small></label><textarea id="details" name="details" maxlength="500" placeholder="What would make TerpPark better?"></textarea>
+  <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p id="oops" role="alert" hidden></p><button class="send"${REPORT_URL ? "" : " disabled"}>${REPORT_URL ? "Send feedback" : "Not open yet"}</button>
+  <p class="fine">Your feedback is anonymous.</p><p class="fine">Is some parking information wrong? <a href="#report">Report a problem</a></p></form>`;
+}
+async function sendForm(form) {
+  const feedback = form.id === "feedback", { kind, stars, details, website } = Object.fromEntries(new FormData(form)), btn = form.querySelector(".send"), oops = $("oops");
   const fail = t => { oops.textContent = t; oops.hidden = false; oops.scrollIntoView({ block: "nearest" }); };
   if (!REPORT_URL || btn.disabled) return;
-  if (!kind) return fail("Choose what is wrong first.");
+  if (feedback ? !stars && !details.trim() : !kind) return fail(feedback ? "Tap a star or write something first." : "Choose what is wrong first.");
   oops.hidden = true; btn.disabled = true; btn.textContent = "Sending";
   try {
     // sent as plain text, because Google's script cannot answer the extra check browsers make for JSON
-    const res = await fetch(REPORT_URL, { method: "POST", body: JSON.stringify({ page: form.dataset.page, kind, details, website }), signal: AbortSignal.timeout(20000) });
+    const res = await fetch(REPORT_URL, { method: "POST", body: JSON.stringify(feedback ? { kind: "Feedback", stars, details, website } : { page: form.dataset.page, kind, details, website }), signal: AbortSignal.timeout(20000) });
     if (!(await res.json()).ok) throw new Error("not saved");
-    form.outerHTML = `<div class="sent" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/></svg><h2>Report sent</h2><p>Thanks. We will check it against the official rules.</p></div>`;
-  } catch { btn.disabled = false; btn.textContent = "Try again"; fail("Your report was not sent. Check your connection and try again."); }
+    form.outerHTML = `<div class="sent" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/></svg><h2>${feedback ? "Feedback" : "Report"} sent</h2><p>${feedback ? "Thanks for helping make TerpPark better." : "Thanks. We will check it against the official rules."}</p></div>`;
+  } catch { btn.disabled = false; btn.textContent = "Try again"; fail(`Your ${feedback ? "feedback" : "report"} was not sent. Check your connection and try again.`); }
 }
 
 /* ---------- navigation: the address holds what is open, so the phone's back button closes it ---------- */
@@ -568,6 +576,7 @@ function route() {
   if (kind === "rules") html = rulesSheet();
   else if (kind === "about") html = aboutSheet();
   else if (kind === "install") html = installSheet();
+  else if (kind === "feedback") html = feedbackSheet();
   else if (kind === "report") html = reportSheet(reportName(rest));
   else if (kind === "lot" && (item = LOTS[id])) html = lotSheet(item);
   else if (kind === "off" && (item = DATA.off.find(o => o.id === id))) html = offSheet(item);
@@ -691,7 +700,7 @@ $("notice-x").addEventListener("click", () => { $("notice").hidden = true; $("ti
 $("scrim").addEventListener("click", closeSheet);
 $("sheet").addEventListener("scroll", () => $("sheet").querySelector(".bar")?.classList.toggle("on", $("sheet").scrollTop > 4), { passive: true });
 $("sheet").addEventListener("click", e => {
-  if (e.target.closest("#back")) { if (reportFrom && location.hash.startsWith("#report")) history.back(); else closeSheet(); } // from the form, back to the page it is about
+  if (e.target.closest("#back")) { if (reportFrom && /^#(report|feedback)/.test(location.hash)) history.back(); else closeSheet(); } // from the form, back to the page it is about
   if (e.target.closest("#share")) share(e.target.closest("#share"));
   if (e.target.closest("[data-at]")) { S.time = +e.target.closest("[data-at]").dataset.at; draw(); route(); }
   const { park, full, notfull } = e.target.closest("[data-park],[data-full],[data-notfull]")?.dataset || {}, id = park || full;
@@ -733,10 +742,11 @@ $("sheet").addEventListener("touchend", e => {
 });
 $("sheet").addEventListener("touchcancel", () => { if (drag?.on) settle(); drag = null; });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
-$("sheet").addEventListener("submit", e => { e.preventDefault(); sendReport(e.target); });
-addEventListener("hashchange", e => { reportFrom = location.hash.startsWith("#report/") && !!new URL(e.oldURL).hash; inApp = !!location.hash && !new URL(e.oldURL).hash; route(); });
+$("sheet").addEventListener("submit", e => { e.preventDefault(); sendForm(e.target); });
+$("sheet").addEventListener("input", e => { if (e.target.form && $("oops")) $("oops").hidden = true; });
+addEventListener("hashchange", e => { reportFrom = /^#(report|feedback)/.test(location.hash) && !!new URL(e.oldURL).hash; inApp = !!location.hash && !new URL(e.oldURL).hash; route(); });
 setInterval(() => { if (S.time === null && !document.hidden && $("sheet").hidden && !$("home").contains(document.activeElement)) draw(); }, 60000); // keep "now" current on an open screen
-document.addEventListener("visibilitychange", () => { if (!document.hidden && S.time === null) { draw(); if (!$("sheet").hidden && !location.hash.startsWith("#report")) route(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.time === null) { draw(); if (!$("sheet").hidden && !/^#(report|feedback)/.test(location.hash)) route(); } });
 
 // Live bikes and docks, straight from the operator's public feed (its data license bars using its name). If it fails, the app shows the dock total.
 async function loadBikes() {

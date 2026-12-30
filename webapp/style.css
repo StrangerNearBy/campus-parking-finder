@@ -225,7 +225,7 @@ details.box p,details.box li{font-size:15px;margin-top:8px;overflow-wrap:anywher
 @media (max-width:389px){.what .sub{white-space:normal}}
 @media (max-width:350px){.panel{padding-inline:11px}#when .i{display:none}.sign{grid-template-columns:92px 1fr;gap:12px}}
 
-/* problem report form */
+/* problem report and feedback forms */
 #sheet .report{display:grid;place-items:center;text-decoration:none;min-height:48px;margin-top:16px;border-radius:var(--r-m);background:var(--soft);font-weight:500}
 .ask{display:block;margin:16px 0 8px;font-size:17px;font-weight:600}
 #report fieldset{border:0;margin:0;padding:8px 0 0;min-width:0}#report fieldset legend{padding:0;margin:0 0 8px;font-size:17px;font-weight:600}
@@ -238,6 +238,10 @@ details.box p,details.box li{font-size:15px;margin-top:8px;overflow-wrap:anywher
 .send{width:100%;min-height:48px;margin-top:16px;border-radius:var(--r-m);background:var(--red);color:#fff;font-weight:500}.send[disabled]{opacity:.6}
 #oops{margin-top:12px;font-size:15px;color:var(--sign-ink)}
 .sent{padding:32px 0 16px;text-align:center}.sent .i{width:48px;height:48px;color:var(--free)}.sent h2{margin:12px 0 4px!important}.sent p{color:var(--text)}
+#feedback fieldset{border:0;margin:0;padding:0;min-width:0}#feedback legend{padding:0}#feedback fieldset div{display:flex;gap:8px;margin-left:-8px}
+#feedback label:has(input){position:relative;display:grid;place-items:center;width:48px;height:48px;color:var(--mute);cursor:pointer}#feedback fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#feedback fieldset .i{width:32px;height:32px}#feedback label:has(:checked),#feedback label:has(~label :checked){color:var(--pay)}#feedback label:has(:checked) .i,#feedback label:has(~label :checked) .i{fill:currentColor}
+#feedback label:has(:focus-visible){outline:3px solid var(--you);outline-offset:-1px;border-radius:12px}
 .trap{position:absolute;left:-9999px}
 
 @media (min-width:900px){
