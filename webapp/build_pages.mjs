@@ -81,7 +81,7 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
 <body class="guide">
 <header><a class="brand" href="/"><img class="mark" src="/icon-96.png" alt="" width="32" height="32">TerpPark</a></header>
 <main>
-<h1>${x.title.replace(/:.*| \(.*/, "")}</h1>
+<div class="top"><a class="home" href="/" aria-label="Home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 9.500V20h5v-6h4v6h5V9.500"/></svg></a><h1>${x.title.replace(/:.*| \(.*/, "")}</h1></div>
 <p class="intro">${x.lead}</p>
 <a class="open" href="${x.app[0]}">${x.app[1]}</a>
 ${x.body}
