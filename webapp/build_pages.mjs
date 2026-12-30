@@ -12,6 +12,7 @@ const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), h = t => `<h2>${t}</h2>`
 const ul = list => `<ul>${list.map(x => `<li>${x}</li>`).join("")}</ul>`;
 const arrow = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`, links = list => `<ul class="links">${list.map(([u, n]) => `<li><a href="${u}">${n}${arrow}</a></li>`).join("")}</ul>`;
 
+const UPDATED = "2026-12-30"; // change this when the text of a page changes
 const PAGES = [
   { slug: "terrapin-trail-garage", name: "Terrapin Trail Garage", title: "Terrapin Trail Garage parking at UMD (Lot 6)", app: ["/#lot/6", "See Lot 6 in the app"],
     desc: "Who can park in Terrapin Trail Garage at UMD, when it is free, and what changes on game days.",
@@ -70,6 +71,7 @@ const page = x => `<!doctype html>
 <meta property="og:url" content="https://terppark.com/${x.slug}/">
 <meta property="og:image" content="https://terppark.com/share.png?v=3">
 <meta name="theme-color" content="#E21833">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "TerpPark", item: "https://terppark.com/" }, { "@type": "ListItem", position: 2, name: x.name }] })}</script>
 <script>
 { let theme; try { theme = JSON.parse(localStorage.getItem("terppark.theme")); } catch {}
 document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"; }
@@ -95,7 +97,7 @@ ${x.body}
 for (const x of PAGES) { fs.mkdirSync(at(x.slug), { recursive: true }); fs.writeFileSync(at(x.slug + "/index.html"), page(x).replace(/(\d) (AM|PM)\b(?=[^"]*<)/g, "$1&nbsp;$2")); }
 fs.writeFileSync(at("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...PAGES.map(x => x.slug + "/")].map(u => `  <url><loc>https://terppark.com/${u}</loc></url>`).join("\n")}
+${["", ...PAGES.map(x => x.slug + "/")].map(u => `  <url><loc>https://terppark.com/${u}</loc><lastmod>${UPDATED}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 console.log(PAGES.length + " pages, " + open.length + " lots open after 4 PM");
