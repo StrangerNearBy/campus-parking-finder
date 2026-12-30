@@ -757,7 +757,7 @@ try { localStorage.removeItem("terppark.car"); } catch {} // older saves could c
 try { localStorage.removeItem("terppark.notice"); } catch {} // it used to stay closed
 // From the second visit, after the notice is closed and until this is closed too: how to keep the app on the home screen. Not when it already runs from there.
 { const visits = (store.get("visits") || 0) + 1, phone = /iPhone|iPad/.test(navigator.userAgent) ? "Tap Share, then Add to Home Screen, to open TerpPark like an app." : /Android/.test(navigator.userAgent) ? "In Chrome, tap More, then Install and create shortcut, to open TerpPark like an app." : "";
-  store.set("visits", visits); $("tip").firstElementChild.textContent = phone;
+  store.set("visits", visits); $("tip").querySelector("span").textContent = phone;
   tipDue = !!phone && visits > 1 && !store.get("tip") && !matchMedia("(display-mode:standalone)").matches && !navigator.standalone; }
 $("tip-x").addEventListener("click", () => { $("tip").hidden = true; tipDue = false; store.set("tip", 1); });
 $("chips").innerHTML = Object.entries(CATS).map(([k, n]) => `<button type="button" data-cat="${k}">${n}</button>`).join("");
