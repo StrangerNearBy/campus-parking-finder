@@ -137,16 +137,16 @@ function onFoot(lat, lon) {
   if (walkFrom !== S.dest) { walkFrom = S.dest; walkTo = WALK.from(S.dest.lat, S.dest.lon); }
   return walkTo(lat, lon);
 }
-// Lots the user found full are left out of the picks for two hours. Only for "now", not for a time picked ahead.
+// Lots the user found full are left out of the picks for two hours, counted from the time shown when they tapped.
 const FULL_TAG = `<span class="warn">You marked this full</span>`;
-const fullIds = () => { const now = ENGINE.nowInCollegePark(); return S.time !== null ? [] : Object.entries(store.get("full") || {}).filter(([, t]) => t <= now && now - t < 120 * MIN).map(([id]) => id); };
+const fullIds = () => { const now = at(); return Object.entries(store.get("full") || {}).filter(([, t]) => t <= now && now - t < 120 * MIN).map(([id]) => id); };
 const isFull = id => fullIds().includes(id);
 function setFull(id, on) {
   const keep = Object.fromEntries(Object.entries(store.get("full") || {}).filter(([k]) => k !== id && isFull(k)));
-  store.set("full", on ? { ...keep, [id]: ENGINE.nowInCollegePark() } : keep);
+  store.set("full", on ? { ...keep, [id]: at() } : keep);
 }
 const fullButton = (id, usable) => isFull(id) ? `<p class="fine">You marked this full, so it is not suggested for two hours.</p><button type="button" class="park" data-notfull="${esc(id)}">It has space again</button>`
-  : usable && S.time === null ? `<button type="button" class="park" data-full="${esc(id)}">It's full, show the next best</button>` : "";
+  : usable ? `<button type="button" class="park" data-full="${esc(id)}">It's full, show the next best</button>` : "";
 const parkButton = id => store.get("parked")?.id === id ? `<p class="fine">Your car is saved here. The home screen shows it, with a place for a note.</p>` : `<button type="button" class="park" data-park="${esc(id)}">I parked here</button>`;
 function compute() {
   const t = at();
@@ -419,7 +419,7 @@ function lotSheet(l) {
   ${code && PLAIN[strip] ? `<div class="box sign"><div><b class="${open ? "" : "red"}${l.id.length > 5 ? " long" : ""}">${esc(l.id)}</b><small>${esc(strip)}</small></div><p>${l.special ? esc(l.special) : PLAIN[strip]}</p></div>` : ""}
   ${facts([["Spaces", l.spaces ? l.spaces.toLocaleString("en-US") : "Not published"], ["Lot type", esc(l.who && code ? l.who : l.type || "Visitor pay").replace("/", "/<wbr>")], ["Walk", "~" + walk(d) + " min"]])}
   ${go(l.lat, l.lon)}
-  ${parkButton(l.id)}${fullButton(l.id, st.allowed)}
+  ${parkButton(l.id)}${fullButton(l.id, true)}
   ${price ? `<h2>Paying</h2>${costs(st, m => E.cost(l, t, m, user()), t)}<div class="box"><p>${payText(l, price)}</p>${l.zone ? `<p>ParkMobile zone ${l.zone}. Check that it matches the sign.</p>` : ""}</div>` : ""}
   ${whenHtml(l, st, t)}
   <h2>Who can park here</h2>${override ? `<p class="note game">${{ event: "A game", closed: "A closure", holiday: "A university holiday", break: "The break" }[st.why]} replaces these hours at the time you picked.</p>` : ""}
