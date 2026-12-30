@@ -530,7 +530,7 @@ async function sendReport(form) {
 }
 
 /* ---------- navigation: the address holds what is open, so the phone's back button closes it ---------- */
-let reportFrom = false, tipDue = false, opener = null, inApp = false, shutting, openedAt = 0;
+let scrolledAt = 0, reportFrom = false, tipDue = false, opener = null, inApp = false, shutting, openedAt = 0;
 /* ---------- shared links: #lot/ID?to=lat,lon&time=2027-02-02T18:30 (after the #, so it never reaches a server) ---------- */
 function shareLink() {
   const q = [];
@@ -580,7 +580,7 @@ function route() {
     html = html.replace(/ (AM|PM)\b/g, "\u00a0$1"); // keep "4 PM" on one line
     const [title] = html.match(/^<h1>.*?<\/h1>(<p class="sub">.*?<\/p>)?/s); // the name and distance stay in the bar while the page scrolls
     sheet.innerHTML = `<div class="bar"><button type="button" id="back" aria-label="Back to results"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button><div class="what">${title}</div>${kind === "lot" || kind === "off" ? `<button type="button" id="share" class="btn-soft" aria-live="polite">Share</button>` : ""}</div><input id="link" readonly hidden aria-label="Link to copy">` + html.slice(title.length);
-    clearTimeout(shutting); sheet.classList.remove("closing"); sheet.style.transform = ""; sheet.hidden = false; sheet.scrollTop = 0; sheet.focus({ preventScroll: true });
+    clearTimeout(shutting); sheet.classList.remove("closing"); sheet.style.transform = ""; sheet.hidden = false; sheet.scrollTop = scrolledAt = 0; sheet.focus({ preventScroll: true });
     if (map && item && wide.matches) map.panTo([item.lat, item.lon]);
   } else if (was) {
     sheet.style.animation = ""; sheet.classList.add("closing"); clearTimeout(shutting); // slides away from wherever the finger left it
@@ -703,18 +703,22 @@ $("sheet").addEventListener("click", e => {
 });
 // A double tap on a card would otherwise press whatever appears under the finger, such as "I parked here".
 $("sheet").addEventListener("click", e => { if (e.detail && Date.now() - openedAt < 800 && !e.target.closest("#back")) { e.preventDefault(); e.stopPropagation(); } }, true);
-// Drag the sheet down to close it: from the top bar any time, or from anywhere once it is scrolled to the top.
+// Drag the sheet down to close it: from anywhere if it was not scrolled since it opened. After scrolling, only from the top bar
+// once the page rests at the top, so a swipe meant to scroll back up never closes it. A form closes only from the bar, so typed text is not lost.
 let drag = null; // null: no touch, or a touch that is scrolling
+$("sheet").addEventListener("scroll", e => { if (e.target.scrollTop > 0) scrolledAt = Date.now(); }, { passive: true });
 $("sheet").addEventListener("touchstart", e => {
-  const t = e.touches[0]; if (drag?.on) settle();
-  drag = wide.matches || e.touches.length > 1 || $("sheet").classList.contains("closing") ? null : { x: t.clientX, y: t.clientY, bar: !!e.target.closest(".bar"), on: false, dy: 0, speed: 0, at: e.timeStamp };
+  const t = e.touches[0], bar = !!e.target.closest(".bar"); if (drag?.on) settle();
+  const canClose = $("sheet").scrollTop <= 0 && (bar ? Date.now() - scrolledAt > 500 : !scrolledAt && !$("sheet").querySelector("form"));
+  drag = !canClose || wide.matches || e.touches.length > 1 || $("sheet").classList.contains("closing") ? null : { x: t.clientX, y: t.clientY, on: false, dy: 0, speed: 0, at: e.timeStamp };
 }, { passive: true });
 $("sheet").addEventListener("touchmove", e => {
   if (!drag) return;
   const sheet = $("sheet"), dx = e.touches[0].clientX - drag.x, dy = e.touches[0].clientY - drag.y;
   if (!drag.on) {
     if (!dx && !dy) return;
-    if (dy <= Math.abs(dx) || !(drag.bar || sheet.scrollTop <= 0)) { drag = null; return; }
+    if (dy < 0) scrolledAt = Date.now(); // tried to scroll a page too short to move
+    if (dy <= Math.abs(dx) || sheet.scrollTop > 0) { drag = null; return; }
     drag.on = true; sheet.style.animation = sheet.style.transition = "none";
   }
   e.preventDefault(); // Safari would scroll the page instead
