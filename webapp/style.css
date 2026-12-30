@@ -218,7 +218,7 @@ details.box p,details.box li{font-size:15px;margin-top:8px;overflow-wrap:anywher
 #app[data-view=map]{display:flex;flex-direction:column;height:100dvh}
 #app[data-view=map] #mapwrap{display:block;flex:1;min-height:0}
 #app[data-view=map] #home{padding-bottom:0;width:100%}
-#app[data-view=map] :is(.notice,#list,#saved,.toggles,.who,header,.chips:not(:has([aria-pressed=true]))){display:none}
+#app[data-view=map] :is(.notice,.lead,.guides,#list,#saved,.toggles,.who,header,.chips:not(:has([aria-pressed=true]))){display:none}
 #app[data-view=map] :is(.panel,.chips,.modes,.search){margin-bottom:8px}
 #app[data-view=map] .seg{margin-bottom:8px}
 #app[data-view=map] .panel{padding-bottom:11px}#app[data-view=map] .tiles{margin-top:8px}
@@ -245,12 +245,29 @@ details.box p,details.box li{font-size:15px;margin-top:8px;overflow-wrap:anywher
 #feedback label:has(:focus-visible){outline:3px solid var(--you);outline-offset:-1px;border-radius:12px}
 .trap{position:absolute;left:-9999px}
 
+/* page heading, and the plain pages that search engines read (build_pages.mjs) */
+.lead{font-size:17px;font-weight:600;line-height:24px;margin:0 0 8px}
+.guides{margin-top:32px;color:var(--text)}.guides h2,.guide h2{font-size:17px;font-weight:600;line-height:24px;color:var(--ink)}.guides p{margin-top:4px}
+.links{list-style:none;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.links a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 12px 0 15px;color:var(--ink);text-decoration:none}.links a:focus-visible{outline-offset:-3px}
+.links li+li a{border-top:1px solid var(--line)}.links .i{width:16px;height:16px;color:var(--mute)}
+@media (hover:hover){.links a:hover{background:var(--soft)}}
+.guide{max-width:640px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) var(--pad) calc(32px + env(safe-area-inset-bottom));color:var(--text)}
+.guide .brand,.guide h1{color:var(--ink)}.guide h1{font-size:28px;font-weight:600;line-height:34px;letter-spacing:-.02em;margin-top:8px;text-wrap:balance}
+.guide .intro{margin-top:8px;font-size:17px;line-height:25px;text-wrap:pretty}.guide main h2{margin:32px 0 8px}.guide main>p{line-height:22px}
+.guide main>ul:not(.lots){padding-left:18px;line-height:22px}.guide main>ul:not(.lots) li+li{margin-top:8px}.guide main li::marker{color:var(--mute)}
+.guide .hours span{color:var(--ink)}.guide .hours div{grid-template-columns:128px 1fr;align-items:center}
+.lots{display:flex;flex-wrap:wrap;gap:8px;list-style:none}.lots li{min-width:44px;padding:4px 8px;border-radius:var(--r-s);background:var(--soft);color:var(--ink);text-align:center;font-size:15px}
+.guide details{margin-top:32px}.guide nav{margin-top:32px}
+.guide .open{display:grid;place-items:center;min-height:48px;margin-top:20px;border-radius:var(--r-m);background:var(--red);color:#fff;font-weight:500;text-decoration:none}
+
 @media (min-width:900px){
+  body.guide::before{width:auto}
   body::before{width:400px}
   #app,#app[data-view=map]{display:grid;grid-template-columns:400px 1fr;height:100dvh}
   #home,#app[data-view=map] #home{max-width:none;margin:0;overflow:auto;padding-bottom:24px;grid-area:1/1}
   #app[data-view=map] :is(header,.chips){display:flex!important}
-  #app[data-view=map] :is(.toggles,.who):not([hidden]){display:grid}#app[data-view=map] :is(.notice:not([hidden])){display:flex}#app[data-view=map] #list{display:block}
+  #app[data-view=map] :is(.toggles,.who):not([hidden]){display:grid}#app[data-view=map] :is(.notice:not([hidden])){display:flex}#app[data-view=map] :is(#list,.lead,.guides){display:block}
   #mapwrap{display:block;grid-area:1/2}
   .seg,#scrim,.bar::before{display:none}
   .bar{top:0;padding-top:12px}

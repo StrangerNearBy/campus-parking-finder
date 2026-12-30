@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TerpPark: find your nearest parking at UMD</title>
+<title>UMD Parking Finder: free, visitor and permit lots | TerpPark</title>
 <meta name="description" content="Find the closest parking you can use right now at the University of Maryland, College Park. Free, no login.">
 <link rel="canonical" href="https://terppark.com/">
 <!-- the preview card chat apps show for a shared link -->
@@ -17,6 +17,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Campus map with a walking route from Lot JJ3 to McKeldin Library">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"TerpPark","url":"https://terppark.com/"},
+{"@type":"WebApplication","name":"TerpPark","url":"https://terppark.com/","description":"Unofficial parking finder for the University of Maryland, College Park.","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
+</script>
 <meta name="theme-color" content="#E21833">
 <meta name="apple-mobile-web-app-title" content="TerpPark">
 <script>
@@ -78,6 +83,7 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
       <button type="button" id="tip-x" aria-label="Dismiss tip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
 
+    <h1 class="lead">Find parking at UMD</h1>
     <div class="search">
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="q" type="search" placeholder="Building, place or lot code" aria-label="Where are you going?" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
@@ -141,6 +147,17 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
     <div id="chips" class="chips" role="group" aria-label="Find a place"></div>
     <div class="seg" role="group" aria-label="View"><button type="button" data-view="list">List</button><button type="button" data-view="map">Map</button></div>
     <div id="list"></div>
+    <div class="guides">
+      <h2>Parking guides</h2>
+      <p>Many lots at the University of Maryland are free after 4 PM on weekdays and all weekend.</p>
+      <ul class="links">
+        <li><a href="/free-parking-umd/">Free parking<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+        <li><a href="/visitor-parking-umd/">Visitor parking<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+        <li><a href="/terrapin-trail-garage/">Terrapin Trail Garage<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+        <li><a href="/faculty-staff-parking-umd/">Faculty and staff parking<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+        <li><a href="/football-parking-umd/">Football parking<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
   </section>
 
   <main id="mapwrap" aria-label="Map">
